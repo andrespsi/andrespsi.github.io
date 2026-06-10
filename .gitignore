@@ -1,0 +1,7 @@
+# Medios pesados (no se versionan; quedan en disco)
+*.mp4
+*.m4a
+*.mp3
+# Sistema
+.DS_Store
+Thumbs.db

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulation: The Anxious Mechanic — Percepteme Model</title>
+<meta name="description" content="A complete cognitive cycle traced with real numbers: the mind of Marco the mechanic diagnosing an engine knock, equation by equation — plus the deliberative arbitration of the client conflict.">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+<main>
+
+  <header class="page-hero">
+    <div class="wrap">
+      <span class="kicker">05 · The model in action</span>
+      <h1>The <span class="grad">Anxious Mechanic</span></h1>
+      <p class="lead">Marco, 38, a highly competent mechanic with a tendency toward anxiety under pressure. An impatient client arrives with a luxury car emitting a metallic knock Marco does not immediately recognize. We are going to watch <strong>his mind from the inside</strong>, number by number, through one complete cognitive cycle — from Annex 3 of the master document.</p>
+    </div>
+  </header>
+
+  <div class="wrap layout-toc">
+    <div data-toc-source>
+
+      <section id="memoria">
+        <h2 id="sim-memoria">Marco's initial mind: the network X</h2>
+        <p>Before he even hears the car, Marco's mind is already a network of experiences. These are the perceptemes relevant to the situation:</p>
+        <div class="tbl-scroll">
+          <table class="tbl">
+            <tr><th>Percepteme</th><th>What it is</th><th>$\vec{s}_{global}$ [Val, Aro, Ctl]</th><th>UESS</th><th>Weight $w$</th></tr>
+            <tr><td><strong>P₁ Knocking</strong></td><td>Category: that type of engine sound. Auditory prototype [0.8, 0.7, 0.9] (sharp, loud, metallic).</td><td>[−0.6, +0.7, −0.8]</td><td>−0.75</td><td>1.1</td></tr>
+            <tr><td><strong>P₂ Belt Failure</strong></td><td>A vivid memory of a past repair: a similar sound = a broken timing belt. Auditory prototype [0.7, 0.6, 0.8].</td><td>[−0.5, +0.6, +0.2]</td><td>−0.40</td><td>1.3</td></tr>
+            <tr><td><strong>P₃ Water Pump</strong></td><td>Another repair with a similar sound. Auditory prototype [0.8, 0.5, 0.85].</td><td>[−0.4, +0.5, +0.3]</td><td>−0.35</td><td>0.9</td></tr>
+            <tr><td><strong>P₄ Impatient Client</strong></td><td>His memory of <em>this</em> client: stressful interactions.</td><td>[−0.3, +0.4, −0.5]</td><td>−0.45</td><td>1.5</td></tr>
+          </table>
+        </div>
+        <p>And his connection map — the matrix $\mathbf{A}$, his learned experience:</p>
+        <div class="tbl-scroll">
+          <table class="tbl">
+            <tr><th>A(i,j)</th><th>P₁ Knocking</th><th>P₂ Belt</th><th>P₃ Pump</th><th>P₄ Client</th></tr>
+            <tr><td><strong>P₁ Knocking</strong></td><td>—</td><td><strong>0.7</strong> main hypothesis</td><td><strong>0.5</strong> second hypothesis</td><td><strong>0.2</strong> diffuse pressure</td></tr>
+            <tr><td><strong>P₂ Belt</strong></td><td>0.7</td><td>—</td><td>0.1</td><td>0</td></tr>
+            <tr><td><strong>P₃ Pump</strong></td><td>0.5</td><td>0.1</td><td>—</td><td>0</td></tr>
+            <tr><td><strong>P₄ Client</strong></td><td>0.2</td><td>0</td><td>0</td><td>—</td></tr>
+          </table>
+        </div>
+
+        <div class="viz-panel reveal">
+          <div class="viz-hint">drag to rotate · the animation loops through the cycle</div>
+          <div id="viz-propagation" class="viz-canvas tall"></div>
+          <div class="viz-caption" id="viz-propagation-phase">Loading Marco's mind…</div>
+        </div>
+      </section>
+
+      <section id="etapa1">
+        <h2 id="sim-e1">Stage 1 · "What is this and what does it remind me of?"</h2>
+        <p>Marco focuses on the sound. His auditory system encodes it: $E_{aud} = [0.75, 0.65, 0.88]$ (frequency, amplitude, timbre).</p>
+        <div class="stages">
+          <div class="stage">
+            <span class="stage-io">Eq. 4.1 · cosine similarity</span>
+            <h3>The present echoing in the past</h3>
+            <p>$sim_{\text{belt},aud} = \frac{1.619}{1.326\times1.221} = \mathbf{1.0}$ — a structurally perfect match with the belt memory. The pump scores almost the same: <strong>0.993</strong>. Raw resemblance decides nothing yet.</p>
+          </div>
+          <div class="stage">
+            <span class="stage-io">Eq. 4.1.1b · interest</span>
+            <h3>How important is each match?</h3>
+            <p>With stimulus intensity $\|E\|_2 = 1.326$ and Marco's sensitivities ($b=0.1$, $k_{int}=0.3$, $k_{rel}=0.4$, $k_{s}=0.3$): belt $RawW = 0.1+0.398+0.16+0.242 = \mathbf{0.890}$; pump $= \mathbf{0.850}$. The belt wins interest <em>because its memory matters more</em> (higher $|UESS|$) and carries more specific emotion ($I_s = 0.806$ vs. $0.707$).</p>
+          </div>
+          <div class="stage">
+            <span class="stage-io">Eq. 4.1.2 · softmax τ=1.5</span>
+            <h3>The attention budget</h3>
+            <p>$W_{\text{belt}} = \frac{e^{1.335}}{e^{1.335}+e^{1.275}} = \mathbf{51.5\%}$ vs. pump $\mathbf{48.5\%}$. The spotlight almost perfectly split: both hypotheses under intense consideration.</p>
+          </div>
+          <div class="stage">
+            <span class="stage-io">Eq. 4.1c · the verdict</span>
+            <h3>Resemblance in what matters</h3>
+            <p>Adding the visual channel (a slight engine vibration: $sim_{vis}$ 0.7 vs. 0.6): belt $= 1.0\cdot0.515 + 0.7\cdot0.55 = \mathbf{0.900}$; pump $= \mathbf{0.752}$. Attention <strong>amplified</strong> the difference.</p>
+          </div>
+          <div class="stage">
+            <span class="stage-io">Eq. 4.3e · sigmoid</span>
+            <h3>The hypotheses wake up</h3>
+            <p>belt: $\sigma(0.900\cdot1.3-0.5) = \sigma(0.67) = \mathbf{0.66}$ · pump: $\sigma(0.752\cdot0.9-0.5) = \sigma(0.177) = \mathbf{0.54}$. The belt memory activates more strongly: the evidence was greater <em>and</em> the memory more potent ($w=1.3$).</p>
+          </div>
+          <div class="stage">
+            <span class="stage-io">Eq. 4.4 · propagation</span>
+            <h3>The train of thought</h3>
+            <p>$\vec{a}(1) = \sigma(\mathbf{A}^T\vec{a}^{(0)} + \vec{a}^{(0)})$: the conceptual knocking lights up to <strong>0.675</strong> (evoked by both hypotheses), belt <strong>0.671</strong> and pump <strong>0.647</strong> reinforce and level out… and the client — whom nobody perceived — wakes to <strong>0.378</strong> by pure association. <em>The pressure begins to be felt.</em> Final state: diagnostic concentration under pressure.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="etapa2">
+        <h2 id="sim-e2">Stage 2 · "And how do I feel about it?"</h2>
+        <p>The emotional cocktail (Eq. 4.5c): each feeling vector, weighted by its memory's activation, summed and normalized by $\sum a_i = 2.371$:</p>
+        <div class="eq-display">$$S = \left[\;\frac{-1.113}{2.371},\;\frac{+1.351}{2.371},\;\frac{-0.401}{2.371}\;\right] = [\,-0.47,\; +0.57,\; -0.17\,]$$</div>
+        <div class="intuition">
+          <span class="label">Anxious concentration</span>
+          <p><strong class="axis-val">Valence −0.47:</strong> the situation is unpleasant and problematic. <strong class="axis-aro">Arousal +0.57:</strong> body and mind on alert — the energy of diagnosis. <strong class="axis-ctl">Control −0.17:</strong> somewhat overwhelmed by uncertainty and pressure… but only <em>somewhat</em>: his memories of competence (belt and pump have positive Control) prevented the collapse. This nuance — anxiety <em>with</em> competence — is exactly what a discrete-emotion model cannot represent.</p>
+        </div>
+      </section>
+
+      <section id="etapa3">
+        <h2 id="sim-e3">Stage 3 · "What do I do now?"</h2>
+        <div class="stages">
+          <div class="stage">
+            <span class="stage-io">Eq. 4.17 · the hunch</span>
+            <h3>Simulating the future</h3>
+            <p>Marco imagines checking the belt: the intention is added to the current state ($P_5$: CheckBeltAction, associated by experience with $P_6$: DiagnosticProgress, $\vec{s}_6 = [+0.5,+0.3,+0.7]$). Propagation evokes the progress, and the predicted cocktail comes out $S'_{pred} = [\,\mathbf{-0.10}, \mathbf{+0.60}, \mathbf{+0.40}\,]$ — <em>tense progress</em>: the discomfort drops (−0.47→−0.10), control recovers (−0.17→+0.40), the alertness stays.</p>
+          </div>
+          <div class="stage">
+            <span class="stage-io">Eq. 4.6c · α=0.5</span>
+            <h3>The utility balance</h3>
+            <p><strong>Immediate Value</strong> (activation-weighted habits): $\frac{0.671\cdot0.9 + 0.647\cdot0.1 + 0.675\cdot0.6}{1.993} = 0.539$. <strong>Future Goal Value:</strong> $V_{UESS}([-0.1,+0.6,+0.4]) = 0.7$ — Marco's wisdom approves of that course. $U(\text{CheckBelt}) = 0.5\cdot0.539 + 0.5\cdot0.7 = \mathbf{0.620}$.</p>
+          </div>
+          <div class="stage">
+            <span class="stage-io">Eq. 4.7 · β=2.0</span>
+            <h3>The choice</h3>
+            <p>Against $U(\text{CheckPump}) = 0.500$: $P(\text{belt}) = \frac{e^{1.24}}{e^{1.24}+e^{1.00}} = \mathbf{55.9\%}$, $P(\text{pump}) = 44.1\%$. Honest diagnostic uncertainty — but Marco opens the hood and goes for the belt.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="etapa4">
+        <h2 id="sim-e4">Stage 4 · The reality of the engine</h2>
+        <p>The belt is in <strong>perfect condition</strong>. But right below it, a small leak of greenish coolant drips from the <strong>water pump</strong>. Perceptual surprise: what was expected does not match what is seen. There is no external reward ($R_{ext} = 0$). And the new feeling, on processing the finding:</p>
+        <div class="eq-display">$$S' = [\,+0.2,\; +0.3,\; +0.8\,]$$</div>
+        <p>Frustration at the error… dissolved into relief, recovered control and clarity: <em>the mystery is solved</em>.</p>
+      </section>
+
+      <section id="etapa5">
+        <h2 id="sim-e5">Stage 5 · Learning from the experience</h2>
+        <div class="stages">
+          <div class="stage">
+            <span class="stage-io">Eq. 4.19</span>
+            <h3>The reward Marco gives himself</h3>
+            <p>$UESS(S_{before}) \approx -0.45$ → $UESS(S'_{after}) \approx +0.60$: $R_{int} = 1.0\cdot(0.60+0.45) = \mathbf{+1.05}$. The internal satisfaction of resolving the uncertainty — with no one handing him a prize.</p>
+          </div>
+          <div class="stage">
+            <span class="stage-io">Eq. 4.9</span>
+            <h3>The value surprise</h3>
+            <p>$\delta_R = (0 + 1.05) - 0.620 = \mathbf{+0.43}$. His hypothesis was <em>wrong</em> and yet the outcome was <strong>better than expected</strong>: checking the belt was the step that led to the discovery.</p>
+          </div>
+          <div class="stage">
+            <span class="stage-io">Eq. 4.12</span>
+            <h3>The habit adjusts, with nuance</h3>
+            <p>$\Delta V(\text{CheckBelt}|\text{Knocking}) = 0.1\cdot0.671\cdot0.43 \approx \mathbf{+0.029}$. The system does <em>not punish</em> the failed hypothesis: it recognizes it as a useful diagnostic step and reinforces it slightly.</p>
+          </div>
+          <div class="stage">
+            <span class="stage-io">Eq. 4.14d</span>
+            <h3>The most important lesson: rewiring</h3>
+            <p>During the discovery, $P_1$ (Knocking) was highly active <em>at the same time</em> as $P_3$ (Water Pump): the Hebbian term fires and the <strong>knocking→pump connection strengthens massively</strong>, while knocking→belt weakens through unreinforced decay. The next time he hears that sound, his <em>intuition</em> — the initial activation — will point faster and harder at the true cause. <strong>Marco is now a slightly wiser mechanic.</strong></p>
+          </div>
+          <div class="stage">
+            <span class="stage-io">TD-learning</span>
+            <h3>Deep wisdom learns too</h3>
+            <p>In the extended scenario (an impossible diagnosis that forces him to consult the manual — something he hates): $\delta_{V} = (-0.2 + 0.9\cdot0.9) - (-0.3) = \mathbf{+0.91}$, and $V_{UESS}(S_{frustration})$ improves from $-0.3$ to $\mathbf{-0.209}$. Repeated through life, Marco will learn not to fear frustration: it is the antechamber of the "aha!". This is how one formally learns to value effort.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="deliberativo">
+        <h2 id="sim-delib">The Deliberative Mode in action: the client conflict</h2>
+        <p>While working, Marco glimpses the client checking his watch and drumming his fingers. The new cocktail is <strong>acute anxiety</strong>: $S = [-0.7, +0.8, -0.9]$. Simple reactive actions ("ignore", "greet") predict miserable utilities. The <em>intensity of need</em> triggers Executive Control: <code>RunDeliberativeProcess</code>.</p>
+        <div class="grid-2">
+          <div class="glass">
+            <h4>🧠 The logical search</h4>
+            <p>It finds a high-weight rule: <em>"a present, waiting client requires an immediate verbal update"</em>. It applies it; the conclusion activates with high confidence.</p>
+            <p><strong>$C_{logical}$:</strong> approach and report the diagnostic status, bluntly.<br>Formal validity: <strong>0.9</strong> · $UESS(S')$: <strong>−0.1</strong> (a tense but professional interaction).</p>
+          </div>
+          <div class="glass">
+            <h4>❤️ The affective (creative) search</h4>
+            <p>It follows the client→previous-conflict association: the UESS worsens — <em>path discarded</em>. It backtracks and <strong>abstracts</strong>: impatient client → category <em>stressed human</em> → explores members → himself when stressed! → what works for him? → <em>having a coffee</em>. Analogical transfer: <strong>offer the client a coffee</strong>. The simulation predicts surprise, calm, a much more productive conversation.</p>
+            <p><strong>$C_{affective}$:</strong> coffee + an honest, calm update.<br>Formal validity: <strong>0.3</strong> · $UESS(S')$: <strong>+0.7</strong>.</p>
+          </div>
+        </div>
+        <p>The arbitration (Eq. 4.7b) with Marco's personality, $\kappa = 0.6$ (predominantly rational):</p>
+        <div class="eq-display">$$U_{logical} = 0.4\cdot(-0.1) + 0.6\cdot0.9 = \mathbf{+0.50} \qquad U_{affective} = 0.4\cdot0.7 + 0.6\cdot0.3 = \mathbf{+0.46}$$</div>
+        <div class="intuition">
+          <span class="label">The verdict</span>
+          <p>The logical path wins — <em>by four hundredths</em>. The creative solution felt far better, but Marco's predominantly rational mind and the very high validity of the direct option tipped the scale. With $\kappa = 0.4$, Marco would have served the coffee. Human decision, in one subtraction: this is the kind of inner conflict the model turns into transparent mechanics. Try it yourself in the <a href="calculator.html#m-meta">Calculator</a>.</p>
+        </div>
+      </section>
+
+      <section id="muneca">
+        <h2 id="sim-muneca">Second scenario: "The Doll Conflict"</h2>
+        <p>The master document traces a second case (Section 5): <strong>Ana, age 7</strong>, is playing with her favorite doll ($P_{doll}$: UESS +0.8) when her cousin Leo walks in ($P_{leo}$: UESS −0.6, strongly associated with $P_{conflict}$: UESS −0.9, w=0.95) and shouts <em>"I want that doll!"</em>.</p>
+        <ul>
+          <li><strong>Scene 1 — quiet play:</strong> an $S$ of high valence and low arousal; the deliberative stream barely whispers; "keep playing" is decided by the reactive system effortlessly.</li>
+          <li><strong>Scene 2 — the disturbing stimulus:</strong> Leo triggers $P_{leo} \to P_{conflict}$; $S$ turns negative and sharp; the <em>need</em> turns up the deliberative volume: "is he coming for my doll? what if I ignore him?"</li>
+          <li><strong>Scene 3 — dual path under explicit threat:</strong> the affective path simulates the enormous pain of losing the doll → $C_{affective}$ = "protect it and shout NO!"; the logical path activates the learned $P_{rule}$ <em>"sharing is good"</em> → $C_{logical}$ = "hand it over to avoid a fight". In the meta-utility, the doll's UPE charge crushes the social validity: <strong>the affective path wins</strong>.</li>
+          <li><strong>Scene 4 — consequence and meta-learning:</strong> the mother intervenes in her favor: a massively positive $\delta_R$. The protecting habit is reinforced… and something subtler: Ana learns <em>about her own decision process</em> — that in conflicts like this, trusting the affective path worked. The model formalizes it as a subtle recalibration of her $\kappa$: learning to trust one's own instinct is also learning.</li>
+        </ul>
+      </section>
+
+      <section id="resumen">
+        <h2 id="sim-resumen">What you just saw</h2>
+        <p>A single formalism — with no ad-hoc modules — produced: perceptual recognition with motivated attention, a nuanced and ambivalent emotional state, a predictive hunch, a decision balancing habit and strategy, productive frustration, associative rewiring that improves future intuition, wisdom that learns to value effort, a head-vs-heart conflict resolved by personality, and a girl who learns to trust her instinct. <strong>That is the PM's thesis: the diversity of mental life as the dynamics of one single architecture.</strong></p>
+      </section>
+
+      <div data-pagenav></div>
+    </div>
+    <nav class="toc" data-toc></nav>
+  </div>
+
+</main>
+<script>window.VIZ_LANG='en';</script>
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../js/main.js"></script>
+<script defer src="../vendor/three.min.js"></script>
+<script defer src="../js/viz-core.js"></script>
+<script defer src="../js/viz-propagation.js"></script>
+</body>
+</html>

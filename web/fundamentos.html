@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fundamentos — Modelo de Perceptemas</title>
+<meta name="description" content="Bases psicológicas y filosóficas del Modelo de Perceptemas: el perceptema modular, la significación distribuida, la emoción constructivista, FUP/FUN y ESFU, la parecencia, el lenguaje anclado y el self emergente.">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<main>
+
+  <header class="page-hero">
+    <div class="wrap">
+      <span class="kicker">01 · Fundamentos conceptuales</span>
+      <h1>La mente como <span class="grad">experiencia codificada</span></h1>
+      <p class="lead">Cada decisión de diseño del modelo se fundamenta en su capacidad para explicar fenómenos reales de la mente y la conducta. Esta página recorre esas bases: por qué la unidad es la experiencia, por qué el sentir se construye, y de dónde sale la motivación.</p>
+    </div>
+  </header>
+
+  <div class="wrap layout-toc">
+    <div data-toc-source>
+
+      <section id="perceptema">
+        <h2 id="s-perceptema">El perceptema: el átomo de la experiencia</h2>
+        <p>El nombre surge por analogía con el <em>fonema</em> (unidad mínima del sonido) y el <em>morfema</em> (unidad mínima del significado): el <strong>perceptema</strong> es el homólogo propuesto para la <strong>experiencia perceptual</strong>. Pero a diferencia de una entrada en una base de datos, un perceptema no es un dato pasivo: es una <strong>estructura computacional activa</strong> que encapsula una experiencia significativa en toda su complejidad.</p>
+
+        <div class="intuition">
+          <span class="label">Intuición</span>
+          <p>Piensa en tu memoria no como un álbum de fotos, sino como una biblioteca de archivos inmersivos. El perceptema de "comer una manzana" no guarda la palabra <em>manzana</em>: guarda el rojo brillante (visual), el crujido (auditivo), la piel lisa y fresca (táctil), el dulzor ácido (gustativo), la saciedad (interoceptivo)… y, pegada a cada uno de esos canales, la <em>valoración</em> que te dejó: placer en el gusto, agrado en la vista, quizá un malestar estomacal de aquella vez que comiste de más.</p>
+        </div>
+
+        <h3 id="s-modular">Percepción modular, como el cerebro</h3>
+        <p>El cerebro no procesa la visión, la audición y el tacto en un área homogénea: posee <strong>cortezas especializadas por modalidad</strong> (Felleman &amp; Van Essen, 1991). Inspirado en eso, el modelo no almacena una "foto" monolítica del evento, sino un conjunto de <strong>prototipos perceptuales modulares</strong> $\mathbf{P}_i = \{\vec{p}_{i,vis}, \vec{p}_{i,aud}, \dots\}$ — uno por canal sensorial. Esto preserva la riqueza específica de cada sentido y habilita el reconocimiento fino (reconocer a un amigo por el rostro <em>o</em> por la voz) y la atención selectiva por modalidad.</p>
+
+        <h3 id="s-distribuida">La innovación clave: significación distribuida</h3>
+        <p>El MP extiende esa granularidad al dominio afectivo: cada módulo perceptual lleva su propia valoración emocional aprendida, $\mathbf{S}_i = \{\vec{s}_{i,mod}\}$. La justificación es profundamente psicológica: permite modelar la <strong>ambivalencia afectiva intra-memoria</strong>.</p>
+        <div class="intuition">
+          <span class="label">El ejemplo de la montaña rusa</span>
+          <p>En tu recuerdo de la montaña rusa, el módulo <strong>visual</strong> tiene significación positiva (las vistas, la emoción) mientras el módulo <strong>interoceptivo</strong> la tiene fuertemente negativa (el vértigo, la náusea). Un modelo que promediara ambas en un solo número destruiría esa información. El MP las conserva separadas — por eso puede representar el "me encanta y me aterra a la vez". La visualización 3D de la <a href="arquitectura.html">página de Arquitectura</a> muestra exactamente este caso.</p>
+        </div>
+        <p>A pesar de la granularidad interna, el perceptema mantiene su <strong>integración funcional</strong>: las tendencias conductuales ($\mathbf{C}_i$) y el peso de la memoria ($w_i$) pertenecen al perceptema como un todo, porque la decisión de "volver a subir a la montaña rusa" se toma sobre la experiencia integrada, no sobre un canal aislado. Esta dualidad —granularidad interna, integración funcional— es uno de los pilares del diseño.</p>
+      </section>
+
+      <section id="emocion">
+        <h2 id="s-emocion">La emoción no se dispara: se construye</h2>
+        <p>El MP se aleja de las teorías de emociones discretas pre-programadas ("ira", "alegría" como botones innatos). Adopta una visión <strong>dimensional y constructivista</strong>, alineada con Russell (1980) y Barrett (2017): la experiencia emocional es un <strong>estado que se construye activamente en cada ciclo</strong>.</p>
+        <p>El "lienzo" es el <strong>Espacio de Significación $\mathcal{S}$</strong>: un mapa multidimensional cuyas dimensiones son ejes fundamentales de la experiencia subjetiva — típicamente <span class="axis-val">Valencia</span> (placer–displacer), <span class="axis-aro">Arousal</span> (activación–calma) y <span class="axis-ctl">Control/Amenaza</span>. Una emoción no es una etiqueta: es un <strong>punto (un vector) en este espacio</strong>.</p>
+
+        <div class="viz-panel reveal">
+          <div class="viz-hint">arrastra para rotar · rueda para zoom</div>
+          <div id="viz-space" class="viz-canvas"></div>
+          <div class="viz-caption"><b>El Espacio de Significación 𝒮 en 3D.</b> Cada emoción nombrada es solo una región de un espacio continuo. La trayectoria blanca es el episodio real del "Mecánico Ansioso": su estado $S$ pasa de la <em>concentración ansiosa</em> [−0.47, +0.57, −0.17] al <em>alivio con control</em> [+0.2, +0.3, +0.8] tras encontrar la avería. Explóralo en la <a href="simulacion.html">Simulación</a>.</div>
+        </div>
+
+        <p>En cada ciclo, el estado $S$ emerge integrando las significaciones modulares de <em>todas</em> las memorias activas, ponderadas por su activación y la atención que recibió cada módulo (Ec. 4.5c). Por eso el modelo genera con naturalidad <strong>estados mixtos</strong>: la nostalgia agridulce de una foto antigua es la suma de perceptemas felices y perceptemas de pérdida, activos a la vez.</p>
+        <p>Funcionalmente, $S$ actúa como un <strong>marcador somático computacional</strong> (Damasio, 1994) con tres roles: <strong>informa</strong> (evaluación rápida de la situación), <strong>motiva</strong> (entra directo al cálculo de Utilidad) y <strong>guía el aprendizaje</strong> (la discrepancia $\delta_S = S' - S$ es una señal maestra de plasticidad).</p>
+
+        <details class="tech">
+          <summary>Profundidad técnica · estado sentido vs. conducta expresiva</summary>
+          <div class="tech-body">
+            <p>La arquitectura distingue formalmente el <strong>estado interno sentido ($S$)</strong> de la <strong>conducta expresiva externa ($C_{expresiva}$)</strong>. Expresar una emoción (sonreír, gritar) es una acción motora seleccionada como cualquier otra, con un valor aprendido $V(C_{expresiva}|P_i)$ fuertemente moldeado por normas sociales vía aprendizaje vicario. Esto da cuenta de la <strong>regulación emocional</strong>: un agente puede estar en un estado $S$ de ira intensa e inhibir la acción de gritar si aprendió que es socialmente inadecuado. La emoción sentida y la emoción mostrada se disocian mecanísticamente — no por un módulo censor ad hoc, sino por el mismo cálculo de utilidad que gobierna toda acción.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="motivacion">
+        <h2 id="s-motivacion">FUP, FUN y ESFU: la brújula que se aprende</h2>
+        <p>Un sistema que solo aprende de recompensas externas no explica la curiosidad, el dominio de habilidades sin beneficio inmediato, ni las metas a largo plazo que exigen sacrificio presente. El MP postula una <strong>motivación intrínseca</strong> definida por dos polos abstractos:</p>
+        <ul>
+          <li><strong class="grad-fup">FUP — Fin Último Positivo:</strong> la dirección hacia estados de supervivencia, integridad, crecimiento, coherencia y florecimiento. Se inspira en las necesidades de autodeterminación (competencia, autonomía, relación; Deci &amp; Ryan, 2000) y en el sistema de aproximación conductual (BAS; Gray &amp; McNaughton, 2000).</li>
+          <li><strong class="grad-fun">FUN — Fin Último Negativo:</strong> la dirección hacia la amenaza, el daño, la desintegración y la frustración de las necesidades fundamentales. Corresponde funcionalmente al sistema de inhibición conductual (BIS) y de lucha-huida.</li>
+        </ul>
+        <p>No son metas concretas ("conseguir comida") sino los principios que subyacen a todas las metas: conseguir comida es instrumental al FUP de sobrevivir y florecer.</p>
+
+        <div class="viz-panel reveal">
+          <div class="viz-hint">arrastra para rotar</div>
+          <div id="viz-trees" class="viz-canvas"></div>
+          <div class="viz-caption"><b>Los árboles motivacionales.</b> La existencia del agente arranca en un "punto cero". Las experiencias alineadas con el bienestar se ramifican hacia arriba (árbol FUP, dorado); las asociadas al daño, hacia abajo (árbol FUN, rojo). Un perceptema nuevo nace cerca del origen y, mediante el aprendizaje asociativo, encuentra su lugar en una rama — adquiriendo su relevancia motivacional. El brillo de cada nodo es su $|ESFU|$.</div>
+        </div>
+
+        <p>La <strong>Escala de Significación del Fin Último (ESFU)</strong> es la métrica que cuantifica la posición de cualquier memoria o estado en ese mapa: la función $f_{esfu}$ (Ec. 4.2b) traduce un vector de significación a un escalar en $[-1, +1]$ — de máxima alineación con FUN a máxima alineación con FUP.</p>
+        <div class="intuition">
+          <span class="label">Lo crucial</span>
+          <p>La ESFU <strong>no es innata: se calibra con la experiencia</strong>. Es la formalización del <em>sistema de valores personal y dinámico</em> del agente. Y su valor absoluto, $|ESFU(P_i)|$, mide cuánto "importa vitalmente" un recuerdo — por eso dirige la atención: las memorias traumáticas y las extáticas son mucho más accesibles que las neutras. Lo que te importa define lo que ves.</p>
+        </div>
+      </section>
+
+      <section id="parecencia">
+        <h2 id="s-parecencia">Parecencia: cómo la mente reconoce y relaciona</h2>
+        <p>Percibir similitudes es la base del reconocimiento, la generalización, la categorización y la analogía. El MP la formaliza en dos niveles interconectados:</p>
+        <div class="grid-2">
+          <div class="glass">
+            <h4>Parecencia perceptual modular ($sim_{i,mod}$)</h4>
+            <p>Matching sensorial directo: comparar cada canal del estímulo actual con los prototipos correspondientes de cada memoria (Ec. 4.1, una similitud coseno por módulo). Es lo que te deja reconocer un rostro en la multitud o un timbre de voz al teléfono. Responde: <em>"¿esto se parece a la huella sensorial de aquella experiencia?"</em></p>
+          </div>
+          <div class="glass">
+            <h4>Parecencia asociativa intermodal ($A_{ij}$)</h4>
+            <p>Similitud conceptual entre memorias <em>ya existentes</em>, mediada por la fuerza de sus conexiones. La innovación está en su regla de aprendizaje (Ec. 4.14d): las conexiones no se reforzan solo por co-ocurrencia hebbiana, sino también por <strong>similitud perceptual</strong> entre módulos (dos objetos rojos) y —aún más potente— por <strong>similitud afectiva</strong> (una pieza musical y un paisaje conectados porque ambos evocaron el mismo asombro).</p>
+          </div>
+        </div>
+        <p>Esta parecencia asociativa enriquecida es la base computacional del pensamiento relacional y la analogía (Hofstadter &amp; Sander, 2013): agrupar experiencias no por su parecido superficial, sino por su estructura profunda o su <strong>resonancia emocional</strong> — una capacidad fundamental de la inteligencia abstracta.</p>
+      </section>
+
+      <section id="lenguaje">
+        <h2 id="s-lenguaje">Lenguaje y reglas: la experiencia hecha símbolo</h2>
+        <p>El MP no trata el lenguaje como un módulo simbólico aislado, sino como una capacidad <strong>anclada (grounded)</strong> en la red experiencial (Barsalou, 1999):</p>
+        <ul>
+          <li><strong>Grounding semántico.</strong> Las palabras son <strong>perceptemas de palabra</strong> ($P_{palabra}$). El "significado" de $P_{\text{tormenta}}$ no es una definición: es su red de asociaciones con los componentes modulares de experiencias concretas — el patrón visual de nubes negras, el sonido del trueno, la sensación de lluvia fría, y las valoraciones afectivas de cada uno. Procesar la palabra evoca una <strong>simulación interna multisensorial y afectiva</strong>: eso <em>es</em> su significado subjetivo.</li>
+          <li><strong>Pragmática contextual.</strong> El contexto pre-activa perceptemas que se integran con los de las palabras: "qué día tan bonito" genera una $S$ de sinceridad bajo el sol y una $S$ de ironía bajo el aguacero. La pragmática no necesita un módulo: emerge de la propagación.</li>
+          <li><strong>Sintaxis dual.</strong> Las regularidades gramaticales básicas se aprenden implícitamente como hábitos asociativos ($\Delta A_{ij}$ entre categorías de palabras). Las estructuras complejas y novedosas se manejan en el <strong>Modo Deliberativo</strong>, donde el Control Ejecutivo aplica activamente <strong>perceptemas de regla</strong> ($P_{regla}$) abstraídos por minería de patrones. La gramática es, así, hábito + esfuerzo consciente — no un órgano innato.</li>
+        </ul>
+        <details class="tech">
+          <summary>Profundidad técnica · qué es una regla en el MP</summary>
+          <div class="tech-body">
+            <p>Una <strong>$P_{regla}$</strong> es una abstracción de patrones funcionales: aprendizajes de "cómo hacer las cosas" que se consolidan porque seguirlos conduce a resultados FUP (comunicación exitosa, aceptación social, predicción correcta). Se forman por un proceso continuo de fondo: el sistema almacena trazas de secuencias de activación, las categoriza por clustering contextual ($P_{perro} \rightarrow P_{sustantivo}$), y un algoritmo de minería de secuencias detecta patrones frecuentes y fiables. Cuando un patrón supera umbrales estadísticos, se crea el $P_{regla}$: prototipo perceptual nulo (es puramente conceptual), significación inicial neutra que se vuelve positiva si seguir la regla rinde FUP, y conexiones fuertes y ordenadas con las categorías que lo componen. El mismo mecanismo cubre gramática, normas sociales y reglas lógicas.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="social">
+        <h2 id="s-social">Aprender de otros: la jerarquía de la experiencia</h2>
+        <p>Gran parte del conocimiento humano no viene del ensayo y error propio sino de <strong>observar a los demás</strong> (Bandura, 1977). El MP integra el aprendizaje vicario con tres refinamientos psicológicamente plausibles (Ec. 4.16):</p>
+        <ol>
+          <li><strong>Inferencia empática del resultado.</strong> El observador no tiene acceso al feedback interno del otro: debe <em>inferirlo</em> interpretando su conducta expresiva (rostro, tono, postura) a través de sus propios perceptemas emocionales — una simulación empática que estima si la consecuencia fue FUP o FUN para el otro.</li>
+          <li><strong>Modulación por significación del modelo.</strong> No aprendemos igual de todo el mundo: la tasa vicaria $\eta'_V$ se amplifica con la relevancia $|ESFU|$ del perceptema que representa a la persona observada. Aprendemos más intensamente de quienes nos importan — padres, mentores, seres queridos.</li>
+          <li><strong>Jerarquía de la experiencia ($\lambda$).</strong> No toda experiencia pesa igual:
+            <span class="tag-row"><span class="chip gold">directa λ = 1.0</span><span class="chip cyan">vicaria λ ≈ 0.5</span><span class="chip">simulada λ ≈ 0.1</span></span>
+            Lo vivido en carne propia reconfigura la red con máxima fuerza; lo observado, a la mitad; lo meramente imaginado en el Modo Deliberativo, a una décima parte — lo que permite explorar ideas sin que reescriban nuestras convicciones, salvo que se refuercen una y otra vez.</li>
+        </ol>
+      </section>
+
+      <section id="self">
+        <h2 id="s-self">El self emergente: autoconcepto, autoestima, meta-emoción</h2>
+        <p>El "yo" no es un homúnculo central: es una <strong>estructura dinámica que se aprende</strong> con los mismos mecanismos que el resto del conocimiento.</p>
+        <ul>
+          <li><strong>Autoconcepto ($X_{self}$):</strong> una sub-red funcional organizada alrededor de perceptemas del self ($P_{self}$) que anclan la identidad en la experiencia: el esquema corporal (módulos interoceptivo y propioceptivo), la memoria autobiográfica (hubs hacia los episodios cruciales de la narrativa personal), los roles y rasgos ("soy padre", "soy introvertido") y —crítico— la <strong>valoración social internalizada</strong>: cómo creo que me ven los que me importan.</li>
+          <li><strong>Autoestima:</strong> no es un rasgo fijo sino la <strong>significación global emergente</strong> ($\vec{s}_{self,global}$) cuando la sub-red del self está activa. Se actualiza continuamente por dos vías: los logros que acercan al FUP (competencia) y el feedback social — en línea con la Teoría del Sociómetro (Leary &amp; Baumeister, 2000): la autoestima como monitor del estatus y la aceptación social.</li>
+          <li><strong>Meta-emoción:</strong> el sistema puede tratar su propio estado $S$ como un input interno. Mediante clustering sobre el historial de estados, forma <strong>perceptemas de meta-emoción</strong> ($P_{meta}$): conceptos sobre sus propios patrones de sentir ("mi ansiedad pre-examen"). Su activación es el correlato funcional de la <em>conciencia emocional</em>; su significación $\vec{s}_{meta}$ es el sentimiento de segundo orden — cómo me siento acerca de sentirme así.</li>
+        </ul>
+      </section>
+
+      <section id="plasticidad">
+        <h2 id="s-plasticidad">Plasticidad estructural: nacer, integrarse, olvidar</h2>
+        <p>El aprendizaje no se limita a ajustar parámetros: la red puede <strong>alterar su propia estructura</strong>, definiendo un ciclo de vida completo para cada memoria:</p>
+        <div class="grid-3">
+          <div class="glass"><h4>1 · Nacimiento</h4><p>Si la mejor coincidencia no supera el <strong>umbral de novedad</strong> ($\max_i sim_{i,global} &lt; \theta_{novedad}$), la experiencia merece representación propia: nace un perceptema "cero" — prototipos desde el estímulo, significaciones desde el $S$ que provocó, peso bajo, sin conexiones.</p></div>
+          <div class="glass"><h4>2 · Integración</h4><p>El nuevo nodo adquiere significado <em>solo</em> a través de futuras asociaciones: el aprendizaje $\Delta A_{ij}$ lo teje a la red y le encuentra lugar en los árboles FUP/FUN. Un recuerdo aislado es un recuerdo sin sentido todavía.</p></div>
+          <div class="glass"><h4>3 · Olvido</h4><p>El peso $w_i$ decae con el desuso ($-\eta_{w_{decay}} w_i$). Bajo el <strong>umbral de olvido</strong> ($w_i &lt; \theta_{olvido}$), el nodo se poda con todas sus conexiones. El olvido no es un fallo: es la optimización que evita la saturación y mantiene eficiente la recuperación.</p></div>
+        </div>
+        <p>"Usa lo que importa, o piérdelo": la estructura de la memoria termina reflejando, dinámicamente, la historia de interacciones <em>significativas</em> del agente con su mundo.</p>
+      </section>
+
+      <div data-pagenav></div>
+    </div>
+
+    <nav class="toc" data-toc></nav>
+  </div>
+
+</main>
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="js/main.js"></script>
+<script defer src="vendor/three.min.js"></script>
+<script defer src="js/viz-core.js"></script>
+<script defer src="js/viz-fundamentos.js"></script>
+</body>
+</html>

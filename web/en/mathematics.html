@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathematics — Percepteme Model</title>
+<meta name="description" content="Complete compendium of the Percepteme Model's equations: similarity, attention, activation, propagation, signification, UESS, utility, selection, prediction errors and all learning rules, with breakdowns and psychological interpretation.">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+<main>
+
+  <header class="page-hero">
+    <div class="wrap">
+      <span class="kicker">04 · Formal specification</span>
+      <h1>The <span class="grad">equations</span> of the mind</h1>
+      <p class="lead">Every canonical equation of the model, one by one: what it computes, what each term means, why it exists and which psychological phenomenon it formalizes. The numeric examples come from the real trace of the <a href="simulation.html">Anxious Mechanic Simulation</a>.</p>
+      <p class="tag-row">
+        <span class="chip cyan">Stage 1 · 6 equations</span><span class="chip">Stage 2 · 1</span><span class="chip">Stage 3 · 5</span><span class="chip green">Stage 5 · 12</span><span class="chip gold">Motivation · 2</span>
+      </p>
+    </div>
+  </header>
+
+  <div class="wrap layout-toc">
+    <div data-toc-source>
+
+      <section id="preliminares">
+        <h2 id="m-notacion">Essential notation</h2>
+        <div class="tbl-scroll">
+          <table class="tbl">
+            <tr><th>Symbol</th><th>Meaning</th></tr>
+            <tr><td>$\vec{v}$, $\mathbf{M}$, $\mathcal{S}$</td><td>Vector, matrix, set/space. Components: $v_k$, $M_{ij}$.</td></tr>
+            <tr><td>$\|\vec{v}\|_2 = \sqrt{\textstyle\sum_k v_k^2}$</td><td>Euclidean norm: a vector's magnitude or intensity.</td></tr>
+            <tr><td>$\vec{u}\cdot\vec{v} = \textstyle\sum_k u_k v_k$</td><td>Dot product: alignment between two vectors.</td></tr>
+            <tr><td>$\sigma(x) = 1/(1+e^{-x})$</td><td>Sigmoid: squashes any value into (0, 1) with neuron-like threshold behavior.</td></tr>
+            <tr><td>$\eta, \beta, \alpha, \gamma, \lambda, \kappa, \tau, k, b, \theta$</td><td>The "knobs": learning rates, temperatures, balances, discounts, reality factors, rationality, sensitivities, biases and thresholds (see <a href="architecture.html#parametros">Architecture</a>).</td></tr>
+            <tr><td>$\mathbf{E}=\{E_{mod}\}$, $\mathbf{P}_i$, $\mathbf{S}_i$, $\mathbf{A}$, $\mathbf{C}_i$, $w_i$</td><td>Modular stimulus; percepteme $i$'s prototypes and significances; association matrix; behavioral tendencies; weight.</td></tr>
+            <tr><td>$\vec{a}$, $S$, $U$, $C$, $R$, $\delta$</td><td>Network activation; Global Signification; utility; action; reward; error signals.</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <section id="motivacion">
+        <h2 id="m-esfu">The compass: UESS</h2>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Eq. 4.2</span><span class="eq-title">Ultimate End Signification Scale</span><span class="eq-stage">Motivation</span></header>
+          <div class="eq-display">$$UESS = f_{uess}(\vec{s}_{global}) \;\rightarrow\; [-1, +1]$$</div>
+          <div class="eq-body">
+            <p><strong>Why it exists.</strong> A feeling is a complex vector; the system additionally needs to know how <em>relevant</em> that feeling is for its long-term well-being. The UESS translates any affective valuation onto the vital compass: $-1$ = maximal alignment with the UNE (harm), $+1$ = maximal alignment with the UPE (flourishing).</p>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Eq. 4.2b</span><span class="eq-title">Algorithmic proposal for $f_{uess}$</span><span class="eq-stage">Motivation</span></header>
+          <div class="eq-display">$$UESS = \text{clip}\!\left(\text{sign}(s_{val})\cdot\left[(k_{val}\cdot|s_{val}|)+\left(k_{thr}\cdot\frac{1-s_{thr\_ctrl}}{2}\right)\right]\cdot(1+k_{aro}\cdot s_{aro}),\,-1,+1\right)$$</div>
+          <div class="eq-body">
+            <div class="eq-terms">
+              <div>$s_{val}, s_{aro}, s_{thr\_ctrl}$</div><div>Valence, arousal and control/threat components of $\vec{s}_{global}$.</div>
+              <div>$\text{sign}(s_{val})$</div><div>The sign of valence decides the <strong>direction</strong>: toward UPE (+) or UNE (−).</div>
+              <div>$k_{val}\cdot|s_{val}|$</div><div>The contribution of valence <strong>magnitude</strong> to relevance.</div>
+              <div>$\frac{1-s_{thr\_ctrl}}{2}$</div><div>Transforms the Control axis into <strong>"vulnerability"</strong>: less perceived control = a more significant experience for the compass.</div>
+              <div>$(1+k_{aro}\cdot s_{aro})$</div><div>The <strong>arousal amplifier</strong>: intense emotions — good or bad — count as more significant.</div>
+              <div>$\text{clip}(\cdot,-1,+1)$</div><div>Bounds the result to the scale's range.</div>
+            </div>
+            <p><strong>Numeric example (Marco, "Belt Failure" memory).</strong> With $\vec{s} = [-0.5, +0.6, +0.2]$ and sensitivities $k_{val}=0.5$, $k_{thr}=0.5$, $k_{aro}=0.2$: direction $= -1$; magnitude $= 0.5\cdot0.5 + 0.5\cdot\frac{1-0.2}{2} = 0.25+0.20 = 0.45$; amplifier $= 1+0.2\cdot0.6 = 1.12$. Result: $-1 \cdot 0.45 \cdot 1.12 = -0.504$ — a memory moderately aligned with the UNE: negative and motivationally relevant, something to avoid or resolve.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="etapa1">
+        <h2 id="m-e1">Stage 1 · Perception and Activation</h2>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Eq. 4.1</span><span class="eq-title">Modular Similarity</span><span class="eq-stage">Stage 1</span></header>
+          <div class="eq-display">$$sim_{i,mod}=\frac{E_{mod}\cdot\vec{p}_{i,mod}}{\max\!\left(\|E_{mod}\|_{2}\cdot\|\vec{p}_{i,mod}\|_{2},\,\epsilon\right)}$$</div>
+          <div class="eq-body">
+            <div class="eq-terms">
+              <div>$E_{mod}$</div><div>The current stimulus in modality $mod$ (e.g.: the features of the sound I am hearing).</div>
+              <div>$\vec{p}_{i,mod}$</div><div>The prototype stored in memory $P_i$ for that modality.</div>
+              <div>numerator / denominator</div><div>This is a <strong>cosine similarity</strong>: it measures likeness of <em>shape</em> (structural pattern) while ignoring magnitude — a sound is "the same" even if louder. $\epsilon$ prevents division by zero.</div>
+            </div>
+            <p><strong>What it formalizes.</strong> Perception's most basic act: <em>"what does this resemble, compared with everything I have lived?"</em>, channel by channel. It is the massive parallel matching underlying recognition of a face, a voice, a texture.</p>
+            <p><strong>Numeric example.</strong> Real sound $[0.75, 0.65, 0.88]$ vs. broken-belt prototype $[0.7, 0.6, 0.8]$: dot product $=1.619$, product of norms $=1.326 \times 1.221 = 1.619$ → $sim = 1.0$. A perfect structural match: the first big piece of diagnostic evidence.</p>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Eq. 4.1.1b</span><span class="eq-title">Raw Attentional Weight</span><span class="eq-stage">Stage 1</span></header>
+          <div class="eq-display">$$RawW_{att,i,mod}=b_{att}+k_{int}\cdot I_{norm}(E_{mod})+k_{rel}\cdot Rel_{norm}(P_{i})+k_{s\_mod}\cdot I_{s}(\vec{s}_{i,mod})$$</div>
+          <div class="eq-body">
+            <div class="eq-terms">
+              <div>$b_{att}$</div><div>Base attention: everything gets a minimum of consideration.</div>
+              <div>$I_{norm}(E_{mod})$</div><div><strong>Bottom-up salience:</strong> the normalized intensity of the stimulus. A loud horn grabs the spotlight on its own.</div>
+              <div>$Rel_{norm}(P_i)$</div><div><strong>Global top-down relevance:</strong> the normalized $|UESS(P_i)|$ — how vitally the candidate memory matters.</div>
+              <div>$I_s(\vec{s}_{i,mod})$</div><div><strong>Module-specific top-down affective salience:</strong> the intensity ($\|\cdot\|_2$) of the signification stored in that module of that memory. What hurt or amazed through one channel pulls focus toward that channel.</div>
+              <div>$k_{int}, k_{rel}, k_{s\_mod}$</div><div>The agent's sensitivities to each factor (attentional traits).</div>
+            </div>
+            <p><strong>What it formalizes.</strong> That resemblance is not enough: a whisper of your name beats an irrelevant loud noise. Attention is an <em>interest</em> score blending the physical with the motivational. Example: "belt" hypothesis 0.890 vs. "pump" 0.850 — the belt wins interest <em>because its memory matters more</em> (higher $|UESS|$) and carries more module-specific emotion ($I_s = 0.806$ vs. $0.707$).</p>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Eq. 4.1.2</span><span class="eq-title">Attention Normalization (Softmax)</span><span class="eq-stage">Stage 1</span></header>
+          <div class="eq-display">$$W_{att,i,mod}=\frac{e^{\tau\cdot RawW_{att,i,mod}}}{\sum_{m'\in\mathcal{M}}e^{\tau\cdot RawW_{att,i,m'}}+\epsilon}$$</div>
+          <div class="eq-body">
+            <div class="eq-terms">
+              <div>softmax</div><div>Turns raw interests into a <strong>distribution summing to 1</strong>: attention is a limited, competitive resource — giving more to one thing takes it from the rest.</div>
+              <div>$\tau$</div><div>The <strong>focus dial</strong>: high $\tau$ = tunnel vision (familiar, controlled situations); low $\tau$ = diffuse, exploratory attention (unknown situations).</div>
+            </div>
+            <p><strong>Numeric example.</strong> With $\tau=1.5$: $e^{1.335}=3.80$, $e^{1.275}=3.58$ → belt $= 3.80/7.38 = 51.5\%$, pump $= 48.5\%$. Marco's spotlight is almost perfectly split: genuine diagnostic uncertainty.</p>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Eq. 4.1c</span><span class="eq-title">Attended Global Similarity</span><span class="eq-stage">Stage 1</span></header>
+          <div class="eq-display">$$sim_{i,global}=\sum_{mod\in\mathcal{M}}W_{att,i,mod}\cdot sim_{i,mod}$$</div>
+          <div class="eq-body">
+            <p><strong>What it formalizes.</strong> The fusion of objective perception with the subjective filter: a similarity average weighted by attention. It does not answer <em>"does it look alike?"</em> but <em>"does it look alike in the aspects that matter to me now?"</em>. Example (adding the visual channel of the engine's vibration): belt $= 1.0\cdot0.515 + 0.7\cdot0.55 = 0.900$; pump $= 0.993\cdot0.485 + 0.6\cdot0.45 = 0.752$. Attention <strong>amplified</strong> a difference the raw similarity barely showed.</p>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Eq. 4.3e</span><span class="eq-title">Base Activation</span><span class="eq-stage">Stage 1</span></header>
+          <div class="eq-display">$$a_{i}^{(0)}=\sigma\!\left(k_{sim\_global}\cdot sim_{i,global}\cdot w_{i}+b_{i}\right)$$</div>
+          <div class="eq-body">
+            <div class="eq-terms">
+              <div>$sim_{i,global}\cdot w_i$</div><div>Relevant resemblance × memory strength: a strong memory needs a fainter cue to wake than a weak one.</div>
+              <div>$\sigma(\cdot)$, $b_i$</div><div>A biased neural threshold: only sufficiently strong signals produce significant activation, bounded to $[0,1]$.</div>
+            </div>
+            <p><strong>What it formalizes.</strong> Why, faced with a stimulus, some memories "leap" into consciousness while related others remain latent. Example: belt $\sigma(0.900\cdot1.3-0.5)=\sigma(0.67)=0.66$; pump $\sigma(0.752\cdot0.9-0.5)=\sigma(0.177)=0.54$.</p>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Eq. 4.4</span><span class="eq-title">Associative Propagation</span><span class="eq-stage">Stage 1</span></header>
+          <div class="eq-display">$$\vec{a}(t+1)=\sigma\!\left(\mathbf{A}^{T}\,\vec{a}(t)+\vec{a}^{(0)}\right), \qquad \vec{a}_{final}=\vec{a}(T_{prop})$$</div>
+          <div class="eq-body">
+            <div class="eq-terms">
+              <div>$\mathbf{A}^T\,\vec{a}(t)$</div><div>One step of flow: activation travels along the network's "highways".</div>
+              <div>$+\,\vec{a}^{(0)}$</div><div>The <strong>anchor to reality</strong>: current perception is re-injected at every step, preventing thought from derailing.</div>
+              <div>$T_{prop}$</div><div>Steps until stabilization (3 in the reference configuration).</div>
+            </div>
+            <p><strong>What it formalizes.</strong> The train of thought: seeing a friend's face does not only activate their percepteme — it awakens conversations, feelings, plans. $\vec{a}_{final}$ is the complete constellation: the contextualized interpretation of the situation. Marco's example after one step: the $P_{Knocking}$ concept rises to 0.675 (evoked by <em>both</em> hypotheses), and $P_{Client}$ — untouched by perception — wakes to 0.378 by association: the pressure begins to be felt.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="etapa2">
+        <h2 id="m-e2">Stage 2 · Emergence of Signification</h2>
+        <div class="eq-card">
+          <header><span class="eq-num">Eq. 4.5c</span><span class="eq-title">Global Signification</span><span class="eq-stage">Stage 2</span></header>
+          <div class="eq-display">$$S=\frac{\sum_{i=1}^{N}a_{final,i}\left(\sum_{mod\in\mathcal{M}}W_{att,i,mod}\cdot\vec{s}_{i,mod}\right)}{\sum_{i=1}^{N}a_{final,i}+\epsilon}$$</div>
+          <div class="eq-body">
+            <div class="eq-terms">
+              <div>$a_{final,i}$</div><div><strong>First weighting level:</strong> the most active memories (most central to the context) weigh more in the global feeling.</div>
+              <div>$W_{att,i,mod}$</div><div><strong>Second level:</strong> within each memory, the modules that received more attention contribute more of their affective "opinion".</div>
+              <div>$\vec{s}_{i,mod}$</div><div>The intrinsic valuation of that sensory component of that memory.</div>
+              <div>denominator</div><div>Normalizes: $S$ is a weighted average — a stable point of the space $\mathcal{S}$.</div>
+            </div>
+            <p><strong>What it formalizes.</strong> The recipe of feeling: the emotional state as a <strong>cocktail</strong> of the valuations of all evoked memories. From here come mixed states (bittersweet nostalgia) and the modulation by memory vividness. Example: with $\vec{a}_{final}=[0.675, 0.671, 0.647, 0.378]$ and Marco's four feeling vectors, $S = [-0.47, +0.57, -0.17]$ — <em>anxious concentration</em>: unpleasant, alert, slightly overwhelmed.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="etapa3">
+        <h2 id="m-e3">Stage 3 · Evaluation and Decision</h2>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Eq. 4.17</span><span class="eq-title">Prediction of Consequences</span><span class="eq-stage">Stage 3</span></header>
+          <div class="eq-display">$$S_{pred,k}^{\prime}=G\!\left(\sigma\!\left(\mathbf{A}^{T}(\vec{a}_{final}+\vec{a}_{C_{k}})\right),\,\{\mathbf{S}_{i}\}\right)$$</div>
+          <div class="eq-body">
+            <div class="eq-terms">
+              <div>$\vec{a}_{C_k}$</div><div>The <strong>intention</strong>: a vector that activates the candidate action's percepteme ($P_{action\_k}$).</div>
+              <div>$\mathbf{A}^T(\cdot)$</div><div>One propagation step: the network, having learned event sequences, evokes the most probable consequent pattern.</div>
+              <div>$G(\cdot,\{\mathbf{S}_i\})$</div><div>The emergence function (Eq. 4.5c) applied to the predicted pattern: the <em>feel</em> of that future.</div>
+            </div>
+            <p><strong>What it formalizes.</strong> The hunch: a fast, unconscious mental simulation of how I will feel if I act. Prediction <strong>is not a separate module</strong>: it is latent activation of the same associative network. Example: simulating "check the belt" activates $P_{DiagnosticProgress}$ ($\vec{s}=[+0.5,+0.3,+0.7]$) and the hunch comes out $S' = [-0.10, +0.60, +0.40]$ — <em>tense progress</em>: the bad feeling drops, control rises.</p>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Eq. 4.20</span><span class="eq-title">Meta-State Value Function</span><span class="eq-stage">Stage 3 · internal model</span></header>
+          <div class="eq-display">$$V_{UESS}:\;\mathcal{S}\rightarrow[-1,+1]$$</div>
+          <div class="eq-body">
+            <p><strong>What it is.</strong> The internal "appraiser": a learned function approximator (ideally an MLP) that estimates the <strong>long-term strategic value</strong> of being in an affective state $S$ — not by how it feels, but by where it tends to lead. It is the wisdom that makes it possible to value the unpleasant effort that leads to achievement. It is learned via <a href="#m-td">TD-learning</a> (below, Stage 5).</p>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Eq. 4.6c</span><span class="eq-title">Utility</span><span class="eq-stage">Stage 3</span></header>
+          <div class="eq-display">$$U(C_{k},\dots)=\alpha\cdot\left(\frac{\sum_{i}a_{final,i}\,V(C_{k}|P_{i})}{\sum_{i}a_{final,i}+\epsilon}\right)+(1-\alpha)\cdot V_{UESS}(S_{pred,k}^{\prime})$$</div>
+          <div class="eq-body">
+            <div class="eq-terms">
+              <div>first term</div><div><strong>Immediate Value:</strong> the average of the habits $V(C_k|P_i)$ of the active memories — the voice of the autopilot and the impulse.</div>
+              <div>$V_{UESS}(S'_{pred,k})$</div><div><strong>Future Goal Value:</strong> wisdom evaluating the hunch — the voice of strategy and values.</div>
+              <div>$\alpha\in[0,1]$</div><div>The personality balance: $\alpha\to1$ impulsive/short-termist, $\alpha\to0$ foresighted/value-driven.</div>
+            </div>
+            <p><strong>Numeric example.</strong> Marco ($\alpha=0.5$): Immediate Value $= \frac{0.671\cdot0.9 + 0.647\cdot0.1 + 0.675\cdot0.6}{1.993} = 0.539$; Future Value $= V_{UESS}([-0.1,+0.6,+0.4]) = 0.7$. $U = 0.5\cdot0.539 + 0.5\cdot0.7 = 0.620$.</p>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Eq. 4.7</span><span class="eq-title">Action Selection (Softmax)</span><span class="eq-stage">Stage 3</span></header>
+          <div class="eq-display">$$P(C=C_{k}|\dots)=\frac{\exp\!\left(\beta\cdot U(C_{k},\dots)\right)}{\sum_{j=1}^{L}\exp\!\left(\beta\cdot U(C_{j},\dots)\right)}$$</div>
+          <div class="eq-body">
+            <div class="eq-terms">
+              <div>$\beta$</div><div>Inverse temperature: high $\beta$ = nearly always the best option (<strong>exploitation</strong>); low $\beta$ = flat probabilities, trying alternatives (<strong>exploration</strong>) — essential for continued learning.</div>
+            </div>
+            <p><strong>Numeric example.</strong> With $\beta=2.0$, $U_{belt}=0.620$, $U_{pump}=0.500$: $P(\text{belt}) = \frac{e^{1.24}}{e^{1.24}+e^{1.00}} = 55.9\%$, $P(\text{pump})=44.1\%$. The decided-but-uncertain mind, as a distribution.</p>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Eq. 4.7b</span><span class="eq-title">Deliberative Meta-Utility</span><span class="eq-stage">Stage 3 · deliberative mode</span></header>
+          <div class="eq-display">$$U_{final}(C_{cand}) = (1-\kappa)\cdot UESS(S'_{cand}) + \kappa\cdot\text{FormalValidity}(C_{cand})$$</div>
+          <div class="eq-body">
+            <div class="eq-terms">
+              <div>$UESS(S'_{cand})$</div><div>The <strong>affective path's</strong> score: the predicted well-being of the conclusion.</div>
+              <div>$\text{FormalValidity}$</div><div>The <strong>logical path's</strong> score: high if the conclusion results from valid inferences.</div>
+              <div>$\kappa$</div><div>The agent's <strong>rationality index</strong>: the arbiter of the head-heart conflict.</div>
+            </div>
+            <p><strong>Numeric example (the client conflict, $\kappa=0.6$).</strong> Logical option ("inform bluntly": validity 0.9, $UESS(S')=-0.1$): $U = 0.4\cdot(-0.1)+0.6\cdot0.9 = +0.50$. Creative option ("offer a coffee": validity 0.3, $UESS(S')=+0.7$): $U = 0.4\cdot0.7+0.6\cdot0.3 = +0.46$. Logic wins — barely, and <em>because</em> Marco is predominantly rational. Another $\kappa$, another person, another decision.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="etapa5">
+        <h2 id="m-e5">Stage 5 · Error signals</h2>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Eq. 4.19</span><span class="eq-title">Intrinsic Reward</span><span class="eq-stage">Stage 5</span></header>
+          <div class="eq-display">$$R_{intrinsic}=\eta_{Rint}\cdot\left(UESS(S')-UESS(S)\right)$$</div>
+          <div class="eq-body">
+            <p><strong>What it formalizes.</strong> The agent rewards or punishes <em>itself</em> for progress along its vital compass. It is the PM's solution to classical RL's reward-sparsity problem: a dense, continuous, autonomous signal. Example: from anxious concentration ($UESS\approx-0.45$) to relief with control ($UESS\approx+0.60$): $R_{int} = 1.0\cdot(0.60-(-0.45)) = +1.05$ — the deep satisfaction of resolving the uncertainty.</p>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Eq. 4.8</span><span class="eq-title">Affective Error</span><span class="eq-stage">Stage 5</span></header>
+          <div class="eq-display">$$\delta_{S}=S'-S$$</div>
+          <div class="eq-body">
+            <p><strong>What it formalizes.</strong> Emotional surprise, dimension by dimension: the previous state $S$ acts as the implicit prediction of the immediate one. It is the signal for affective re-evaluation — learning to <em>feel</em> in a more appropriate, predictive way.</p>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Eq. 4.21</span><span class="eq-title">Perceptemic Dissonance</span><span class="eq-stage">Stage 5</span></header>
+          <div class="eq-display">$$\delta_{P,mod}=\bigl\|\,E'_{real,mod}\;-\;\vec{p}^{\,\prime}_{pred,k,mod}\,\bigr\|_{2}$$</div>
+          <div class="eq-body">
+            <p><strong>What it formalizes.</strong> The <em>perceptual</em> surprise — and crucially, a <strong>modular</strong> one: which sensory channel failed in the prediction. It is the "guilty stimulus" identification mechanism, the basis of affective learning's precise credit assignment. It is the functional analogue of the Free Energy Principle's "surprise", turned into concrete architecture.</p>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Eq. 4.9</span><span class="eq-title">Value Error</span><span class="eq-stage">Stage 5</span></header>
+          <div class="eq-display">$$\delta_{R}=(R_{external}+R_{intrinsic})-U(C,S,\text{Goals})$$</div>
+          <div class="eq-body">
+            <p><strong>What it formalizes.</strong> Was the action, all told, better ($\delta_R>0$) or worse ($\delta_R<0$) than expected? The mother signal of habit reinforcement. Example: $\delta_R = (0.0 + 1.05) - 0.620 = +0.43$ — Marco's hypothesis was wrong, yet the outcome (finding the real fault) exceeded expectations: a positive value surprise.</p>
+          </div>
+        </div>
+
+        <h2 id="m-delta">Stage 5 · Learning rules Δ</h2>
+        <p class="muted">Applied to the perceptemes that were active during the experience ($a_{final,i} > \theta_{learn}$).</p>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Eq. 4.22</span><span class="eq-title">Modular Credit Assignment</span><span class="eq-stage">Stage 5 · affective Δ</span></header>
+          <div class="eq-display">$$W_{learn,mod}^{\prime\prime}=\frac{\delta_{P,mod}}{\sum_{m'\in\mathcal{M}}\delta_{P,m'}+\epsilon}$$</div>
+          <div class="eq-body">
+            <p><strong>What it formalizes.</strong> Each module's normalized "guilt" in the total surprise: the global affective error will be distributed toward the channel that failed most at predicting.</p>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Eq. 4.10c</span><span class="eq-title">Modular Signification Adjustment</span><span class="eq-stage">Stage 5 · affective Δ</span></header>
+          <div class="eq-display">$$\vec{s}_{i,mod}\leftarrow\vec{s}_{i,mod}+\eta_{s}\cdot a_{final,i}\cdot W_{learn,mod}^{\prime\prime}\cdot\delta_{S}$$</div>
+          <div class="eq-body">
+            <p><strong>What it formalizes.</strong> The <em>directed</em> re-evaluation of a memory's "emotional color": if a meal produced unexpected malaise ($\delta_S$ negative) and the dissonance was in the smell (high $\delta_{P,olf}$), the affective valuation <em>of that meal's smell</em> turns negative — not the whole dish's. Surgical-precision affective learning. Self-esteem also updates here, when the active perceptemes belong to the self.</p>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Eq. 4.11b</span><span class="eq-title">Modular Prototype Adjustment</span><span class="eq-stage">Stage 5 · perceptual Δ</span></header>
+          <div class="eq-display">$$\vec{p}_{i,mod}\leftarrow\vec{p}_{i,mod}+\eta_{p}\cdot a_{final,i}\cdot\left(E_{mod}-\vec{p}_{i,mod}\right)$$</div>
+          <div class="eq-body">
+            <p><strong>What it formalizes.</strong> "Mental images" are corrected toward reality: the term $(E_{mod}-\vec{p}_{i,mod})$ literally <em>pulls</em> the prototype toward what was perceived, in proportion to how active the memory was.</p>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Eq. 4.12</span><span class="eq-title">Habit (Action Value) Adjustment</span><span class="eq-stage">Stage 5 · behavioral Δ</span></header>
+          <div class="eq-display">$$V(C|P_{i})\leftarrow V(C|P_{i})+\eta_{C}\cdot a_{final,i}\cdot\delta_{R}$$</div>
+          <div class="eq-body">
+            <p><strong>What it formalizes.</strong> Contextual reinforcement: if the action turned out better than expected in this context, the tendency to repeat it there grows. Example: $\Delta V(\text{CheckBelt}|\text{Knocking}) = 0.1\cdot0.671\cdot0.43 \approx +0.029$ — the hypothesis failed, but as a <em>diagnostic step</em> it was useful, and the system recognizes that.</p>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Eq. 4.13b</span><span class="eq-title">Motivated Weight Adjustment</span><span class="eq-stage">Stage 5 · memory Δ</span></header>
+          <div class="eq-display">$$w_{i}\leftarrow\max\!\left(\epsilon_{w},\; w_{i}+\left(\eta_{w_{use}}+\eta_{w_{uess}}\cdot|UESS(P_{i})|\right)\cdot a_{final,i}-\eta_{w_{decay}}\cdot w_{i}\right)$$</div>
+          <div class="eq-body">
+            <div class="eq-terms">
+              <div>$\eta_{w_{use}}\cdot a_{final,i}$</div><div>Growth through <strong>use</strong>: what gets evoked, consolidates.</div>
+              <div>$\eta_{w_{uess}}\cdot|UESS(P_i)|$</div><div>Growth through <strong>motivational relevance</strong>: what vitally matters consolidates more — traumas and ecstasies included.</div>
+              <div>$-\eta_{w_{decay}}\cdot w_i$</div><div><strong>Decay</strong>: disuse fades. It is the antechamber of structural forgetting.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Eq. 4.14d</span><span class="eq-title">Modular Association Adjustment ★</span><span class="eq-stage">Stage 5 · structural Δ</span></header>
+          <div class="eq-display">$$\Delta A_{ij}=\eta_{A}a_{fi}a_{fj}+\eta_{simP}\!\sum_{mod} W_{mod}^{\prime\prime}f\!\left(sim(\vec{p}_{i,mod},\vec{p}_{j,mod})\right)+\eta_{simS}\!\sum_{mod} W_{mod}^{\prime\prime\prime}g\!\left(sim(\vec{s}_{i,mod},\vec{s}_{j,mod})\right)-\eta_{decayA}A_{ij}$$</div>
+          <div class="eq-body">
+            <div class="eq-terms">
+              <div>$\eta_{A}a_{fi}a_{fj}$</div><div>The classic <strong>Hebbian</strong> term: co-activation → connection ("what fires together wires together").</div>
+              <div>$\eta_{simP}\sum(\cdot)$</div><div><strong>Perceptual similarity:</strong> memories that <em>resemble</em> each other in sensory modules connect even if they never co-occurred.</div>
+              <div>$\eta_{simS}\sum(\cdot)$</div><div><strong>Affective similarity:</strong> memories that <em>felt</em> the same connect — the basis of deep analogy and emotional resonance.</div>
+              <div>$-\eta_{decayA}A_{ij}$</div><div>Decay: highways without traffic fade away.</div>
+              <div>$W''_{mod}, W'''_{mod}$</div><div>Modal importance weights based on the modules' affective salience.</div>
+            </div>
+            <p><strong>Why it is the star equation.</strong> It distinguishes <em>analogical</em> association from mere co-occurrence. It is what lets thought flow along surprising paths (a song evokes a landscape through shared melancholy), what implements emergent prediction (by reinforcing sequences), and what Prometheus validates empirically by measuring the asymptotic density of the matrix $\mathbf{A}$.</p>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Eq. 4.16</span><span class="eq-title">Vicarious Learning</span><span class="eq-stage">Stage 5 · social Δ</span></header>
+          <div class="eq-display">$$\Delta V(C_{own}|P_{i})=\lambda_{vicarious}\cdot\eta_{V}^{\prime}\cdot a_{obs,i}\cdot\delta_{R,vicarious}$$</div>
+          <div class="eq-body">
+            <div class="eq-terms">
+              <div>$\lambda_{vicarious}$</div><div>The <strong>reality factor</strong> (≈ 0.5): observing teaches, but less than living (direct λ = 1.0; simulated λ ≈ 0.1).</div>
+              <div>$\eta'_V$</div><div>A vicarious rate <strong>modulated by the model's significance</strong>: $|UESS(P_{observed\ agent})|$ — we learn more from those who matter to us.</div>
+              <div>$\delta_{R,vicarious}$</div><div>The <em>inferred</em> value error (Eq. 4.15): the observer estimates the other's outcome by interpreting their expressive behavior with its own emotional perceptemes — computational empathy.</div>
+              <div>$a_{obs,i}$</div><div>Activation of context $P_i$ in the <em>observer's</em> mind during observation.</div>
+            </div>
+            <p><strong>What it formalizes.</strong> The complete Bandurian machinery: how we acquire behaviors, norms and precautions without paying the cost of trial and error — by watching others get rewarded or punished.</p>
+          </div>
+        </div>
+
+        <div class="eq-card" id="m-td">
+          <header><span class="eq-num">TD</span><span class="eq-title">Learning $V_{UESS}$ (Temporal Differences)</span><span class="eq-stage">Stage 5 · internal model Δ</span></header>
+          <div class="eq-display">$$\delta_{V_{UESS}}=\left(R_{intrinsic}+\gamma_{disc}\cdot V_{UESS}(S')\right)-V_{UESS}(S)$$
+$$V_{UESS}(S)\leftarrow V_{UESS}(S)+\eta_{VUESS}\cdot\delta_{V_{UESS}}$$</div>
+          <div class="eq-body">
+            <div class="eq-terms">
+              <div>$R_{int}+\gamma\,V_{UESS}(S')$</div><div>The <strong>TD target</strong>: the new estimate of $S$'s value — actual immediate reward + the discounted value of the entire future from $S'$.</div>
+              <div>$\gamma_{disc}$</div><div>"Patience" (0.9 in the reference): how much distant rewards are worth.</div>
+              <div>neural network</div><div>If $V_{UESS}$ is an MLP, $\delta_V$ feeds a loss (e.g. MSE) that is backpropagated.</div>
+            </div>
+            <p><strong>Numeric example — learning to value productive frustration.</strong> Marco stuck: $V_{UESS}(S_{frustration}) = -0.3$. He consults the manual (unpleasant: $R_{int}=-0.2$) and finds the exact technical bulletin: $V_{UESS}(S'_{clarity}) = +0.9$. Error: $(-0.2 + 0.9\cdot0.9) - (-0.3) = +0.91$. Update (η=0.1): $V(S_{frustration}) \to -0.209$. <em>Repeated over time, Marco will stop fearing frustration: he learned it is the step right before the "aha!".</em> This is the formal mechanics of valuing effort.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="plasticidad">
+        <h2 id="m-plasticidad">Structural plasticity</h2>
+        <div class="grid-2">
+          <div class="glass">
+            <h4>Creation through novelty</h4>
+            <pre><code>if max_i(sim_global,i) &lt; θ_novelty:
+    Create_New_Percepteme(E, S)
+    # P_new: prototypes ← E
+    #        significances ← current S
+    #        low weight, no connections
+    #        ("in limbo" until it associates)</code></pre>
+            <p>When no memory offers a good fit, forcing the adjustment of a distant one would be destructive: the experience deserves its own representation.</p>
+          </div>
+          <div class="glass">
+            <h4>Pruning through disuse</h4>
+            <pre><code>if w_i &lt; θ_forget:
+    Prune_Percepteme(P_i)
+    # removes the node and ALL its
+    # connections A_{i*} and A_{*i}</code></pre>
+            <p>Forgetting as optimization: it frees resources and keeps retrieval efficient. "Use what matters, or lose it."</p>
+          </div>
+        </div>
+        <details class="tech">
+          <summary>Technical depth · higher-order meta-learning</summary>
+          <div class="tech-body">
+            <ul>
+              <li><strong>$P_{meta\text{-}emotion}$ (affective clustering):</strong> the system accumulates its history of significant $S$ states and applies clustering (e.g. DBSCAN) to detect recurrent "emotional climates". Each cluster yields a percepteme whose prototype is the cluster's <em>centroid</em> (stored in the interoceptive/meta module) and whose initial signification reflects the cluster's average UESS — how the agent feels <em>about</em> having that emotion. This is the formal development of emotional intelligence.</li>
+              <li><strong>$P_{rule}$ (sequence mining):</strong> over categorized activation traces, a pattern miner detects frequent, reliable regularities; once past statistical thresholds, the pattern is abstracted as a rule percepteme — null prototype, neutral signification that turns positive if following the rule yields UPE, and ordered connections with its component categories. Grammar, social norms and logic with a single inductive mechanism.</li>
+              <li><strong>$M_{pred}$ is not trained separately:</strong> improving prediction <em>is</em> learning associations (Eq. 4.14d over sequences). Touching the stove → pain reinforces that connection; next time, associative prediction evokes the pain before acting.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <div class="note"><span class="label">To continue</span> The equations come alive when you see the numbers move: the <a href="simulation.html">Anxious Mechanic Simulation</a> traces a full cycle using exactly these formulas, value by value — and the <a href="calculator.html">Calculator</a> puts them under your fingers.</div>
+
+      <div data-pagenav></div>
+    </div>
+    <nav class="toc" data-toc></nav>
+  </div>
+
+</main>
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../js/main.js"></script>
+</body>
+</html>

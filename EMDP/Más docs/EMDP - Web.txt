@@ -1,0 +1,324 @@
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;El Modelo de los Perceptemas v7.2&lt;/title&gt;
+    &lt;style&gt;
+        @import url(&#39;https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&amp;display=swap&#39;);
+
+:root {
+    --color-text: #073B4C;
+    --color-primary: #118AB2;
+    --color-secondary: #06D6A0;
+    --color-highlight: #FFD166;
+    --color-accent: #EF476F;
+    --color-bg: #F7F7F7;
+    --color-white: #FFFFFF;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    scroll-behavior: smooth;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    background-color: var(--color-white);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--color-primary);
+}
+
+nav a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: var(--color-text);
+    font-weight: 700;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: var(--color-accent);
+}
+
+.hero {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    text-align: center;
+    padding: 4rem 1rem;
+}
+
+.hero h2 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    font-weight: 900;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+section {
+    padding: 4rem 0;
+    border-bottom: 1px solid #ddd;
+}
+
+section:last-of-type {
+    border-bottom: none;
+}
+
+h3 {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    font-weight: 900;
+    color: var(--color-primary);
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.card {
+    background: var(--color-white);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border-left: 5px solid var(--color-secondary);
+}
+
+.card h4 {
+    margin-top: 0;
+    color: var(--color-primary);
+}
+
+.highlight {
+    background-color: #eef8f5;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 5px solid var(--color-secondary);
+}
+
+.flowchart {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.flowchart-box {
+    background: var(--color-white);
+    border: 2px solid var(--color-primary);
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+    width: 80%;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    font-weight: 700;
+}
+
+.flowchart-highlight {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+.flowchart-arrow {
+    font-size: 2rem;
+    color: var(--color-primary);
+}
+
+.dual-process {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    margin-top: 2rem;
+}
+
+.process-column {
+    flex: 1;
+    background: var(--color-white);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+.process-column h4 {
+    margin-top: 0;
+    color: var(--color-primary);
+}
+
+.vs {
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--color-accent);
+    align-self: center;
+}
+
+.final-step {
+    margin-top: 2rem;
+    text-align: center;
+    background: var(--color-highlight);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-top: 5px solid var(--color-accent);
+}
+
+.download-buttons {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--color-accent);
+    color: var(--color-white);
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: transform 0.3s, background-color 0.3s;
+    margin: 0.5rem;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    background-color: #d6335a;
+}
+
+footer {
+    background-color: var(--color-text);
+    color: var(--color-white);
+    text-align: center;
+    padding: 2rem;
+}
+
+
+<header>
+    <h1>MP v7.2</h1>
+    <nav>
+        <a href="#arquitectura">Arquitectura</a>
+        <a href="#dinamica">Dinámica</a>
+        <a href="#avanzada">Cognición Avanzada</a>
+        <a href="#documentos">Documentos</a>
+    </nav>
+</header>
+
+<main>
+    <section class="hero">
+        <h2>El Modelo de los Perceptemas</h2>
+        <p>Una arquitectura computacional unificada de la mente, donde la cognición y el afecto no son procesos separados, sino dos facetas inseparables de la misma dinámica: la construcción de la experiencia.</p>
+    </section>
+
+    <section id="arquitectura">
+        <div class="container">
+            <h3>La Arquitectura de la Experiencia</h3>
+            <p style="text-align: center; max-width: 700px; margin: 0 auto 2rem auto;">El modelo se basa en tres pilares: el <strong>Perceptema</strong> como el átomo de la memoria, la <strong>Red de Experiencia</strong> como el tejido que los conecta, y el <strong>Ciclo del Perceptema</strong> como el motor que da vida al sistema.</p>
+            <div class="card-container">
+                <div class="card">
+                    <h4>1. El Perceptema: El Átomo de Memoria</h4>
+                    <p>Cada recuerdo o concepto es un Perceptema ($P_i$), una rica estructura de datos que encapsula una experiencia. Es explícitamente <strong>modular</strong>, almacenando información para cada canal sensorial y afectivo por separado, lo que permite representar la ambivalencia y la complejidad del mundo real.</p>
+                </div>
+                <div class="card">
+                    <h4>2. La Red de Experiencia (X)</h4>
+                    <p>Los Perceptemas están interconectados en un vasto grafo dinámico. Las conexiones ($\mathbf{A}$) no solo se aprenden por co-ocurrencia (Hebb), sino también por <strong>similitud perceptual y afectiva</strong>. Esto crea un "tejido mental" que permite el flujo del pensamiento tanto lógico como metafórico.</p>
+                </div>
+                <div class="card">
+                    <h4>3. Motivación Intrínseca (FUP/FUN)</h4>
+                    <p>El comportamiento no es guiado solo por recompensas externas, sino por una brújula interna: la búsqueda del <strong>Fin Último Positivo (FUP)</strong> y la evitación del <strong>Fin Último Negativo (FUN)</strong>. Esto dota al agente de autonomía y un sistema de valores aprendido (ESFU).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="dinamica">
+        <div class="container">
+            <h3>El Ciclo del Perceptema: El Flujo del Pensamiento</h3>
+            <div class="flowchart">
+                <div class="flowchart-box">1. PERCEPCIÓN Y ACTIVACIÓN</div>
+                <div class="flowchart-arrow">↓</div>
+                <div class="flowchart-box">2. EMERGENCIA DE SIGNIFICACIÓN (S)</div>
+                 <div class="flowchart-arrow">↓</div>
+                <div class="flowchart-box flowchart-highlight">3. ESTADO AFECTIVO CONSCIENTE (S)</div>
+                 <div class="flowchart-arrow">↓</div>
+                <div class="flowchart-box">4. EVALUACIÓN Y DECISIÓN (U)</div>
+                 <div class="flowchart-arrow">↓</div>
+                <div class="flowchart-box">5. ACCIÓN (C)</div>
+                 <div class="flowchart-arrow">↓</div>
+                <div class="flowchart-box" style="border-color: #06D6A0;">6. APRENDIZAJE ADAPTATIVO (Δ)</div>
+            </div>
+            <div class="highlight" style="margin-top: 2rem;">
+                <p>En cada ciclo, el agente percibe el mundo, su red de memoria resuena con la experiencia, de esta resonancia emerge un <strong>estado de sentimiento consciente (S)</strong>, este sentimiento guía la decisión (U), la decisión produce una acción (C), y el resultado de la acción reconfigura la red (Δ), preparándola para el siguiente instante.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section id="avanzada">
+        <div class="container">
+            <h3>Cognición Avanzada: La Danza entre Razón y Emoción</h3>
+            <p style="text-align: center; max-width: 700px; margin: 0 auto;">Nuestra visión final del modelo propone que el pensamiento no opera en modos discretos, sino a través de dos flujos que procesan en paralelo constantemente. La cognición de orden superior emerge de la interacción y competencia entre ellos.</p>
+            
+            <div class="dual-process">
+                <div class="process-column" style="border-top: 5px solid var(--color-primary);">
+                    <h4>Flujo Reactivo / Afectivo</h4>
+                    <p>Rápido, intuitivo y asociativo. Es el origen de las "corazonadas", los hábitos y el sentir inmediato. Guiado por la heurística del <strong>ESFU</strong>.</p>
+                </div>
+                <div class="vs">vs.</div>
+                <div class="process-column" style="border-top: 5px solid var(--color-secondary);">
+                    <h4>Flujo Deliberativo / Lógico</h4>
+                    <p>Lento, esforzado y estructural. Aplica reglas aprendidas ($P_{regla}$) y realiza la <strong>abstracción recursiva ("pimponeo")</strong>. Guiado por la <strong>validez formal</strong>.</p>
+                </div>
+            </div>
+
+            <div class="final-step">
+                <h4>Meta-Decisión</h4>
+                <p>El <strong>Control Ejecutivo</strong> actúa como un árbitro que modula la intensidad de cada flujo basándose en la "necesidad" del momento. La decisión final, especialmente en problemas complejos, es el resultado de una <strong>Meta-Utilidad</strong> que pondera la conclusión de la vía lógica contra la de la vía afectiva, permitiendo explicar desde el razonamiento riguroso hasta el autoengaño.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="documentos">
+        <div class="container">
+            <h3>Recursos y Documentación</h3>
+            <p style="text-align: center; max-width: 700px; margin: 0 auto;">Explora en profundidad la arquitectura del Modelo de los Perceptemas a través de los documentos completos, que incluyen la especificación formal, el sustento psicológico y los algoritmos detallados.</p>
+            <div class="download-buttons">
+                <a href="#" class="btn">Descargar Documento Técnico Maestro</a>
+                <a href="#" class="btn">Descargar Libro "El Eco de la Experiencia"</a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>&copy; 2025. Modelo de los Perceptemas. Desarrollado por Andrés Eduardo Gonzales Palacios.</p>
+</footer>
+
+
+&lt;/immersive-fullscreen&gt;

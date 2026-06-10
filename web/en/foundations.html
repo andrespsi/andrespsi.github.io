@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foundations — Percepteme Model</title>
+<meta name="description" content="Psychological and philosophical foundations of the Percepteme Model: the modular percepteme, distributed signification, constructivist emotion, UPE/UNE and the UESS, resemblance, grounded language and the emergent self.">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+<main>
+
+  <header class="page-hero">
+    <div class="wrap">
+      <span class="kicker">01 · Conceptual foundations</span>
+      <h1>The mind as <span class="grad">encoded experience</span></h1>
+      <p class="lead">Every design decision in the model is justified by its ability to explain real phenomena of mind and behavior. This page walks through those bases: why the unit is experience, why feeling is constructed, and where motivation comes from.</p>
+    </div>
+  </header>
+
+  <div class="wrap layout-toc">
+    <div data-toc-source>
+
+      <section id="perceptema">
+        <h2 id="s-perceptema">The percepteme: the atom of experience</h2>
+        <p>The name arises by analogy with the <em>phoneme</em> (the minimal unit of sound) and the <em>morpheme</em> (the minimal unit of meaning): the <strong>percepteme</strong> is the proposed counterpart for <strong>perceptual experience</strong>. But unlike an entry in a database, a percepteme is not a passive datum: it is an <strong>active computational structure</strong> that encapsulates a significant experience in all its complexity.</p>
+
+        <div class="intuition">
+          <span class="label">Intuition</span>
+          <p>Think of your memory not as a photo album but as a library of immersive files. The percepteme of "eating an apple" does not store the word <em>apple</em>: it stores the bright red (visual), the crunch (auditory), the smooth cool skin (tactile), the tart sweetness (gustatory), the satiety (interoceptive)… and, attached to each of those channels, the <em>valuation</em> it left you with: pleasure in the taste, delight in the sight, perhaps a stomach ache from that one time you ate too much.</p>
+        </div>
+
+        <h3 id="s-modular">Modular perception, like the brain</h3>
+        <p>The brain does not process vision, hearing and touch in one homogeneous area: it has <strong>specialized cortices per modality</strong> (Felleman &amp; Van Essen, 1991). Inspired by this, the model does not store a monolithic "photo" of an event but a set of <strong>modular perceptual prototypes</strong> $\mathbf{P}_i = \{\vec{p}_{i,vis}, \vec{p}_{i,aud}, \dots\}$ — one per sensory channel. This preserves the specific richness of each sense and enables fine-grained recognition (recognizing a friend by face <em>or</em> by voice) and modality-specific selective attention.</p>
+
+        <h3 id="s-distribuida">The key innovation: distributed signification</h3>
+        <p>The PM extends that granularity to the affective domain: each perceptual module carries its own learned emotional valuation, $\mathbf{S}_i = \{\vec{s}_{i,mod}\}$. The justification is deeply psychological: it allows the model to capture <strong>intra-memory affective ambivalence</strong>.</p>
+        <div class="intuition">
+          <span class="label">The roller coaster example</span>
+          <p>In your memory of the roller coaster, the <strong>visual</strong> module carries a positive signification (the views, the thrill) while the <strong>interoceptive</strong> module carries a strongly negative one (the vertigo, the nausea). A model that averaged both into a single number would destroy that information. The PM keeps them separate — which is why it can represent "I love it and it terrifies me at the same time". The 3D visualization on the <a href="architecture.html">Architecture page</a> shows exactly this case.</p>
+        </div>
+        <p>Despite the internal granularity, the percepteme keeps its <strong>functional integration</strong>: behavioral tendencies ($\mathbf{C}_i$) and the memory's weight ($w_i$) belong to the percepteme as a whole, because the decision to "ride the roller coaster again" is made over the integrated experience, not over an isolated channel. This duality — internal granularity, functional integration — is one of the pillars of the design.</p>
+      </section>
+
+      <section id="emocion">
+        <h2 id="s-emocion">Emotion is not triggered: it is constructed</h2>
+        <p>The PM departs from theories of discrete, pre-programmed emotions ("anger", "joy" as innate buttons). It adopts a <strong>dimensional, constructivist</strong> view, aligned with Russell (1980) and Barrett (2017): emotional experience is a <strong>state actively constructed in every cycle</strong>.</p>
+        <p>The "canvas" is the <strong>Signification Space $\mathcal{S}$</strong>: a multidimensional map whose dimensions are fundamental axes of subjective experience — typically <span class="axis-val">Valence</span> (pleasure–displeasure), <span class="axis-aro">Arousal</span> (activation–calm) and <span class="axis-ctl">Control/Threat</span>. An emotion is not a label: it is a <strong>point (a vector) in this space</strong>.</p>
+
+        <div class="viz-panel reveal">
+          <div class="viz-hint">drag to rotate · scroll to zoom</div>
+          <div id="viz-space" class="viz-canvas"></div>
+          <div class="viz-caption"><b>The Signification Space 𝒮 in 3D.</b> Every named emotion is just a region of a continuous space. The white trajectory is the real episode of the "Anxious Mechanic": his state $S$ moves from <em>anxious concentration</em> [−0.47, +0.57, −0.17] to <em>relief with control</em> [+0.2, +0.3, +0.8] after finding the fault. Explore it in the <a href="simulation.html">Simulation</a>.</div>
+        </div>
+
+        <p>In each cycle, the state $S$ emerges by integrating the modular significances of <em>all</em> active memories, weighted by their activation and by the attention each module received (Eq. 4.5c). That is why the model naturally generates <strong>mixed states</strong>: the bittersweet nostalgia of an old photo is the sum of happy perceptemes and loss perceptemes, active at once.</p>
+        <p>Functionally, $S$ acts as a <strong>computational somatic marker</strong> (Damasio, 1994) with three roles: it <strong>informs</strong> (a fast evaluation of the situation), it <strong>motivates</strong> (it feeds directly into the Utility computation) and it <strong>guides learning</strong> (the discrepancy $\delta_S = S' - S$ is a master plasticity signal).</p>
+
+        <details class="tech">
+          <summary>Technical depth · felt state vs. expressive behavior</summary>
+          <div class="tech-body">
+            <p>The architecture formally distinguishes the <strong>internal felt state ($S$)</strong> from <strong>external expressive behavior ($C_{expressive}$)</strong>. Expressing an emotion (smiling, shouting) is a motor action selected like any other, with a learned value $V(C_{expressive}|P_i)$ strongly shaped by social norms via vicarious learning. This accounts for <strong>emotional regulation</strong>: an agent can be in a state $S$ of intense anger and inhibit the action of shouting if it learned that doing so is socially inappropriate. Felt emotion and displayed emotion dissociate mechanistically — not through an ad-hoc censor module, but through the same utility computation that governs all action.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="motivacion">
+        <h2 id="s-motivacion">UPE, UNE and the UESS: a compass that is learned</h2>
+        <p>A system that only learns from external rewards cannot explain curiosity, skill mastery without immediate payoff, or long-term goals that demand present sacrifice. The PM posits an <strong>intrinsic motivation</strong> defined by two abstract poles:</p>
+        <ul>
+          <li><strong class="grad-fup">UPE — Ultimate Positive End:</strong> the direction toward states of survival, integrity, growth, coherence and flourishing. Inspired by self-determination needs (competence, autonomy, relatedness; Deci &amp; Ryan, 2000) and the behavioral approach system (BAS; Gray &amp; McNaughton, 2000).</li>
+          <li><strong class="grad-fun">UNE — Ultimate Negative End:</strong> the opposite direction, toward threat, harm, disintegration and the frustration of fundamental needs. Functionally tied to the behavioral inhibition system (BIS) and fight-or-flight.</li>
+        </ul>
+        <p>These are not concrete goals ("get food") but the principles underlying all goals: getting food is instrumental to the UPE of surviving and flourishing.</p>
+
+        <div class="viz-panel reveal">
+          <div class="viz-hint">drag to rotate</div>
+          <div id="viz-trees" class="viz-canvas"></div>
+          <div class="viz-caption"><b>The motivational trees.</b> The agent's existence starts at a "zero point". Experiences aligned with well-being branch upward (UPE tree, golden); those associated with harm branch downward (UNE tree, red). A new percepteme is born near the origin and, through associative learning, finds its place on a branch — acquiring its motivational relevance. Each node's glow is its $|UESS|$.</div>
+        </div>
+
+        <p>The <strong>Ultimate End Signification Scale (UESS)</strong> is the metric that quantifies the position of any memory or state on that map: the function $f_{uess}$ (Eq. 4.2b) translates a signification vector into a scalar in $[-1, +1]$ — from maximal UNE alignment to maximal UPE alignment.</p>
+        <div class="intuition">
+          <span class="label">The crucial point</span>
+          <p>The UESS <strong>is not innate: it is calibrated by experience</strong>. It is the formalization of the agent's <em>personal, dynamic value system</em>. And its absolute value, $|UESS(P_i)|$, measures how much a memory "vitally matters" — which is why it drives attention: traumatic and ecstatic memories are far more accessible than neutral ones. What matters to you defines what you see.</p>
+        </div>
+      </section>
+
+      <section id="parecencia">
+        <h2 id="s-parecencia">Resemblance: how the mind recognizes and relates</h2>
+        <p>Perceiving similarities is the basis of recognition, generalization, categorization and analogy. The PM formalizes it on two interconnected levels:</p>
+        <div class="grid-2">
+          <div class="glass">
+            <h4>Modular perceptual resemblance ($sim_{i,mod}$)</h4>
+            <p>Direct sensory matching: comparing each channel of the current stimulus with the corresponding prototypes of every memory (Eq. 4.1, one cosine similarity per module). It is what lets you recognize a face in a crowd or a voice on the phone. It answers: <em>"does this resemble the sensory imprint of that past experience?"</em></p>
+          </div>
+          <div class="glass">
+            <h4>Intermodal associative resemblance ($A_{ij}$)</h4>
+            <p>Conceptual similarity between <em>already existing</em> memories, mediated by the strength of their connections. The innovation lies in its learning rule (Eq. 4.14d): connections are reinforced not only by Hebbian co-occurrence but also by <strong>perceptual similarity</strong> between modules (two red objects) and — even more powerfully — by <strong>affective similarity</strong> (a piece of music and a landscape connected because both evoked the same awe).</p>
+          </div>
+        </div>
+        <p>This enriched associative resemblance is the computational basis of relational thinking and analogy (Hofstadter &amp; Sander, 2013): grouping experiences not by surface likeness but by deep structure or <strong>emotional resonance</strong> — a fundamental capacity of abstract intelligence.</p>
+      </section>
+
+      <section id="lenguaje">
+        <h2 id="s-lenguaje">Language and rules: experience made symbol</h2>
+        <p>The PM does not treat language as an isolated symbolic module, but as a capacity <strong>grounded</strong> in the experiential network (Barsalou, 1999):</p>
+        <ul>
+          <li><strong>Semantic grounding.</strong> Words are <strong>word perceptemes</strong> ($P_{word}$). The "meaning" of $P_{\text{storm}}$ is not a definition: it is its network of associations with the modular components of concrete experiences — the visual pattern of black clouds, the sound of thunder, the feel of cold rain, and the affective valuations of each. Processing the word evokes an <strong>internal multisensory, affective simulation</strong>: that <em>is</em> its subjective meaning.</li>
+          <li><strong>Contextual pragmatics.</strong> Context pre-activates perceptemes that integrate with those of the words: "what a beautiful day" yields an $S$ of sincerity under the sun and an $S$ of irony under a downpour. Pragmatics needs no module: it emerges from propagation.</li>
+          <li><strong>Dual syntax.</strong> Basic grammatical regularities are learned implicitly as associative habits ($\Delta A_{ij}$ between word categories). Complex or novel structures are handled in the <strong>Deliberative Mode</strong>, where Executive Control actively applies <strong>rule perceptemes</strong> ($P_{rule}$) abstracted by pattern mining. Grammar is thus habit + conscious effort — not an innate organ.</li>
+        </ul>
+        <details class="tech">
+          <summary>Technical depth · what a rule is in the PM</summary>
+          <div class="tech-body">
+            <p>A <strong>$P_{rule}$</strong> is an abstraction of functional patterns: learned "ways of doing things" that consolidate because following them leads to UPE outcomes (successful communication, social acceptance, correct prediction). They form through a continuous background process: the system stores traces of activation sequences, categorizes them by contextual clustering ($P_{dog} \rightarrow P_{noun}$), and a sequence-mining algorithm detects frequent, reliable patterns. Once a pattern passes statistical thresholds, it is abstracted as a rule percepteme: null perceptual prototype (it is purely conceptual), initially neutral signification that turns positive if following the rule yields UPE, and strong ordered connections with its component categories. The same mechanism covers grammar, social norms and logical rules.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="social">
+        <h2 id="s-social">Learning from others: the hierarchy of experience</h2>
+        <p>A great deal of human knowledge does not come from one's own trial and error but from <strong>observing others</strong> (Bandura, 1977). The PM integrates vicarious learning with three psychologically plausible refinements (Eq. 4.16):</p>
+        <ol>
+          <li><strong>Empathic inference of the outcome.</strong> The observer has no access to the other's internal feedback: it must <em>infer</em> it by interpreting their expressive behavior (face, tone, posture) through its own emotional perceptemes — an empathic simulation estimating whether the consequence was UPE or UNE for the other.</li>
+          <li><strong>Modulation by the model's significance.</strong> We do not learn equally from everyone: the vicarious rate $\eta'_V$ is amplified by the relevance $|UESS|$ of the percepteme representing the observed person. We learn most intensely from those who matter to us — parents, mentors, loved ones.</li>
+          <li><strong>Hierarchy of experience ($\lambda$).</strong> Not all experience weighs the same:
+            <span class="tag-row"><span class="chip gold">direct λ = 1.0</span><span class="chip cyan">vicarious λ ≈ 0.5</span><span class="chip">simulated λ ≈ 0.1</span></span>
+            What we live first-hand reconfigures the network with maximal force; what we observe, at half strength; what we merely imagine in the Deliberative Mode, at one tenth — which lets us explore ideas without them rewriting our convictions, unless they are reinforced again and again.</li>
+        </ol>
+      </section>
+
+      <section id="self">
+        <h2 id="s-self">The emergent self: self-concept, self-esteem, meta-emotion</h2>
+        <p>The "I" is not a central homunculus: it is a <strong>dynamic structure that is learned</strong> with the same mechanisms as all other knowledge.</p>
+        <ul>
+          <li><strong>Self-Concept ($X_{self}$):</strong> a functional sub-network organized around self perceptemes ($P_{self}$) that anchor identity in experience: the body schema (interoceptive and proprioceptive modules), autobiographical memory (hubs into the crucial episodes of the personal narrative), roles and traits ("I am a father", "I am introverted") and — critically — the <strong>internalized social valuation</strong>: how I believe the people who matter to me see me.</li>
+          <li><strong>Self-esteem:</strong> not a fixed trait but the <strong>emergent global signification</strong> ($\vec{s}_{self,global}$) when the self sub-network is active. It updates continuously via two routes: achievements that approach the UPE (competence) and social feedback — in line with Sociometer Theory (Leary &amp; Baumeister, 2000): self-esteem as a monitor of social status and acceptance.</li>
+          <li><strong>Meta-emotion:</strong> the system can treat its own state $S$ as internal input. By clustering its history of states it forms <strong>meta-emotion perceptemes</strong> ($P_{meta}$): concepts about its own feeling patterns ("my pre-exam anxiety"). Their activation is the functional correlate of <em>emotional awareness</em>; their signification $\vec{s}_{meta}$ is the second-order feeling — how I feel about feeling this way.</li>
+        </ul>
+      </section>
+
+      <section id="plasticidad">
+        <h2 id="s-plasticidad">Structural plasticity: birth, integration, forgetting</h2>
+        <p>Learning is not limited to adjusting parameters: the network can <strong>alter its own structure</strong>, defining a complete lifecycle for every memory:</p>
+        <div class="grid-3">
+          <div class="glass"><h4>1 · Birth</h4><p>If the best match does not reach the <strong>novelty threshold</strong> ($\max_i sim_{i,global} &lt; \theta_{novelty}$), the experience deserves its own representation: a "zero" percepteme is born — prototypes from the stimulus, significances from the $S$ it provoked, low weight, no connections.</p></div>
+          <div class="glass"><h4>2 · Integration</h4><p>The new node acquires meaning <em>only</em> through future associations: the learning rule $\Delta A_{ij}$ weaves it into the network and finds it a place on the UPE/UNE trees. An isolated memory is a memory without meaning yet.</p></div>
+          <div class="glass"><h4>3 · Forgetting</h4><p>The weight $w_i$ decays with disuse ($-\eta_{w_{decay}} w_i$). Below the <strong>forgetting threshold</strong> ($w_i &lt; \theta_{forget}$), the node is pruned along with all its connections. Forgetting is not a failure: it is the optimization that prevents saturation and keeps retrieval efficient.</p></div>
+        </div>
+        <p>"Use what matters, or lose it": the structure of memory ends up dynamically reflecting the agent's history of <em>significant</em> interactions with its world.</p>
+      </section>
+
+      <div data-pagenav></div>
+    </div>
+
+    <nav class="toc" data-toc></nav>
+  </div>
+
+</main>
+<script>window.VIZ_LANG='en';</script>
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../js/main.js"></script>
+<script defer src="../vendor/three.min.js"></script>
+<script defer src="../js/viz-core.js"></script>
+<script defer src="../js/viz-fundamentos.js"></script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1826pt" height="1499pt" viewBox="0.00 0.00 1826.27 1498.60">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 1494.6)">
+<title>G</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-1494.6 1822.27,-1494.6 1822.27,4 -4,4"/>
+<text text-anchor="middle" x="909.14" y="-10" font-family="Inter, sans-serif" font-size="20.00" fill="#073b4c">Mapa Funcional del Modelo de Perceptemas v7.2 (Final)</text>
+<g id="clust1" class="cluster">
+<title>cluster_agente</title>
+<polygon fill="#ffffff" stroke="#118ab2" points="8,-158 8,-1391.6 1223,-1391.6 1223,-158 8,-158"/>
+<text text-anchor="middle" x="615.5" y="-1369.6" font-family="Inter, sans-serif" font-size="20.00" fill="#073b4c">AGENTE (Red de Experiencia X)</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_conocimiento</title>
+<polygon fill="#f0f4f8" stroke="#4a5568" points="645,-171 645,-457.4 1215,-457.4 1215,-171 645,-171"/>
+<text text-anchor="middle" x="930" y="-435.4" font-family="Inter, sans-serif" font-size="20.00" fill="#073b4c">Estructuras de Conocimiento y Recursos Cognitivos</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_deliberativo</title>
+<polygon fill="#fff0f0" stroke="#ef476f" stroke-dasharray="5,2" points="165,-339.2 165,-610 637,-610 637,-339.2 165,-339.2"/>
+<text text-anchor="middle" x="401" y="-588" font-family="Inter, sans-serif" font-size="20.00" fill="#073b4c">MODO DELIBERATIVO (Procesamiento Paralelo)</text>
+</g>
+<g id="clust4" class="cluster">
+<title>cluster_aprendizaje</title>
+<polygon fill="#fff0f0" stroke="#ef476f" points="1231,-520.4 1231,-927 1529,-927 1529,-520.4 1231,-520.4"/>
+<text text-anchor="middle" x="1380" y="-905" font-family="Inter, sans-serif" font-size="20.00" fill="#073b4c">Detalle del Proceso de Aprendizaje</text>
+</g>
+<!-- Entorno_In -->
+<g id="node1" class="node">
+<title>Entorno_In</title>
+<polygon fill="#e2e8f0" stroke="#118ab2" points="296.58,-1490.6 293.58,-1494.6 272.58,-1494.6 269.58,-1490.6 83.42,-1490.6 83.42,-1454.6 296.58,-1454.6 296.58,-1490.6"/>
+<text text-anchor="middle" x="190" y="-1468.4" font-family="Inter, sans-serif" font-size="14.00">ENTORNO EXTERNO / SOCIAL</text>
+</g>
+<!-- Etapa1 -->
+<g id="node3" class="node">
+<title>Etapa1</title>
+<path fill="#ffd166" stroke="#118ab2" d="M309.28,-1351.6C309.28,-1351.6 70.72,-1351.6 70.72,-1351.6 64.72,-1351.6 58.72,-1345.6 58.72,-1339.6 58.72,-1339.6 58.72,-1322 58.72,-1322 58.72,-1316 64.72,-1310 70.72,-1310 70.72,-1310 309.28,-1310 309.28,-1310 315.28,-1310 321.28,-1316 321.28,-1322 321.28,-1322 321.28,-1339.6 321.28,-1339.6 321.28,-1345.6 315.28,-1351.6 309.28,-1351.6"/>
+<text text-anchor="middle" x="190" y="-1335" font-family="Inter, sans-serif" font-size="14.00">ETAPA 1: PERCEPCIÓN Y ACTIVACIÓN</text>
+<text text-anchor="middle" x="190" y="-1318.2" font-family="Inter, sans-serif" font-size="14.00">(Similitud sim_mod, Atención W_att)</text>
+</g>
+<!-- Entorno_In&#45;&gt;Etapa1 -->
+<g id="edge1" class="edge">
+<title>Entorno_In-&gt;Etapa1</title>
+<path fill="none" stroke="#4a5568" d="M190,-1454.35C190,-1454.35 190,-1363.26 190,-1363.26"/>
+<polygon fill="#4a5568" stroke="#4a5568" points="193.5,-1363.26 190,-1353.26 186.5,-1363.26 193.5,-1363.26"/>
+<text text-anchor="middle" x="240.27" y="-1402.6" font-family="Inter, sans-serif" font-size="10.00" fill="#073b4c">1. Estímulo Modular (E)</text>
+</g>
+<!-- Entorno_Out -->
+<g id="node2" class="node">
+<title>Entorno_Out</title>
+<polygon fill="#e2e8f0" stroke="#118ab2" points="1141.58,-68 1138.58,-72 1117.58,-72 1114.58,-68 928.42,-68 928.42,-32 1141.58,-32 1141.58,-68"/>
+<text text-anchor="middle" x="1035" y="-45.8" font-family="Inter, sans-serif" font-size="14.00">ENTORNO EXTERNO / SOCIAL</text>
+</g>
+<!-- Etapa5 -->
+<g id="node6" class="node">
+<title>Etapa5</title>
+<path fill="#ffb6c1" stroke="#118ab2" d="M1202.93,-1348.8C1202.93,-1348.8 941.07,-1348.8 941.07,-1348.8 935.07,-1348.8 929.07,-1342.8 929.07,-1336.8 929.07,-1336.8 929.07,-1324.8 929.07,-1324.8 929.07,-1318.8 935.07,-1312.8 941.07,-1312.8 941.07,-1312.8 1202.93,-1312.8 1202.93,-1312.8 1208.93,-1312.8 1214.93,-1318.8 1214.93,-1324.8 1214.93,-1324.8 1214.93,-1336.8 1214.93,-1336.8 1214.93,-1342.8 1208.93,-1348.8 1202.93,-1348.8"/>
+<text text-anchor="middle" x="1072" y="-1326.6" font-family="Inter, sans-serif" font-size="14.00">ETAPA 5: APRENDIZAJE ADAPTATIVO (Δ)</text>
+</g>
+<!-- Entorno_Out&#45;&gt;Etapa5 -->
+<g id="edge8" class="edge">
+<title>Entorno_Out-&gt;Etapa5</title>
+<path fill="none" stroke="#4a5568" d="M933.06,-68.35C933.06,-68.35 933.06,-1300.95 933.06,-1300.95"/>
+<polygon fill="#4a5568" stroke="#4a5568" points="929.56,-1300.95 933.06,-1310.95 936.56,-1300.95 929.56,-1300.95"/>
+<text text-anchor="middle" x="1768.64" y="-702.8" font-family="Inter, sans-serif" font-size="10.00" fill="#073b4c">14. Feedback (E', R_ext)</text>
+</g>
+<!-- MemoriaLargoPlazo -->
+<g id="node7" class="node">
+<title>MemoriaLargoPlazo</title>
+<path fill="#06d6a0" stroke="#118ab2" d="M1206.94,-231C1206.94,-233.87 1146.46,-236.2 1072,-236.2 997.54,-236.2 937.06,-233.87 937.06,-231 937.06,-231 937.06,-184.2 937.06,-184.2 937.06,-181.33 997.54,-179 1072,-179 1146.46,-179 1206.94,-181.33 1206.94,-184.2 1206.94,-184.2 1206.94,-231 1206.94,-231"/>
+<path fill="none" stroke="#118ab2" d="M1206.94,-231C1206.94,-228.13 1146.46,-225.8 1072,-225.8 997.54,-225.8 937.06,-228.13 937.06,-231"/>
+<text text-anchor="middle" x="1072" y="-211.8" font-family="Inter, sans-serif" font-size="14.00">4. MEMORIA A LARGO PLAZO</text>
+<text text-anchor="middle" x="1072" y="-195" font-family="Inter, sans-serif" font-size="14.00">(Red X de Perceptemas Pi y Asociaciones A)</text>
+</g>
+<!-- Etapa1&#45;&gt;MemoriaLargoPlazo -->
+<g id="edge9" class="edge">
+<title>Etapa1-&gt;MemoriaLargoPlazo</title>
+<path fill="none" stroke="#4a5568" stroke-dasharray="5,2" d="M333.16,-1330.8C333.16,-1330.8 921.64,-1330.8 921.64,-1330.8 921.64,-1330.8 921.64,-221.9 921.64,-221.9 921.64,-221.9 925.09,-221.9 925.09,-221.9"/>
+<polygon fill="#4a5568" stroke="#4a5568" points="333.16,-1327.3 323.16,-1330.8 333.16,-1334.3 333.16,-1327.3"/>
+<polygon fill="#4a5568" stroke="#4a5568" points="925.09,-225.4 935.09,-221.9 925.09,-218.4 925.09,-225.4"/>
+<text text-anchor="middle" x="133.98" y="-772.6" font-family="Inter, sans-serif" font-size="10.00" fill="#073b4c">2. Resonancia y Comparación</text>
+</g>
+<!-- a_final -->
+<g id="node13" class="node">
+<title>a_final</title>
+<path fill="#ffffff" stroke="#118ab2" d="M496.1,-1212C496.1,-1212 222.47,-1212 222.47,-1212 216.47,-1212 206.4,-1207.58 202.34,-1203.17 202.34,-1203.17 142.03,-1137.63 142.03,-1137.63 137.96,-1133.22 139.9,-1128.8 145.9,-1128.8 145.9,-1128.8 419.53,-1128.8 419.53,-1128.8 425.53,-1128.8 435.6,-1133.22 439.66,-1137.63 439.66,-1137.63 499.97,-1203.17 499.97,-1203.17 504.04,-1207.58 502.1,-1212 496.1,-1212"/>
+<text text-anchor="middle" x="321" y="-1174.6" font-family="Inter, sans-serif" font-size="14.00">3. Patrón de Activación Final</text>
+<text text-anchor="middle" x="321" y="-1157.8" font-family="Inter, sans-serif" font-size="14.00">(a_final)</text>
+</g>
+<!-- Etapa1&#45;&gt;a_final -->
+<g id="edge2" class="edge">
+<title>Etapa1-&gt;a_final</title>
+<path fill="none" stroke="#4a5568" d="M227.59,-1309.5C227.59,-1309.5 227.59,-1223.75 227.59,-1223.75"/>
+<polygon fill="#4a5568" stroke="#4a5568" points="231.09,-1223.75 227.59,-1213.75 224.09,-1223.75 231.09,-1223.75"/>
+<text text-anchor="middle" x="281.75" y="-1258" font-family="Inter, sans-serif" font-size="10.00" fill="#073b4c">3.</text>
+</g>
+<!-- Etapa2 -->
+<g id="node4" class="node">
+<title>Etapa2</title>
+<path fill="#ffd166" stroke="#118ab2" d="M461.39,-1041.8C461.39,-1041.8 188.61,-1041.8 188.61,-1041.8 182.61,-1041.8 176.61,-1035.8 176.61,-1029.8 176.61,-1029.8 176.61,-1017.8 176.61,-1017.8 176.61,-1011.8 182.61,-1005.8 188.61,-1005.8 188.61,-1005.8 461.39,-1005.8 461.39,-1005.8 467.39,-1005.8 473.39,-1011.8 473.39,-1017.8 473.39,-1017.8 473.39,-1029.8 473.39,-1029.8 473.39,-1035.8 467.39,-1041.8 461.39,-1041.8"/>
+<text text-anchor="middle" x="325" y="-1019.6" font-family="Inter, sans-serif" font-size="14.00">ETAPA 2: EMERGENCIA DE SIGNIFICACIÓN</text>
+</g>
+<!-- S_consciente -->
+<g id="node14" class="node">
+<title>S_consciente</title>
+<path fill="#ffffff" stroke="#118ab2" stroke-width="2" d="M507.14,-907.8C507.14,-907.8 223.9,-907.8 223.9,-907.8 217.9,-907.8 207.77,-903.45 203.63,-899.1 203.63,-899.1 141.13,-833.3 141.13,-833.3 137,-828.95 138.86,-824.6 144.86,-824.6 144.86,-824.6 428.1,-824.6 428.1,-824.6 434.1,-824.6 444.23,-828.95 448.37,-833.3 448.37,-833.3 510.87,-899.1 510.87,-899.1 515,-903.45 513.14,-907.8 507.14,-907.8"/>
+<text text-anchor="middle" x="326" y="-870.4" font-family="Inter, sans-serif" font-size="14.00" fill="#ef476f">7. Estado Afectivo Consciente</text>
+<text text-anchor="middle" x="326" y="-853.6" font-family="Inter, sans-serif" font-size="14.00" fill="#ef476f">(S)</text>
+</g>
+<!-- Etapa2&#45;&gt;S_consciente -->
+<g id="edge4" class="edge">
+<title>Etapa2-&gt;S_consciente</title>
+<path fill="none" stroke="#4a5568" d="M325,-1005.41C325,-1005.41 325,-919.6 325,-919.6"/>
+<polygon fill="#4a5568" stroke="#4a5568" points="328.5,-919.6 325,-909.6 321.5,-919.6 328.5,-919.6"/>
+<text text-anchor="middle" x="329.75" y="-953.8" font-family="Inter, sans-serif" font-size="10.00" fill="#073b4c">7.</text>
+</g>
+<!-- Etapa3 -->
+<g id="node5" class="node">
+<title>Etapa3</title>
+<path fill="#ffd166" stroke="#118ab2" d="M398.49,-726.6C398.49,-726.6 175.51,-726.6 175.51,-726.6 169.51,-726.6 163.51,-720.6 163.51,-714.6 163.51,-714.6 163.51,-697 163.51,-697 163.51,-691 169.51,-685 175.51,-685 175.51,-685 398.49,-685 398.49,-685 404.49,-685 410.49,-691 410.49,-697 410.49,-697 410.49,-714.6 410.49,-714.6 410.49,-720.6 404.49,-726.6 398.49,-726.6"/>
+<text text-anchor="middle" x="287" y="-710" font-family="Inter, sans-serif" font-size="14.00">ETAPA 3: EVALUACIÓN Y DECISIÓN</text>
+<text text-anchor="middle" x="287" y="-693.2" font-family="Inter, sans-serif" font-size="14.00">(Cálculo de Utilidad U)</text>
+</g>
+<!-- ViaAfectiva -->
+<g id="node10" class="node">
+<title>ViaAfectiva</title>
+<path fill="#ffffff" stroke="#118ab2" d="M342.63,-570C342.63,-570 185.37,-570 185.37,-570 179.37,-570 173.37,-564 173.37,-558 173.37,-558 173.37,-540.4 173.37,-540.4 173.37,-534.4 179.37,-528.4 185.37,-528.4 185.37,-528.4 342.63,-528.4 342.63,-528.4 348.63,-528.4 354.63,-534.4 354.63,-540.4 354.63,-540.4 354.63,-558 354.63,-558 354.63,-564 348.63,-570 342.63,-570"/>
+<text text-anchor="middle" x="264" y="-553.4" font-family="Inter, sans-serif" font-size="14.00">Vía Afectiva</text>
+<text text-anchor="middle" x="264" y="-536.6" font-family="Inter, sans-serif" font-size="14.00">(Búsqueda guiada por ESFU)</text>
+</g>
+<!-- Etapa3&#45;&gt;ViaAfectiva -->
+<g id="edge10" class="edge">
+<title>Etapa3-&gt;ViaAfectiva</title>
+<path fill="none" stroke="#4a5568" stroke-dasharray="5,2" d="M264,-684.68C264,-684.68 264,-582 264,-582"/>
+<polygon fill="#4a5568" stroke="#4a5568" points="267.5,-582 264,-572 260.5,-582 267.5,-582"/>
+<text text-anchor="middle" x="329.06" y="-633" font-family="Inter, sans-serif" font-size="10.00" fill="#073b4c">9. Disparador</text>
+<text text-anchor="middle" x="329.06" y="-621" font-family="Inter, sans-serif" font-size="10.00" fill="#073b4c">(Intensidad de la Necesidad)</text>
+</g>
+<!-- ViaLogica -->
+<g id="node11" class="node">
+<title>ViaLogica</title>
+<path fill="#ffffff" stroke="#118ab2" d="M617.5,-570C617.5,-570 424.5,-570 424.5,-570 418.5,-570 412.5,-564 412.5,-558 412.5,-558 412.5,-540.4 412.5,-540.4 412.5,-534.4 418.5,-528.4 424.5,-528.4 424.5,-528.4 617.5,-528.4 617.5,-528.4 623.5,-528.4 629.5,-534.4 629.5,-540.4 629.5,-540.4 629.5,-558 629.5,-558 629.5,-564 623.5,-570 617.5,-570"/>
+<text text-anchor="middle" x="521" y="-553.4" font-family="Inter, sans-serif" font-size="14.00">Vía Lógica</text>
+<text text-anchor="middle" x="521" y="-536.6" font-family="Inter, sans-serif" font-size="14.00">(Búsqueda constreñida por P_regla)</text>
+</g>
+<!-- Etapa3&#45;&gt;ViaLogica -->
+<!-- C_seleccionada -->
+<g id="node15" class="node">
+<title>C_seleccionada</title>
+<path fill="#ffffff" stroke="#118ab2" d="M492.21,-249.2C492.21,-249.2 272.49,-249.2 272.49,-249.2 266.49,-249.2 256.88,-244.41 253.27,-239.62 253.27,-239.62 205.01,-175.58 205.01,-175.58 201.4,-170.79 203.79,-166 209.79,-166 209.79,-166 429.51,-166 429.51,-166 435.51,-166 445.12,-170.79 448.73,-175.58 448.73,-175.58 496.99,-239.62 496.99,-239.62 500.6,-244.41 498.21,-249.2 492.21,-249.2"/>
+<text text-anchor="middle" x="351" y="-211.8" font-family="Inter, sans-serif" font-size="14.00">8. Acción Seleccionada</text>
+<text text-anchor="middle" x="351" y="-195" font-family="Inter, sans-serif" font-size="14.00">(C)</text>
+</g>
+<!-- Etapa3&#45;&gt;C_seleccionada -->
+<g id="edge6" class="edge">
+<title>Etapa3-&gt;C_seleccionada</title>
+<path fill="none" stroke="#4a5568" d="M168.44,-684.71C168.44,-589.89 168.44,-207.6 168.44,-207.6 168.44,-207.6 168.44,-219.11 168.44,-219.11"/>
+<polygon fill="#4a5568" stroke="#4a5568" points="218.07,-213.2 227.24,-207.88 216.76,-206.32 218.07,-213.2"/>
+<text text-anchor="middle" x="119.18" y="-476.4" font-family="Inter, sans-serif" font-size="10.00" fill="#073b4c">8. Acción Reactiva</text>
+</g>
+<!-- CalcErrores -->
+<g id="node16" class="node">
+<title>CalcErrores</title>
+<polygon fill="#ffffff" stroke="#118ab2" points="1408.37,-887 1271.63,-887 1271.63,-845.4 1414.37,-845.4 1414.37,-881 1408.37,-887"/>
+<polyline fill="none" stroke="#118ab2" points="1408.37,-887 1408.37,-881"/>
+<polyline fill="none" stroke="#118ab2" points="1414.37,-881 1408.37,-881"/>
+<text text-anchor="middle" x="1343" y="-870.4" font-family="Inter, sans-serif" font-size="14.00">15. Cálculo de Errores</text>
+<text text-anchor="middle" x="1343" y="-853.6" font-family="Inter, sans-serif" font-size="14.00">(δ_S, δ_R, δ_P)</text>
+</g>
+<!-- Etapa5&#45;&gt;CalcErrores -->
+<g id="edge19" class="edge">
+<title>Etapa5-&gt;CalcErrores</title>
+<path fill="none" stroke="#4a5568" d="M1210.94,-1312.3C1210.94,-1225.89 1210.94,-866.2 1210.94,-866.2 1210.94,-866.2 1259.66,-866.2 1259.66,-866.2"/>
+<polygon fill="#4a5568" stroke="#4a5568" points="1259.66,-869.7 1269.66,-866.2 1259.66,-862.7 1259.66,-869.7"/>
+</g>
+<!-- ModelosInternos -->
+<g id="node8" class="node">
+<title>ModelosInternos</title>
+<path fill="#06d6a0" stroke="#118ab2" d="M878.99,-231C878.99,-233.87 828.34,-236.2 766,-236.2 703.66,-236.2 653.01,-233.87 653.01,-231 653.01,-231 653.01,-184.2 653.01,-184.2 653.01,-181.33 703.66,-179 766,-179 828.34,-179 878.99,-181.33 878.99,-184.2 878.99,-184.2 878.99,-231 878.99,-231"/>
+<path fill="none" stroke="#118ab2" d="M878.99,-231C878.99,-228.13 828.34,-225.8 766,-225.8 703.66,-225.8 653.01,-228.13 653.01,-231"/>
+<text text-anchor="middle" x="766" y="-211.8" font-family="Inter, sans-serif" font-size="14.00">5. MODELOS INTERNOS</text>
+<text text-anchor="middle" x="766" y="-195" font-family="Inter, sans-serif" font-size="14.00">(V_ESFU, P_meta-emotion, P_regla)</text>
+</g>
+<!-- RecursosCognitivos -->
+<g id="node9" class="node">
+<title>RecursosCognitivos</title>
+<path fill="#06d6a0" stroke="#118ab2" d="M914.86,-412.2C914.86,-415.07 856.2,-417.4 784,-417.4 711.8,-417.4 653.14,-415.07 653.14,-412.2 653.14,-412.2 653.14,-365.4 653.14,-365.4 653.14,-362.53 711.8,-360.2 784,-360.2 856.2,-360.2 914.86,-362.53 914.86,-365.4 914.86,-365.4 914.86,-412.2 914.86,-412.2"/>
+<path fill="none" stroke="#118ab2" d="M914.86,-412.2C914.86,-409.33 856.2,-407 784,-407 711.8,-407 653.14,-409.33 653.14,-412.2"/>
+<text text-anchor="middle" x="784" y="-393" font-family="Inter, sans-serif" font-size="14.00">6. RECURSOS DE ORDEN SUPERIOR</text>
+<text text-anchor="middle" x="784" y="-376.2" font-family="Inter, sans-serif" font-size="14.00">(Control Ejecutivo, Estrategias Aprendidas)</text>
+</g>
+<!-- RecursosCognitivos&#45;&gt;MemoriaLargoPlazo -->
+<g id="edge17" class="edge">
+<title>RecursosCognitivos-&gt;MemoriaLargoPlazo</title>
+<path fill="none" stroke="#4a5568" stroke-dasharray="5,2" d="M896.92,-350.1C896.92,-350.1 896.92,-193.3 896.92,-193.3 896.92,-193.3 925.14,-193.3 925.14,-193.3"/>
+<polygon fill="#4a5568" stroke="#4a5568" points="893.42,-350.1 896.92,-360.1 900.42,-350.1 893.42,-350.1"/>
+<polygon fill="#4a5568" stroke="#4a5568" points="925.14,-196.8 935.14,-193.3 925.14,-189.8 925.14,-196.8"/>
+</g>
+<!-- RecursosCognitivos&#45;&gt;ModelosInternos -->
+<g id="edge18" class="edge">
+<title>RecursosCognitivos-&gt;ModelosInternos</title>
+<path fill="none" stroke="#4a5568" stroke-dasharray="5,2" d="M766.07,-348.57C766.07,-348.57 766.07,-247.99 766.07,-247.99"/>
+<polygon fill="#4a5568" stroke="#4a5568" points="762.57,-348.57 766.07,-358.57 769.57,-348.57 762.57,-348.57"/>
+<polygon fill="#4a5568" stroke="#4a5568" points="769.57,-247.99 766.07,-237.99 762.57,-247.99 769.57,-247.99"/>
+</g>
+<!-- ViaAfectiva&#45;&gt;RecursosCognitivos -->
+<g id="edge15" class="edge">
+<title>ViaAfectiva-&gt;RecursosCognitivos</title>
+<path fill="none" stroke="#4a5568" stroke-dasharray="5,2" d="M297.8,-528.26C297.8,-507.7 297.8,-479.4 297.8,-479.4 297.8,-479.4 784,-479.4 784,-479.4 784,-479.4 784,-429.23 784,-429.23"/>
+<polygon fill="#4a5568" stroke="#4a5568" points="787.5,-429.23 784,-419.23 780.5,-429.23 787.5,-429.23"/>
+<text text-anchor="middle" x="591.05" y="-476.4" font-family="Inter, sans-serif" font-size="10.00" fill="#073b4c">10. Activa/Guía</text>
+</g>
+<!-- MetaDecision -->
+<g id="node12" class="node">
+<title>MetaDecision</title>
+<path fill="#ffd166" stroke="#118ab2" d="M339.36,-427.5C339.36,-427.5 195.79,-391.7 195.79,-391.7 189.97,-390.25 189.97,-387.35 195.79,-385.9 195.79,-385.9 339.36,-350.1 339.36,-350.1 345.18,-348.65 356.82,-348.65 362.64,-350.1 362.64,-350.1 506.21,-385.9 506.21,-385.9 512.03,-387.35 512.03,-390.25 506.21,-391.7 506.21,-391.7 362.64,-427.5 362.64,-427.5 356.82,-428.95 345.18,-428.95 339.36,-427.5"/>
+<text text-anchor="middle" x="351" y="-393" font-family="Inter, sans-serif" font-size="14.00">Meta-Decisión</text>
+<text text-anchor="middle" x="351" y="-376.2" font-family="Inter, sans-serif" font-size="14.00">(Cálculo de U_final con κ)</text>
+</g>
+<!-- ViaAfectiva&#45;&gt;MetaDecision -->
+<g id="edge12" class="edge">
+<title>ViaAfectiva-&gt;MetaDecision</title>
+<path fill="none" stroke="#4a5568" stroke-dasharray="5,2" d="M240.98,-527.9C240.98,-527.9 240.98,-414.58 240.98,-414.58"/>
+<polygon fill="#4a5568" stroke="#4a5568" points="244.48,-414.58 240.98,-404.58 237.48,-414.58 244.48,-414.58"/>
+</g>
+<!-- ViaLogica&#45;&gt;RecursosCognitivos -->
+<!-- ViaLogica&#45;&gt;MetaDecision -->
+<g id="edge13" class="edge">
+<title>ViaLogica-&gt;MetaDecision</title>
+<path fill="none" stroke="#4a5568" stroke-dasharray="5,2" d="M465.18,-527.9C465.18,-527.9 465.18,-413.72 465.18,-413.72"/>
+<polygon fill="#4a5568" stroke="#4a5568" points="468.68,-413.72 465.18,-403.72 461.68,-413.72 468.68,-413.72"/>
+</g>
+<!-- MetaDecision&#45;&gt;C_seleccionada -->
+<g id="edge14" class="edge">
+<title>MetaDecision-&gt;C_seleccionada</title>
+<path fill="none" stroke="#4a5568" d="M351,-346.77C351,-346.77 351,-260.91 351,-260.91"/>
+<polygon fill="#4a5568" stroke="#4a5568" points="354.5,-260.91 351,-250.91 347.5,-260.91 354.5,-260.91"/>
+<text text-anchor="middle" x="388.62" y="-295.2" font-family="Inter, sans-serif" font-size="10.00" fill="#073b4c">Acción Deliberada</text>
+</g>
+<!-- a_final&#45;&gt;Etapa2 -->
+<g id="edge3" class="edge">
+<title>a_final-&gt;Etapa2</title>
+<path fill="none" stroke="#4a5568" d="M325,-1128.39C325,-1128.39 325,-1053.43 325,-1053.43"/>
+<polygon fill="#4a5568" stroke="#4a5568" points="328.5,-1053.43 325,-1043.43 321.5,-1053.43 328.5,-1053.43"/>
+</g>
+<!-- S_consciente&#45;&gt;Etapa3 -->
+<g id="edge5" class="edge">
+<title>S_consciente-&gt;Etapa3</title>
+<path fill="none" stroke="#4a5568" d="M287,-824.48C287,-824.48 287,-738.25 287,-738.25"/>
+<polygon fill="#4a5568" stroke="#4a5568" points="290.5,-738.25 287,-728.25 283.5,-738.25 290.5,-738.25"/>
+</g>
+<!-- C_seleccionada&#45;&gt;Entorno_Out -->
+<g id="edge7" class="edge">
+<title>C_seleccionada-&gt;Entorno_Out</title>
+<path fill="none" stroke="#4a5568" d="M446.79,-172.5C611.54,-172.5 931.06,-172.5 931.06,-172.5 931.06,-172.5 931.06,-79.85 931.06,-79.85"/>
+<polygon fill="#4a5568" stroke="#4a5568" points="934.57,-79.85 931.06,-69.85 927.57,-79.85 934.57,-79.85"/>
+<text text-anchor="middle" x="1018.24" y="-114" font-family="Inter, sans-serif" font-size="10.00" fill="#073b4c">13. Acción sobre el Entorno</text>
+</g>
+<!-- UpdateParam -->
+<g id="node17" class="node">
+<title>UpdateParam</title>
+<polygon fill="#ffffff" stroke="#118ab2" points="1465.9,-726.6 1280.1,-726.6 1280.1,-685 1471.9,-685 1471.9,-720.6 1465.9,-726.6"/>
+<polyline fill="none" stroke="#118ab2" points="1465.9,-726.6 1465.9,-720.6"/>
+<polyline fill="none" stroke="#118ab2" points="1471.9,-720.6 1465.9,-720.6"/>
+<text text-anchor="middle" x="1376" y="-710" font-family="Inter, sans-serif" font-size="14.00">16. Actualización Paramétrica</text>
+<text text-anchor="middle" x="1376" y="-693.2" font-family="Inter, sans-serif" font-size="14.00">(ΔP_i, ΔS_i, ΔC_i, Δw_i, ΔA_ij)</text>
+</g>
+<!-- CalcErrores&#45;&gt;UpdateParam -->
+<!-- UpdateParam&#45;&gt;MemoriaLargoPlazo -->
+<g id="edge22" class="edge">
+<title>UpdateParam-&gt;MemoriaLargoPlazo</title>
+<path fill="none" stroke="#4a5568" d="M1279.72,-705.8C1176.42,-705.8 1027.02,-705.8 1027.02,-705.8 1027.02,-705.8 1027.02,-248.05 1027.02,-248.05"/>
+<polygon fill="#4a5568" stroke="#4a5568" points="1030.52,-248.05 1027.02,-238.05 1023.52,-248.05 1030.52,-248.05"/>
+<text text-anchor="middle" x="1636.41" y="-476.4" font-family="Inter, sans-serif" font-size="10.00" fill="#073b4c">12. Δ Paramétrica</text>
+</g>
+<!-- UpdateModelos -->
+<g id="node18" class="node">
+<title>UpdateModelos</title>
+<polygon fill="#ffffff" stroke="#118ab2" points="1506.51,-570 1239.49,-570 1239.49,-528.4 1512.51,-528.4 1512.51,-564 1506.51,-570"/>
+<polyline fill="none" stroke="#118ab2" points="1506.51,-570 1506.51,-564"/>
+<polyline fill="none" stroke="#118ab2" points="1512.51,-564 1506.51,-564"/>
+<text text-anchor="middle" x="1376" y="-553.4" font-family="Inter, sans-serif" font-size="14.00">17. Actualización de Modelos</text>
+<text text-anchor="middle" x="1376" y="-536.6" font-family="Inter, sans-serif" font-size="14.00">(ΔV_ESFU, ΔP_meta, Plasticidad Estructural)</text>
+</g>
+<!-- UpdateParam&#45;&gt;UpdateModelos -->
+<!-- UpdateModelos&#45;&gt;MemoriaLargoPlazo -->
+<!-- UpdateModelos&#45;&gt;ModelosInternos -->
+<g id="edge24" class="edge">
+<title>UpdateModelos-&gt;ModelosInternos</title>
+<path fill="none" stroke="#4a5568" d="M1239.2,-556.13C1109.74,-556.13 935.06,-556.13 935.06,-556.13 935.06,-556.13 935.06,-207.6 935.06,-207.6 935.06,-207.6 890.75,-207.6 890.75,-207.6"/>
+<polygon fill="#4a5568" stroke="#4a5568" points="890.75,-204.1 880.75,-207.6 890.75,-211.1 890.75,-204.1"/>
+<text text-anchor="middle" x="1109.75" y="-385.8" font-family="Inter, sans-serif" font-size="10.00" fill="#073b4c">11. Δ Modelos</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matemáticas — Modelo de Perceptemas</title>
+<meta name="description" content="Compendio completo de las ecuaciones del Modelo de Perceptemas: similitud, atención, activación, propagación, significación, ESFU, utilidad, selección, errores de predicción y todas las reglas de aprendizaje, con desglose e interpretación psicológica.">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<main>
+
+  <header class="page-hero">
+    <div class="wrap">
+      <span class="kicker">04 · Especificación formal</span>
+      <h1>Las <span class="grad">ecuaciones</span> de la mente</h1>
+      <p class="lead">Todas las ecuaciones canónicas del modelo, una a una: qué calcula cada una, qué significa cada término, por qué existe y qué fenómeno psicológico formaliza. Los ejemplos numéricos provienen del trazado real de la <a href="simulacion.html">Simulación del Mecánico Ansioso</a>.</p>
+      <p class="tag-row">
+        <span class="chip cyan">Etapa 1 · 6 ecuaciones</span><span class="chip">Etapa 2 · 1</span><span class="chip">Etapa 3 · 5</span><span class="chip green">Etapa 5 · 12</span><span class="chip gold">Motivación · 2</span>
+      </p>
+    </div>
+  </header>
+
+  <div class="wrap layout-toc">
+    <div data-toc-source>
+
+      <section id="preliminares">
+        <h2 id="m-notacion">Notación esencial</h2>
+        <div class="tbl-scroll">
+          <table class="tbl">
+            <tr><th>Símbolo</th><th>Significado</th></tr>
+            <tr><td>$\vec{v}$, $\mathbf{M}$, $\mathcal{S}$</td><td>Vector, matriz, conjunto/espacio. Componentes: $v_k$, $M_{ij}$.</td></tr>
+            <tr><td>$\|\vec{v}\|_2 = \sqrt{\textstyle\sum_k v_k^2}$</td><td>Norma euclidiana: la magnitud o intensidad de un vector.</td></tr>
+            <tr><td>$\vec{u}\cdot\vec{v} = \textstyle\sum_k u_k v_k$</td><td>Producto escalar: alineación entre dos vectores.</td></tr>
+            <tr><td>$\sigma(x) = 1/(1+e^{-x})$</td><td>Sigmoide: comprime cualquier valor al rango (0, 1) con comportamiento de umbral neuronal.</td></tr>
+            <tr><td>$\eta, \beta, \alpha, \gamma, \lambda, \kappa, \tau, k, b, \theta$</td><td>Las "perillas": tasas de aprendizaje, temperaturas, balances, descuentos, factores de realidad, racionalidad, sensibilidades, sesgos y umbrales (ver <a href="arquitectura.html#parametros">Arquitectura</a>).</td></tr>
+            <tr><td>$\mathbf{E}=\{E_{mod}\}$, $\mathbf{P}_i$, $\mathbf{S}_i$, $\mathbf{A}$, $\mathbf{C}_i$, $w_i$</td><td>Estímulo modular; prototipos y significaciones del perceptema $i$; matriz de asociaciones; tendencias conductuales; peso.</td></tr>
+            <tr><td>$\vec{a}$, $S$, $U$, $C$, $R$, $\delta$</td><td>Activación de red; Significación Global; utilidad; acción; recompensa; señales de error.</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <section id="motivacion">
+        <h2 id="m-esfu">La brújula: ESFU</h2>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Ec. 4.2</span><span class="eq-title">Escala de Significación del Fin Último</span><span class="eq-stage">Motivación</span></header>
+          <div class="eq-display">$$ESFU = f_{esfu}(\vec{s}_{global}) \;\rightarrow\; [-1, +1]$$</div>
+          <div class="eq-body">
+            <p><strong>Por qué existe.</strong> Un sentimiento es un vector complejo; el sistema necesita además saber cuán <em>relevante</em> es ese sentimiento para su bienestar a largo plazo. La ESFU traduce cualquier valoración afectiva a la brújula vital: $-1$ = máxima alineación con el FUN (daño), $+1$ = máxima alineación con el FUP (florecimiento).</p>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Ec. 4.2b</span><span class="eq-title">Propuesta algorítmica de $f_{esfu}$</span><span class="eq-stage">Motivación</span></header>
+          <div class="eq-display">$$ESFU = \text{clip}\!\left(\text{sign}(s_{val})\cdot\left[(k_{val}\cdot|s_{val}|)+\left(k_{thr}\cdot\frac{1-s_{thr\_ctrl}}{2}\right)\right]\cdot(1+k_{aro}\cdot s_{aro}),\,-1,+1\right)$$</div>
+          <div class="eq-body">
+            <div class="eq-terms">
+              <div>$s_{val}, s_{aro}, s_{thr\_ctrl}$</div><div>Valencia, arousal y control/amenaza del vector $\vec{s}_{global}$.</div>
+              <div>$\text{sign}(s_{val})$</div><div>El signo de la valencia decide la <strong>dirección</strong>: hacia FUP (+) o FUN (−).</div>
+              <div>$k_{val}\cdot|s_{val}|$</div><div>Contribución de la <strong>magnitud</strong> de la valencia a la relevancia.</div>
+              <div>$\frac{1-s_{thr\_ctrl}}{2}$</div><div>Transforma el eje Control en <strong>"vulnerabilidad"</strong>: menos control percibido = experiencia más significativa para la brújula.</div>
+              <div>$(1+k_{aro}\cdot s_{aro})$</div><div>El <strong>amplificador de arousal</strong>: las emociones intensas —buenas o malas— se consideran más significativas.</div>
+              <div>$\text{clip}(\cdot,-1,+1)$</div><div>Acota el resultado al rango de la escala.</div>
+            </div>
+            <p><strong>Ejemplo numérico (Marco, recuerdo "Fallo de Correa").</strong> Con $\vec{s} = [-0.5, +0.6, +0.2]$ y sensibilidades $k_{val}=0.5$, $k_{thr}=0.5$, $k_{aro}=0.2$: dirección $= -1$; magnitud $= 0.5\cdot0.5 + 0.5\cdot\frac{1-0.2}{2} = 0.25+0.20 = 0.45$; amplificador $= 1+0.2\cdot0.6 = 1.12$. Resultado: $-1 \cdot 0.45 \cdot 1.12 = -0.504$ — un recuerdo moderadamente alineado con el FUN: negativo y motivacionalmente relevante, a evitar o resolver.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="etapa1">
+        <h2 id="m-e1">Etapa 1 · Percepción y Activación</h2>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Ec. 4.1</span><span class="eq-title">Similitud Modular</span><span class="eq-stage">Etapa 1</span></header>
+          <div class="eq-display">$$sim_{i,mod}=\frac{E_{mod}\cdot\vec{p}_{i,mod}}{\max\!\left(\|E_{mod}\|_{2}\cdot\|\vec{p}_{i,mod}\|_{2},\,\epsilon\right)}$$</div>
+          <div class="eq-body">
+            <div class="eq-terms">
+              <div>$E_{mod}$</div><div>El estímulo actual en la modalidad $mod$ (ej.: las características del sonido que escucho).</div>
+              <div>$\vec{p}_{i,mod}$</div><div>El prototipo almacenado en la memoria $P_i$ para esa modalidad.</div>
+              <div>numerador / denominador</div><div>Es una <strong>similitud coseno</strong>: mide el parecido de <em>forma</em> (patrón estructural) ignorando la magnitud — un sonido es "el mismo" aunque suene más fuerte. $\epsilon$ evita la división por cero.</div>
+            </div>
+            <p><strong>Qué formaliza.</strong> El acto más básico de la percepción: <em>"¿a qué se parece esto, comparado con todo lo que he vivido?"</em>, canal por canal. Es el matching masivo y paralelo que subyace al reconocimiento de un rostro, un timbre de voz, una textura.</p>
+            <p><strong>Ejemplo numérico.</strong> Sonido real $[0.75, 0.65, 0.88]$ vs. prototipo de correa rota $[0.7, 0.6, 0.8]$: producto escalar $=1.619$, producto de normas $=1.326 \times 1.221 = 1.619$ → $sim = 1.0$. Coincidencia estructural perfecta: la primera gran pieza de evidencia diagnóstica.</p>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Ec. 4.1.1b</span><span class="eq-title">Peso Atencional Bruto</span><span class="eq-stage">Etapa 1</span></header>
+          <div class="eq-display">$$RawW_{att,i,mod}=b_{att}+k_{int}\cdot I_{norm}(E_{mod})+k_{rel}\cdot Rel_{norm}(P_{i})+k_{s\_mod}\cdot I_{s}(\vec{s}_{i,mod})$$</div>
+          <div class="eq-body">
+            <div class="eq-terms">
+              <div>$b_{att}$</div><div>Atención base: todo recibe un mínimo de consideración.</div>
+              <div>$I_{norm}(E_{mod})$</div><div><strong>Saliencia bottom-up:</strong> la intensidad normalizada del estímulo. Un claxon fuerte captura el foco por sí solo.</div>
+              <div>$Rel_{norm}(P_i)$</div><div><strong>Relevancia top-down global:</strong> $|ESFU(P_i)|$ normalizado — cuánto importa vitalmente la memoria candidata.</div>
+              <div>$I_s(\vec{s}_{i,mod})$</div><div><strong>Saliencia afectiva top-down específica:</strong> la intensidad ($\|\cdot\|_2$) de la significación almacenada en ese módulo de esa memoria. Lo que dolió o maravilló en un canal concreto, atrae el foco hacia ese canal.</div>
+              <div>$k_{int}, k_{rel}, k_{s\_mod}$</div><div>Sensibilidades del agente a cada factor (rasgos atencionales).</div>
+            </div>
+            <p><strong>Qué formaliza.</strong> Que el parecido no basta: un susurro con tu nombre vale más que un ruido fuerte irrelevante. La atención es una puntuación de <em>interés</em> que mezcla lo físico con lo motivacional. Ejemplo: hipótesis "correa" 0.890 vs. "bomba" 0.850 — gana la correa porque su recuerdo es más relevante ($|ESFU|$ mayor) y más cargado afectivamente.</p>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Ec. 4.1.2</span><span class="eq-title">Normalización de la Atención (Softmax)</span><span class="eq-stage">Etapa 1</span></header>
+          <div class="eq-display">$$W_{att,i,mod}=\frac{e^{\tau\cdot RawW_{att,i,mod}}}{\sum_{m'\in\mathcal{M}}e^{\tau\cdot RawW_{att,i,m'}}+\epsilon}$$</div>
+          <div class="eq-body">
+            <div class="eq-terms">
+              <div>softmax</div><div>Convierte intereses brutos en una <strong>distribución que suma 1</strong>: la atención es un recurso limitado y competitivo — dar más a algo es quitárselo al resto.</div>
+              <div>$\tau$</div><div>El <strong>dial de enfoque</strong>: $\tau$ alto = visión de túnel (situaciones familiares, control); $\tau$ bajo = atención difusa y exploratoria (situaciones desconocidas).</div>
+            </div>
+            <p><strong>Ejemplo numérico.</strong> Con $\tau=1.5$: $e^{1.335}=3.80$, $e^{1.275}=3.58$ → correa $= 3.80/7.38 = 51.5\%$, bomba $= 48.5\%$. El foco de Marco queda casi perfectamente dividido: incertidumbre diagnóstica genuina.</p>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Ec. 4.1c</span><span class="eq-title">Similitud Global Atendida</span><span class="eq-stage">Etapa 1</span></header>
+          <div class="eq-display">$$sim_{i,global}=\sum_{mod\in\mathcal{M}}W_{att,i,mod}\cdot sim_{i,mod}$$</div>
+          <div class="eq-body">
+            <p><strong>Qué formaliza.</strong> La fusión de la percepción objetiva con el filtro subjetivo: un promedio de similitudes ponderado por atención. No responde <em>"¿se parece?"</em> sino <em>"¿se parece en los aspectos que me importan ahora?"</em>. Ejemplo (sumando el canal visual de la vibración del motor): correa $= 1.0\cdot0.515 + 0.7\cdot0.55 = 0.900$; bomba $= 0.993\cdot0.485 + 0.6\cdot0.45 = 0.752$. La atención <strong>amplificó</strong> una diferencia que la similitud cruda apenas mostraba.</p>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Ec. 4.3e</span><span class="eq-title">Activación Base</span><span class="eq-stage">Etapa 1</span></header>
+          <div class="eq-display">$$a_{i}^{(0)}=\sigma\!\left(k_{sim\_global}\cdot sim_{i,global}\cdot w_{i}+b_{i}\right)$$</div>
+          <div class="eq-body">
+            <div class="eq-terms">
+              <div>$sim_{i,global}\cdot w_i$</div><div>Parecido relevante × fuerza de la memoria: un recuerdo fuerte necesita menos pista para despertar que uno débil.</div>
+              <div>$\sigma(\cdot)$, $b_i$</div><div>Umbral neuronal con sesgo: solo señales suficientemente fuertes producen activación significativa, acotada a $[0,1]$.</div>
+            </div>
+            <p><strong>Qué formaliza.</strong> Por qué ante un estímulo algunas memorias "saltan" a la conciencia y otras, aunque relacionadas, quedan latentes. Ejemplo: correa $\sigma(0.900\cdot1.3-0.5)=\sigma(0.67)=0.66$; bomba $\sigma(0.752\cdot0.9-0.5)=\sigma(0.177)=0.54$.</p>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Ec. 4.4</span><span class="eq-title">Propagación Asociativa</span><span class="eq-stage">Etapa 1</span></header>
+          <div class="eq-display">$$\vec{a}(t+1)=\sigma\!\left(\mathbf{A}^{T}\,\vec{a}(t)+\vec{a}^{(0)}\right), \qquad \vec{a}_{final}=\vec{a}(T_{prop})$$</div>
+          <div class="eq-body">
+            <div class="eq-terms">
+              <div>$\mathbf{A}^T\,\vec{a}(t)$</div><div>Un paso del flujo: la activación viaja por las "carreteras" de la red.</div>
+              <div>$+\,\vec{a}^{(0)}$</div><div>El <strong>ancla a la realidad</strong>: la percepción actual se re-inyecta en cada paso, evitando que el pensamiento descarrile.</div>
+              <div>$T_{prop}$</div><div>Pasos hasta estabilizar (3 en la configuración de referencia).</div>
+            </div>
+            <p><strong>Qué formaliza.</strong> El tren de pensamiento: ver el rostro de un amigo no activa solo su perceptema — este despierta conversaciones, sentimientos, planes. $\vec{a}_{final}$ es la constelación completa: la interpretación contextualizada de la situación. Ejemplo de Marco tras un paso: el concepto $P_{Golpeteo}$ sube a 0.675 (evocado por <em>ambas</em> hipótesis), y $P_{Cliente}$ — que la percepción no tocó — despierta a 0.378 por asociación: la presión empieza a sentirse.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="etapa2">
+        <h2 id="m-e2">Etapa 2 · Emergencia de Significación</h2>
+        <div class="eq-card">
+          <header><span class="eq-num">Ec. 4.5c</span><span class="eq-title">Significación Global</span><span class="eq-stage">Etapa 2</span></header>
+          <div class="eq-display">$$S=\frac{\sum_{i=1}^{N}a_{final,i}\left(\sum_{mod\in\mathcal{M}}W_{att,i,mod}\cdot\vec{s}_{i,mod}\right)}{\sum_{i=1}^{N}a_{final,i}+\epsilon}$$</div>
+          <div class="eq-body">
+            <div class="eq-terms">
+              <div>$a_{final,i}$</div><div><strong>Primer nivel de ponderación:</strong> las memorias más activas (más centrales al contexto) pesan más en el sentir global.</div>
+              <div>$W_{att,i,mod}$</div><div><strong>Segundo nivel:</strong> dentro de cada memoria, los módulos que recibieron más atención aportan más su "opinión" afectiva.</div>
+              <div>$\vec{s}_{i,mod}$</div><div>La valoración intrínseca de ese componente sensorial de esa memoria.</div>
+              <div>denominador</div><div>Normaliza: $S$ es un promedio ponderado — un punto estable del espacio $\mathcal{S}$.</div>
+            </div>
+            <p><strong>Qué formaliza.</strong> La receta del sentimiento: el estado emocional como <strong>cóctel</strong> de las valoraciones de todas las memorias evocadas. De aquí salen los estados mixtos (nostalgia agridulce) y la modulación por claridad del recuerdo. Ejemplo: con $\vec{a}_{final}=[0.675, 0.671, 0.647, 0.378]$ y los cuatro vectores de sentimiento de Marco, $S = [-0.47, +0.57, -0.17]$ — <em>concentración ansiosa</em>: desagradable, alerta, levemente desbordado.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="etapa3">
+        <h2 id="m-e3">Etapa 3 · Evaluación y Decisión</h2>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Ec. 4.17</span><span class="eq-title">Predicción de Consecuencias</span><span class="eq-stage">Etapa 3</span></header>
+          <div class="eq-display">$$S_{pred,k}^{\prime}=G\!\left(\sigma\!\left(\mathbf{A}^{T}(\vec{a}_{final}+\vec{a}_{C_{k}})\right),\,\{\mathbf{S}_{i}\}\right)$$</div>
+          <div class="eq-body">
+            <div class="eq-terms">
+              <div>$\vec{a}_{C_k}$</div><div>La <strong>intención</strong>: un vector que activa el perceptema de la acción candidata ($P_{accion\_k}$).</div>
+              <div>$\mathbf{A}^T(\cdot)$</div><div>Un paso de propagación: la red, que aprendió secuencias de eventos, evoca el patrón consecuente más probable.</div>
+              <div>$G(\cdot,\{\mathbf{S}_i\})$</div><div>La función de emergencia (Ec. 4.5c) aplicada al patrón predicho: el <em>sentir</em> de ese futuro.</div>
+            </div>
+            <p><strong>Qué formaliza.</strong> La corazonada: una simulación mental rápida e inconsciente de cómo me sentiré si actúo. La predicción <strong>no es un módulo aparte</strong>: es activación latente de la misma red asociativa. Ejemplo: simular "revisar la correa" activa $P_{ProgresoDiagnóstico}$ ($\vec{s}=[+0.5,+0.3,+0.7]$) y la corazonada resulta $S' = [-0.10, +0.60, +0.40]$ — <em>progreso tenso</em>: el mal sentir baja, el control sube.</p>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Ec. 4.20</span><span class="eq-title">Función de Valor de Estado Meta</span><span class="eq-stage">Etapa 3 · modelo interno</span></header>
+          <div class="eq-display">$$V_{ESFU}:\;\mathcal{S}\rightarrow[-1,+1]$$</div>
+          <div class="eq-body">
+            <p><strong>Qué es.</strong> El "tasador" interno: un aproximador de función aprendido (idealmente un MLP) que estima el <strong>valor estratégico a largo plazo</strong> de estar en un estado afectivo $S$ — no por cómo se siente, sino por a dónde suele conducir. Es la sabiduría que permite valorar el esfuerzo desagradable que lleva al logro. Su aprendizaje es por <a href="#m-td">TD-learning</a> (abajo, Etapa 5).</p>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Ec. 4.6c</span><span class="eq-title">Utilidad</span><span class="eq-stage">Etapa 3</span></header>
+          <div class="eq-display">$$U(C_{k},\dots)=\alpha\cdot\left(\frac{\sum_{i}a_{final,i}\,V(C_{k}|P_{i})}{\sum_{i}a_{final,i}+\epsilon}\right)+(1-\alpha)\cdot V_{ESFU}(S_{pred,k}^{\prime})$$</div>
+          <div class="eq-body">
+            <div class="eq-terms">
+              <div>primer término</div><div><strong>Valor Inmediato:</strong> el promedio de los hábitos $V(C_k|P_i)$ de las memorias activas — la voz del piloto automático y del impulso.</div>
+              <div>$V_{ESFU}(S'_{pred,k})$</div><div><strong>Valor Futuro Meta:</strong> la sabiduría evaluando la corazonada — la voz de la estrategia y los valores.</div>
+              <div>$\alpha\in[0,1]$</div><div>La balanza de personalidad: $\alpha\to1$ impulsivo/cortoplacista, $\alpha\to0$ previsor/orientado a valores.</div>
+            </div>
+            <p><strong>Ejemplo numérico.</strong> Marco ($\alpha=0.5$): Valor Inmediato $= \frac{0.671\cdot0.9 + 0.647\cdot0.1 + 0.675\cdot0.6}{1.993} = 0.539$; Valor Futuro $= V_{ESFU}([-0.1,+0.6,+0.4]) = 0.7$. $U = 0.5\cdot0.539 + 0.5\cdot0.7 = 0.620$.</p>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Ec. 4.7</span><span class="eq-title">Selección de Acción (Softmax)</span><span class="eq-stage">Etapa 3</span></header>
+          <div class="eq-display">$$P(C=C_{k}|\dots)=\frac{\exp\!\left(\beta\cdot U(C_{k},\dots)\right)}{\sum_{j=1}^{L}\exp\!\left(\beta\cdot U(C_{j},\dots)\right)}$$</div>
+          <div class="eq-body">
+            <div class="eq-terms">
+              <div>$\beta$</div><div>Temperatura inversa: $\beta$ alto = casi siempre la mejor opción (<strong>explotación</strong>); $\beta$ bajo = probabilidades planas, probar alternativas (<strong>exploración</strong>) — imprescindible para seguir aprendiendo.</div>
+            </div>
+            <p><strong>Ejemplo numérico.</strong> Con $\beta=2.0$, $U_{correa}=0.620$, $U_{bomba}=0.500$: $P(\text{correa}) = \frac{e^{1.24}}{e^{1.24}+e^{1.00}} = 55.9\%$, $P(\text{bomba})=44.1\%$. La mente decidida-pero-incierta, hecha distribución.</p>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Ec. 4.7b</span><span class="eq-title">Meta-Utilidad Deliberativa</span><span class="eq-stage">Etapa 3 · modo deliberativo</span></header>
+          <div class="eq-display">$$U_{final}(C_{cand}) = (1-\kappa)\cdot ESFU(S'_{cand}) + \kappa\cdot\text{ValidezFormal}(C_{cand})$$</div>
+          <div class="eq-body">
+            <div class="eq-terms">
+              <div>$ESFU(S'_{cand})$</div><div>La puntuación de la <strong>vía afectiva</strong>: el bienestar predicho de la conclusión.</div>
+              <div>$\text{ValidezFormal}$</div><div>La puntuación de la <strong>vía lógica</strong>: alta si la conclusión resulta de inferencias válidas.</div>
+              <div>$\kappa$</div><div>El <strong>índice de racionalidad</strong> del agente: el árbitro del conflicto cabeza-corazón.</div>
+            </div>
+            <p><strong>Ejemplo numérico (el conflicto con el cliente, $\kappa=0.6$).</strong> Opción lógica ("informar sin rodeos": validez 0.9, $ESFU(S')=-0.1$): $U = 0.4\cdot(-0.1)+0.6\cdot0.9 = +0.50$. Opción creativa ("ofrecer un café": validez 0.3, $ESFU(S')=+0.7$): $U = 0.4\cdot0.7+0.6\cdot0.3 = +0.46$. Gana la lógica — por poco, y <em>porque</em> Marco es predominantemente racional. Otro $\kappa$, otra persona, otra decisión.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="etapa5">
+        <h2 id="m-e5">Etapa 5 · Señales de error</h2>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Ec. 4.19</span><span class="eq-title">Recompensa Intrínseca</span><span class="eq-stage">Etapa 5</span></header>
+          <div class="eq-display">$$R_{intrinseco}=\eta_{Rint}\cdot\left(ESFU(S')-ESFU(S)\right)$$</div>
+          <div class="eq-body">
+            <p><strong>Qué formaliza.</strong> El agente se premia o castiga <em>a sí mismo</em> por el progreso en su brújula vital. Es la solución del MP al problema de la escasez de recompensa del RL clásico: una señal densa, continua y autónoma. Ejemplo: de la concentración ansiosa ($ESFU\approx-0.45$) al alivio con control ($ESFU\approx+0.60$): $R_{int} = 1.0\cdot(0.60-(-0.45)) = +1.05$ — la satisfacción profunda de resolver la incertidumbre.</p>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Ec. 4.8</span><span class="eq-title">Error Afectivo</span><span class="eq-stage">Etapa 5</span></header>
+          <div class="eq-display">$$\delta_{S}=S'-S$$</div>
+          <div class="eq-body">
+            <p><strong>Qué formaliza.</strong> La sorpresa emocional, dimensión por dimensión: el estado $S$ previo actúa como predicción implícita del inmediato. Es la señal de la re-evaluación afectiva — aprender a <em>sentir</em> de forma más apropiada y predictiva.</p>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Ec. 4.21</span><span class="eq-title">Disonancia Perceptémica</span><span class="eq-stage">Etapa 5</span></header>
+          <div class="eq-display">$$\delta_{P,mod}=\bigl\|\,E'_{real,mod}\;-\;\vec{p}^{\,\prime}_{pred,k,mod}\,\bigr\|_{2}$$</div>
+          <div class="eq-body">
+            <p><strong>Qué formaliza.</strong> La sorpresa <em>perceptual</em>, y crucialmente, <strong>modular</strong>: qué canal sensorial falló en la predicción. Es el mecanismo de identificación del "estímulo culpable", base de la asignación de crédito precisa del aprendizaje afectivo. Es el análogo funcional de la "sorpresa" del Principio de Energía Libre, hecho arquitectura concreta.</p>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Ec. 4.9</span><span class="eq-title">Error de Valor</span><span class="eq-stage">Etapa 5</span></header>
+          <div class="eq-display">$$\delta_{R}=(R_{externo}+R_{intrinseco})-U(C,S,\text{Metas})$$</div>
+          <div class="eq-body">
+            <p><strong>Qué formaliza.</strong> ¿Fue la acción, en conjunto, mejor ($\delta_R>0$) o peor ($\delta_R<0$) de lo que esperaba? La señal madre del refuerzo de hábitos. Ejemplo: $\delta_R = (0.0 + 1.05) - 0.620 = +0.43$ — la hipótesis de Marco era incorrecta, pero el resultado (encontrar la avería real) superó lo esperado: sorpresa de valor positiva.</p>
+          </div>
+        </div>
+
+        <h2 id="m-delta">Etapa 5 · Reglas de aprendizaje Δ</h2>
+        <p class="muted">Se aplican a los perceptemas que estuvieron activos durante la experiencia ($a_{final,i} > \theta_{learn}$).</p>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Ec. 4.22</span><span class="eq-title">Asignación de Crédito Modular</span><span class="eq-stage">Etapa 5 · Δ afectivo</span></header>
+          <div class="eq-display">$$W_{learn,mod}^{\prime\prime}=\frac{\delta_{P,mod}}{\sum_{m'\in\mathcal{M}}\delta_{P,m'}+\epsilon}$$</div>
+          <div class="eq-body">
+            <p><strong>Qué formaliza.</strong> La "culpabilidad" normalizada de cada módulo en la sorpresa total: el error afectivo global se repartirá hacia el canal que más falló en predecir.</p>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Ec. 4.10c</span><span class="eq-title">Ajuste de Significación Modular</span><span class="eq-stage">Etapa 5 · Δ afectivo</span></header>
+          <div class="eq-display">$$\vec{s}_{i,mod}\leftarrow\vec{s}_{i,mod}+\eta_{s}\cdot a_{final,i}\cdot W_{learn,mod}^{\prime\prime}\cdot\delta_{S}$$</div>
+          <div class="eq-body">
+            <p><strong>Qué formaliza.</strong> La re-evaluación del "color emocional" de un recuerdo, <em>dirigida</em>: si una comida generó un malestar inesperado ($\delta_S$ negativo) y la disonancia estuvo en el olor ($\delta_{P,olf}$ alta), la valoración afectiva <em>del olor de esa comida</em> se vuelve negativa — no la del plato entero. Aprendizaje afectivo de precisión quirúrgica. Aquí también se actualiza la autoestima, cuando los perceptemas activos son del self.</p>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Ec. 4.11b</span><span class="eq-title">Ajuste de Prototipo Modular</span><span class="eq-stage">Etapa 5 · Δ perceptual</span></header>
+          <div class="eq-display">$$\vec{p}_{i,mod}\leftarrow\vec{p}_{i,mod}+\eta_{p}\cdot a_{final,i}\cdot\left(E_{mod}-\vec{p}_{i,mod}\right)$$</div>
+          <div class="eq-body">
+            <p><strong>Qué formaliza.</strong> Las "imágenes mentales" se corrigen hacia la realidad: el término $(E_{mod}-\vec{p}_{i,mod})$ literalmente <em>tira</em> del prototipo hacia lo percibido, proporcionalmente a cuán activa estuvo la memoria.</p>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Ec. 4.12</span><span class="eq-title">Ajuste de Hábitos</span><span class="eq-stage">Etapa 5 · Δ conductual</span></header>
+          <div class="eq-display">$$V(C|P_{i})\leftarrow V(C|P_{i})+\eta_{C}\cdot a_{final,i}\cdot\delta_{R}$$</div>
+          <div class="eq-body">
+            <p><strong>Qué formaliza.</strong> Refuerzo contextual: si la acción resultó mejor de lo esperado en este contexto, la tendencia a repetirla en él crece. Ejemplo: $\Delta V(\text{RevisarCorrea}|\text{Golpeteo}) = 0.1\cdot0.671\cdot0.43 \approx +0.029$ — la hipótesis falló, pero como <em>paso diagnóstico</em> fue útil, y el sistema lo reconoce.</p>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Ec. 4.13b</span><span class="eq-title">Ajuste de Peso Motivado</span><span class="eq-stage">Etapa 5 · Δ memoria</span></header>
+          <div class="eq-display">$$w_{i}\leftarrow\max\!\left(\epsilon_{w},\; w_{i}+\left(\eta_{w_{use}}+\eta_{w_{esfu}}\cdot|ESFU(P_{i})|\right)\cdot a_{final,i}-\eta_{w_{decay}}\cdot w_{i}\right)$$</div>
+          <div class="eq-body">
+            <div class="eq-terms">
+              <div>$\eta_{w_{use}}\cdot a_{final,i}$</div><div>Crecimiento por <strong>uso</strong>: lo que se evoca, se consolida.</div>
+              <div>$\eta_{w_{esfu}}\cdot|ESFU(P_i)|$</div><div>Crecimiento por <strong>relevancia motivacional</strong>: lo vitalmente importante se consolida más — traumas y éxtasis incluidos.</div>
+              <div>$-\eta_{w_{decay}}\cdot w_i$</div><div><strong>Decaimiento</strong>: el desuso desvanece. Es la antesala del olvido estructural.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Ec. 4.14d</span><span class="eq-title">Ajuste de Asociación Modular ★</span><span class="eq-stage">Etapa 5 · Δ estructural</span></header>
+          <div class="eq-display">$$\Delta A_{ij}=\eta_{A}a_{fi}a_{fj}+\eta_{simP}\!\sum_{mod} W_{mod}^{\prime\prime}f\!\left(sim(\vec{p}_{i,mod},\vec{p}_{j,mod})\right)+\eta_{simS}\!\sum_{mod} W_{mod}^{\prime\prime\prime}g\!\left(sim(\vec{s}_{i,mod},\vec{s}_{j,mod})\right)-\eta_{decayA}A_{ij}$$</div>
+          <div class="eq-body">
+            <div class="eq-terms">
+              <div>$\eta_{A}a_{fi}a_{fj}$</div><div>El término <strong>hebbiano</strong> clásico: co-activación → conexión ("lo que dispara junto, se conecta").</div>
+              <div>$\eta_{simP}\sum(\cdot)$</div><div><strong>Similitud perceptual:</strong> memorias que se <em>parecen</em> en módulos sensoriales se conectan aunque nunca co-ocurrieran.</div>
+              <div>$\eta_{simS}\sum(\cdot)$</div><div><strong>Similitud afectiva:</strong> memorias que <em>se sintieron</em> igual se conectan — la base de la analogía profunda y la resonancia emocional.</div>
+              <div>$-\eta_{decayA}A_{ij}$</div><div>Decaimiento: las carreteras sin tráfico se desvanecen.</div>
+              <div>$W''_{mod}, W'''_{mod}$</div><div>Pesos de importancia modal basados en la saliencia afectiva de los módulos.</div>
+            </div>
+            <p><strong>Por qué es la ecuación estrella.</strong> Distingue la asociación <em>analógica</em> de la mera co-ocurrencia. Es la que permite que el pensamiento fluya por caminos sorprendentes (una canción evoca un paisaje por compartir melancolía), la que implementa la predicción emergente (al reforzar secuencias), y la que en Prometheus se valida empíricamente midiendo la densidad asintótica de la matriz $\mathbf{A}$.</p>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <header><span class="eq-num">Ec. 4.16</span><span class="eq-title">Aprendizaje Vicario</span><span class="eq-stage">Etapa 5 · Δ social</span></header>
+          <div class="eq-display">$$\Delta V(C_{propia}|P_{i})=\lambda_{vicario}\cdot\eta_{V}^{\prime}\cdot a_{obs,i}\cdot\delta_{R,vicario}$$</div>
+          <div class="eq-body">
+            <div class="eq-terms">
+              <div>$\lambda_{vicario}$</div><div>El <strong>factor de realidad</strong> (≈ 0.5): observar enseña, pero menos que vivir (λ directa = 1.0; λ simulada ≈ 0.1).</div>
+              <div>$\eta'_V$</div><div>Tasa vicaria <strong>modulada por la significación del modelo</strong>: $|ESFU(P_{agente\ observado})|$ — aprendemos más de quienes nos importan.</div>
+              <div>$\delta_{R,vicario}$</div><div>El error de valor <em>inferido</em> (Ec. 4.15): el observador estima el resultado del otro interpretando su conducta expresiva con sus propios perceptemas emocionales — empatía computacional.</div>
+              <div>$a_{obs,i}$</div><div>Activación del contexto $P_i$ en la mente del <em>observador</em> durante la observación.</div>
+            </div>
+            <p><strong>Qué formaliza.</strong> La maquinaria banduriana completa: cómo adquirimos conductas, normas y precauciones sin pagar el costo del ensayo y error — viendo a otros ser recompensados o castigados.</p>
+          </div>
+        </div>
+
+        <div class="eq-card" id="m-td">
+          <header><span class="eq-num">TD</span><span class="eq-title">Aprendizaje de $V_{ESFU}$ (Diferencias Temporales)</span><span class="eq-stage">Etapa 5 · Δ modelo interno</span></header>
+          <div class="eq-display">$$\delta_{V_{ESFU}}=\left(R_{intrinseco}+\gamma_{disc}\cdot V_{ESFU}(S')\right)-V_{ESFU}(S)$$
+$$V_{ESFU}(S)\leftarrow V_{ESFU}(S)+\eta_{VESFU}\cdot\delta_{V_{ESFU}}$$</div>
+          <div class="eq-body">
+            <div class="eq-terms">
+              <div>$R_{int}+\gamma\,V_{ESFU}(S')$</div><div>El <strong>TD target</strong>: la nueva estimación del valor de $S$ — recompensa real inmediata + valor descontado de todo el futuro desde $S'$.</div>
+              <div>$\gamma_{disc}$</div><div>La "paciencia" (0.9 en referencia): cuánto valen las recompensas lejanas.</div>
+              <div>red neuronal</div><div>Si $V_{ESFU}$ es un MLP, $\delta_V$ alimenta una pérdida (ej. MSE) que se retropropaga.</div>
+            </div>
+            <p><strong>Ejemplo numérico — aprender a valorar la frustración productiva.</strong> Marco atascado: $V_{ESFU}(S_{frustración}) = -0.3$. Consulta el manual (desagradable: $R_{int}=-0.2$) y encuentra el boletín técnico exacto: $V_{ESFU}(S'_{claridad}) = +0.9$. Error: $(-0.2 + 0.9\cdot0.9) - (-0.3) = +0.91$. Actualización (η=0.1): $V(S_{frustración}) \to -0.209$. <em>Repetido en el tiempo, Marco dejará de temer a la frustración: aprendió que es el peldaño previo al "¡ajá!".</em> Esta es la mecánica formal de valorar el esfuerzo.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="plasticidad">
+        <h2 id="m-plasticidad">Plasticidad estructural</h2>
+        <div class="grid-2">
+          <div class="glass">
+            <h4>Creación por novedad</h4>
+            <pre><code>if max_i(sim_global,i) &lt; θ_novedad:
+    Create_New_Perceptema(E, S)
+    # P_nuevo: prototipos ← E
+    #          significaciones ← S actual
+    #          peso bajo, sin conexiones
+    #          ("en limbo" hasta asociarse)</code></pre>
+            <p>Cuando ninguna memoria ofrece buen encaje, forzar el ajuste de una lejana sería destructivo: la experiencia merece representación propia.</p>
+          </div>
+          <div class="glass">
+            <h4>Poda por desuso</h4>
+            <pre><code>if w_i &lt; θ_olvido:
+    Prune_Perceptema(P_i)
+    # elimina el nodo y TODAS sus
+    # conexiones A_{i*} y A_{*i}</code></pre>
+            <p>El olvido como optimización: libera recursos y mantiene eficiente la recuperación. "Usa lo que importa, o piérdelo."</p>
+          </div>
+        </div>
+        <details class="tech">
+          <summary>Profundidad técnica · meta-aprendizaje de orden superior</summary>
+          <div class="tech-body">
+            <ul>
+              <li><strong>$P_{meta\text{-}emotion}$ (clustering afectivo):</strong> el sistema acumula su historial de estados $S$ significativos y le aplica clustering (ej. DBSCAN) para detectar "climas emocionales" recurrentes. Cada cluster genera un perceptema cuyo prototipo es el <em>centroide</em> del cluster (almacenado en el módulo interoceptivo/meta) y cuya significación inicial refleja el ESFU promedio del cluster — cómo se siente el agente <em>acerca de</em> tener esa emoción. Es el desarrollo formal de la inteligencia emocional.</li>
+              <li><strong>$P_{regla}$ (minería de secuencias):</strong> sobre trazas de activación categorizadas, un minero de patrones detecta regularidades frecuentes y fiables; superados los umbrales estadísticos, se abstrae el patrón como perceptema de regla — prototipo nulo, significación neutra que se positiviza si seguir la regla rinde FUP, y conexiones ordenadas con las categorías componentes. Cubre gramática, normas sociales y lógica con un solo mecanismo inductivo.</li>
+              <li><strong>$M_{pred}$ no se entrena aparte:</strong> mejorar la predicción <em>es</em> aprender asociaciones (Ec. 4.14d sobre secuencias). Tocar la estufa → dolor refuerza esa conexión; la próxima vez, la predicción asociativa evoca el dolor antes de actuar.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <div class="note"><span class="label">Para seguir</span> Las ecuaciones cobran vida cuando ves los números moverse: la <a href="simulacion.html">Simulación del Mecánico Ansioso</a> traza un ciclo completo usando exactamente estas fórmulas, valor por valor — y la <a href="calculadora.html">Calculadora</a> te las pone bajo los dedos.</div>
+
+      <div data-pagenav></div>
+    </div>
+    <nav class="toc" data-toc></nav>
+  </div>
+
+</main>
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="js/main.js"></script>
+</body>
+</html>

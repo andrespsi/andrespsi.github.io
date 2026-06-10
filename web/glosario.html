@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glosario y Referencias — Modelo de Perceptemas</title>
+<meta name="description" content="Glosario completo del Modelo de Perceptemas: todos los términos, símbolos y conceptos, más las referencias bibliográficas con las que el modelo dialoga.">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<main>
+
+  <header class="page-hero">
+    <div class="wrap">
+      <span class="kicker">09 · Referencia</span>
+      <h1>Glosario y <span class="grad">referencias</span></h1>
+      <p class="lead">Todos los términos del modelo en un solo lugar — del perceptema a la disonancia, de la ESFU al pimponeo — y la bibliografía con la que el marco dialoga.</p>
+    </div>
+  </header>
+
+  <div class="wrap layout-toc">
+    <div data-toc-source>
+
+      <section id="conceptos">
+        <h2 id="g-conceptos">Conceptos nucleares</h2>
+        <dl class="glossary">
+          <dt>Perceptema <span class="sym">$P_i$</span></dt>
+          <dd>La unidad fundamental de la memoria experiencial: una estructura activa que encapsula una experiencia significativa, concepto o patrón aprendido. Formalmente, la tupla $(\mathbf{P}_i, \mathbf{A}_i, \mathbf{S}_i, \mathbf{C}_i, w_i, t_i)$. El nombre es análogo a "fonema" y "morfema": la unidad mínima de la experiencia perceptual.</dd>
+
+          <dt>Red de Experiencia <span class="sym">$X$</span></dt>
+          <dd>El grafo dinámico y ponderado de los $N$ perceptemas con sus asociaciones $\mathbf{A}$: la totalidad del conocimiento, la memoria a largo plazo y la identidad del agente.</dd>
+
+          <dt>Ciclo del Perceptema</dt>
+          <dd>El proceso de cinco etapas que modela el flujo del pensamiento: Percepción/Activación → Significación → Decisión → Acción/Feedback → Aprendizaje. Ver <a href="ciclo.html">El Ciclo</a>.</dd>
+
+          <dt>EMDP</dt>
+          <dd>Estructura Modular de Perceptemas — denominación del marco (en inglés: <em>Perceptemic Mind Model</em>). Se usa indistintamente con "MP" (Modelo de Perceptemas).</dd>
+
+          <dt>Estímulo Modular <span class="sym">$\mathbf{E} = \{E_{mod}\}$</span></dt>
+          <dd>El input sensorial de un instante, descompuesto por modalidad: la "realidad percibida" que entra al ciclo.</dd>
+
+          <dt>Prototipos modulares <span class="sym">$\mathbf{P}_i = \{\vec{p}_{i,mod}\}$</span></dt>
+          <dd>La huella sensorial de una memoria, un vector por sentido. No es una grabación: es la representación generalizada de las características clave.</dd>
+
+          <dt>Significaciones intrínsecas modulares <span class="sym">$\mathbf{S}_i = \{\vec{s}_{i,mod}\}$</span></dt>
+          <dd>La valoración afectiva aprendida de cada componente sensorial de una memoria. Su estructura distribuida permite la ambivalencia afectiva intra-memoria.</dd>
+
+          <dt>Significación Global <span class="sym">$S$</span></dt>
+          <dd>El estado afectivo-cognitivo consciente del agente en un instante: un vector del espacio $\mathcal{S}$ que emerge integrando las significaciones de las memorias activas (Ec. 4.5c). El "sentir", construido — no disparado.</dd>
+
+          <dt>Espacio de Significación <span class="sym">$\mathcal{S} = \mathbb{R}^m$</span></dt>
+          <dd>El "espacio de los sentimientos": cada dimensión es un eje de la experiencia subjetiva (Valencia, Arousal, Control/Amenaza). Una emoción es un punto; un matiz, una dirección.</dd>
+
+          <dt>Activación <span class="sym">$\vec{a}$, $a_i^{(0)}$, $\vec{a}_{final}$</span></dt>
+          <dd>El nivel (0–1) con que cada perceptema está "despierto". $a^{(0)}$ es la chispa perceptual inicial; $\vec{a}_{final}$, el patrón estable tras la propagación asociativa: el contenido de la conciencia de trabajo.</dd>
+
+          <dt>Tendencias conductuales <span class="sym">$\mathbf{C}_i$, $V(C_k|P_i)$</span></dt>
+          <dd>Los hábitos: el valor aprendido de cada acción en el contexto de esa memoria. La "sabiduría práctica" del perceptema.</dd>
+
+          <dt>Peso <span class="sym">$w_i$</span></dt>
+          <dd>Fuerza/accesibilidad de la memoria: crece con el uso y la relevancia motivacional, decae con el desuso. Bajo $\theta_{olvido}$, el perceptema se poda.</dd>
+        </dl>
+      </section>
+
+      <section id="motivacion">
+        <h2 id="g-motivacion">Motivación y valor</h2>
+        <dl class="glossary">
+          <dt>FUP — Fin Último Positivo</dt>
+          <dd>La dirección motivacional abstracta hacia la supervivencia, la integridad, el crecimiento, la coherencia y el florecimiento. Inspirado en la autodeterminación (Deci &amp; Ryan) y el sistema BAS.</dd>
+
+          <dt>FUN — Fin Último Negativo</dt>
+          <dd>La dirección opuesta: amenaza, daño, desintegración, frustración de necesidades fundamentales. Funcionalmente ligado al sistema BIS / lucha-huida.</dd>
+
+          <dt>ESFU <span class="sym">$f_{esfu}: \vec{s} \to [-1,+1]$</span></dt>
+          <dd>Escala de Significación del Fin Último: traduce cualquier valoración afectiva a la brújula FUP/FUN. Se aprende con la experiencia — es el sistema de valores personal formalizado. Su valor absoluto mide la relevancia motivacional (y dirige la atención).</dd>
+
+          <dt>Recompensa intrínseca <span class="sym">$R_{intrinseco}$</span></dt>
+          <dd>La señal que el agente se genera a sí mismo por progresar en su brújula: $\eta_{Rint}(ESFU(S') - ESFU(S))$. La solución del MP a la escasez de recompensa del RL.</dd>
+
+          <dt>Función de Valor de Estado Meta <span class="sym">$V_{ESFU}$</span></dt>
+          <dd>El "tasador estratégico": un aproximador aprendido (MLP + TD-learning) que estima el valor a largo plazo de un estado afectivo — la sabiduría que permite valorar el esfuerzo desagradable que conduce al logro.</dd>
+
+          <dt>Utilidad <span class="sym">$U(C_k)$</span></dt>
+          <dd>La "deseabilidad" de una acción: balance (vía $\alpha$) entre el Valor Inmediato (hábitos del presente) y el Valor Futuro Meta ($V_{ESFU}$ del estado predicho).</dd>
+        </dl>
+      </section>
+
+      <section id="dinamica">
+        <h2 id="g-dinamica">Dinámica y aprendizaje</h2>
+        <dl class="glossary">
+          <dt>Atención intramodal <span class="sym">$W_{att,i,mod}$</span></dt>
+          <dd>Distribución (softmax con temperatura $\tau$) que pondera cuánto importa cada canal sensorial de cada memoria candidata: mezcla saliencia física (bottom-up) con relevancia motivacional y afectiva (top-down).</dd>
+
+          <dt>Parecencia</dt>
+          <dd>La similitud, en dos niveles: <em>perceptual modular</em> ($sim_{i,mod}$, matching coseno por sentido — el reconocimiento) y <em>asociativa intermodal</em> (conexiones $A_{ij}$ reforzadas por co-ocurrencia y similitud interna — la base de la analogía).</dd>
+
+          <dt>Propagación asociativa</dt>
+          <dd>El flujo iterativo de activación por la matriz $\mathbf{A}$ (Ec. 4.4), con la percepción como ancla: el mecanismo del "tren de pensamiento" y de la evocación contextual.</dd>
+
+          <dt>Predicción asociativa emergente <span class="sym">$M_{pred}$</span></dt>
+          <dd>La anticipación del futuro como propiedad de la propia red: inyectar la intención de una acción y propagar un paso evoca el patrón consecuente más probable. La "corazonada" formalizada (Ec. 4.17) — sin módulo predictor aparte.</dd>
+
+          <dt>Disonancia Perceptémica <span class="sym">$\delta_{P,mod}$</span></dt>
+          <dd>La sorpresa perceptual, medida por módulo: identifica el "estímulo culpable" del error de predicción y dirige el aprendizaje afectivo con precisión (asignación de crédito). Análogo arquitectónico de la "sorpresa" del FEP.</dd>
+
+          <dt>Errores de predicción <span class="sym">$\delta_S, \delta_R, \delta_P$</span></dt>
+          <dd>Las tres "sorpresas" que impulsan toda plasticidad: afectiva ($S'-S$), de valor (resultado total − utilidad esperada) y perceptual (por módulo).</dd>
+
+          <dt>Aprendizaje vicario <span class="sym">$\lambda_{vicario}$</span></dt>
+          <dd>Aprender observando: el resultado del otro se <em>infiere</em> empáticamente, se modula por cuánto importa el modelo observado, y se atenúa por el factor de realidad ($\lambda$: directa 1.0, vicaria ≈0.5, simulada ≈0.1).</dd>
+
+          <dt>Plasticidad estructural <span class="sym">$\theta_{novedad}, \theta_{olvido}$</span></dt>
+          <dd>El ciclo de vida de la memoria: creación de perceptemas ante novedad radical y poda por desuso. La red crece y se auto-optimiza.</dd>
+        </dl>
+      </section>
+
+      <section id="cognicion">
+        <h2 id="g-cognicion">Cognición de orden superior</h2>
+        <dl class="glossary">
+          <dt>Flujo reactivo / flujo deliberativo</dt>
+          <dd>Los dos procesos paralelos y continuos del pensamiento: el rápido-asociativo-afectivo y el lento-estructural-lógico. No hay interruptor: el Control Ejecutivo regula la <em>intensidad</em> del segundo según la necesidad.</dd>
+
+          <dt>Control Ejecutivo</dt>
+          <dd>La función de alto nivel que detecta la "intensidad de la necesidad", asigna concentración al flujo deliberativo y arbitra la meta-decisión final.</dd>
+
+          <dt>Búsqueda de doble vía</dt>
+          <dd>El proceso deliberativo del MP: dos búsquedas heurísticas en paralelo — una lógica (reglas, validez formal) y una afectiva (asociaciones y abstracción, heurística ESFU) — cuyas conclusiones compiten en la meta-utilidad (Ec. 4.7b, ponderada por $\kappa$).</dd>
+
+          <dt>Índice de racionalidad <span class="sym">$\kappa$</span></dt>
+          <dd>El rasgo que arbitra entre cabeza y corazón: $\kappa$ alto favorece la validez formal; $\kappa$ bajo, el bienestar afectivo.</dd>
+
+          <dt>Pimponeo recursivo</dt>
+          <dd>La mecánica de la creatividad: ascender de un perceptema concreto a su categoría, explorar análogos desde la cúspide, saltar a nuevas categorías, y transferir propiedades del análogo al problema. El insight = una nueva asociación de alto valor FUP.</dd>
+
+          <dt>Igualación Perceptémica</dt>
+          <dd>El entendimiento (individual: matching activo + simulación asociativa) y la comunicación (social: lograr que $S_B \approx S_A$). El significado como co-construcción, no transmisión.</dd>
+
+          <dt>Perceptemas de orden superior <span class="sym">$P_{meta}$, $P_{regla}$, $P_{self}$, $P_{palabra}$</span></dt>
+          <dd>Meta-emociones (clusters del propio historial afectivo), reglas (patrones minados de la experiencia), nodos del self y palabras (símbolos anclados): todos con la misma estructura de tupla, en la misma red.</dd>
+
+          <dt>Autoconcepto / Autoestima <span class="sym">$X_{self}$, $\vec{s}_{self}$</span></dt>
+          <dd>La sub-red de perceptemas auto-referenciales y su valoración afectiva emergente — dinámica, actualizada por logros y feedback social (Teoría del Sociómetro).</dd>
+
+          <dt>MAS-MP</dt>
+          <dd>El Sistema Multi-Agente del modelo: varios agentes MP acoplados (la acción de uno es estímulo del otro), del que emergen comunicación, normas, cultura y dinámicas de relación.</dd>
+
+          <dt>PFM / Prometheus</dt>
+          <dd>El <em>Perceptemic Foundation Model</em> (instanciación deep-learning del EMDP) y el organismo cognitivo sintético que lo encarna sobre un humanoide G1. Ver <a href="prometheus.html">Prometheus</a>.</dd>
+        </dl>
+      </section>
+
+      <section id="parametros">
+        <h2 id="g-parametros">Símbolos y parámetros, de un vistazo</h2>
+        <div class="tbl-scroll">
+          <table class="tbl">
+            <tr><th>Símbolo</th><th>Nombre</th><th>Rol</th></tr>
+            <tr><td>$\eta$</td><td>Tasas de aprendizaje</td><td>Velocidad de cambio de cada subsistema ($\eta_s, \eta_p, \eta_C, \eta_A, \eta_{Rint}, \eta_{VESFU}$…)</td></tr>
+            <tr><td>$\alpha$</td><td>Balance temporal</td><td>Presente (hábito/impulso) vs. futuro (estrategia) en la Utilidad</td></tr>
+            <tr><td>$\beta$</td><td>Temperatura inversa</td><td>Explotación vs. exploración en la selección de acción</td></tr>
+            <tr><td>$\gamma_{disc}$</td><td>Factor de descuento</td><td>"Paciencia" en el TD-learning de $V_{ESFU}$</td></tr>
+            <tr><td>$\lambda$</td><td>Factor de realidad</td><td>Jerarquía de la experiencia: directa / vicaria / simulada</td></tr>
+            <tr><td>$\kappa$</td><td>Índice de racionalidad</td><td>Lógica vs. afecto en la meta-decisión deliberativa</td></tr>
+            <tr><td>$\tau$</td><td>Temperatura atencional</td><td>Nitidez del foco (túnel vs. exploratorio)</td></tr>
+            <tr><td>$\theta$</td><td>Umbrales</td><td>$\theta_{novedad}$ (crear), $\theta_{olvido}$ (podar), $\theta_{learn}$ (aprender), $\theta_{éxito}$ (eureka)</td></tr>
+            <tr><td>$k, b, \epsilon$</td><td>Sensibilidades, sesgos, estabilidad</td><td>Ponderaciones de la atención y la ESFU; sesgos de activación; constantes anti-división-por-cero</td></tr>
+            <tr><td>$T_{prop}$</td><td>Pasos de propagación</td><td>Cuánto viaja el tren de pensamiento por ciclo</td></tr>
+            <tr><td>$N, m, n_{mod}, L$</td><td>Dimensiones</td><td>Nº de perceptemas; dims del espacio $\mathcal{S}$; dims por modalidad; nº de acciones</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <section id="documentos">
+        <h2 id="g-documentos">Los documentos del proyecto</h2>
+        <ul>
+          <li><strong>Documento Técnico Maestro</strong> — <em>Modelo de Perceptemas: Especificación Formal y Psicológica de un Marco Computacional Modular y Holístico para la Mente Adaptativa</em> (la fuente principal de esta web: especificación completa, simulaciones, módulo Python conceptual, el libro divulgativo <em>El Eco de la Experiencia</em> y el compendio de fórmulas).</li>
+          <li><strong>Ecosistema EMDP</strong> — los papers de aplicación: psicopatología, terapias, psicometría (<em>Más Allá del CI</em>), marketing perceptémico y de resonancia colectiva, SCG, creatividad, estética, moral, duelo, sueños, tiempo subjetivo, narrativa, pedagogía, mente colectiva, alineamiento AGI, organoides y más (ver <a href="aplicaciones.html">Aplicaciones</a>).</li>
+          <li><strong>Prometheus</strong> — el whitepaper técnico (<em>Prometheus: An Embodied Cognitive Organism Based on the Perceptemic Mind Model</em>, v1.0, junio 2026) y la <em>Biblia de Prometheus</em> en diez tomos (ver <a href="prometheus.html">Prometheus</a>).</li>
+        </ul>
+        <p class="muted">Autor: Andrés E. Gonzales Palacios · <a href="mailto:andresgp.psi@gmail.com">andresgp.psi@gmail.com</a></p>
+      </section>
+
+      <section id="referencias">
+        <h2 id="g-referencias">Referencias bibliográficas</h2>
+        <p class="muted">Selección de los trabajos cuyas ideas sirven de inspiración fundamental o con los que el modelo dialoga. El MP es una síntesis original que integra conceptos de múltiples dominios.</p>
+        <ul style="font-size:.92rem;line-height:1.7">
+          <li>Bandura, A. (1977). <em>Social learning theory</em>. Prentice Hall.</li>
+          <li>Barrett, L. F. (2017). <em>How emotions are made: The secret life of the brain</em>. Houghton Mifflin Harcourt.</li>
+          <li>Barsalou, L. W. (1999). Perceptual symbol systems. <em>Behavioral and Brain Sciences, 22</em>(4), 577–660.</li>
+          <li>Beck, A. T. (1979). <em>Cognitive therapy of depression</em>. Guilford Press.</li>
+          <li>Clark, A. (2013). Whatever next? Predictive brains, situated agents, and the future of cognitive science. <em>Behavioral and Brain Sciences, 36</em>(3), 181–204.</li>
+          <li>Damasio, A. R. (1994). <em>Descartes' error: Emotion, reason, and the human brain</em>. G.P. Putnam's Sons.</li>
+          <li>Deci, E. L., &amp; Ryan, R. M. (2000). The "what" and "why" of goal pursuits. <em>Psychological Inquiry, 11</em>(4), 227–268.</li>
+          <li>Dennett, D. C. (1991). <em>Consciousness explained</em>. Little, Brown and Co.</li>
+          <li>Felleman, D. J., &amp; Van Essen, D. C. (1991). Distributed hierarchical processing in the primate cerebral cortex. <em>Cerebral Cortex, 1</em>(1), 1–47.</li>
+          <li>Friston, K. (2010). The free-energy principle: a unified brain theory? <em>Nature Reviews Neuroscience, 11</em>(2), 127–138.</li>
+          <li>Gray, J. A., &amp; McNaughton, N. (2000). <em>The neuropsychology of anxiety</em>. Oxford University Press.</li>
+          <li>Hebb, D. O. (1949). <em>The organization of behavior</em>. Wiley.</li>
+          <li>Hofstadter, D., &amp; Sander, E. (2013). <em>Surfaces and essences: Analogy as the fuel and fire of thinking</em>. Basic Books.</li>
+          <li>Kahneman, D. (2011). <em>Thinking, fast and slow</em>. Farrar, Straus and Giroux.</li>
+          <li>Kahneman, D., &amp; Tversky, A. (1979). Prospect theory. <em>Econometrica, 47</em>(2), 263–291.</li>
+          <li>Lakoff, G., &amp; Johnson, M. (1980). <em>Metaphors we live by</em>. University of Chicago Press.</li>
+          <li>Lazarus, R. S. (1991). <em>Emotion and adaptation</em>. Oxford University Press.</li>
+          <li>Leary, M. R., &amp; Baumeister, R. F. (2000). The nature and function of self-esteem: Sociometer theory. <em>Advances in Experimental Social Psychology, 32</em>, 1–62.</li>
+          <li>LeDoux, J. E. (1996). <em>The emotional brain</em>. Simon &amp; Schuster.</li>
+          <li>Minsky, M. (1986). <em>The society of mind</em>. Simon &amp; Schuster.</li>
+          <li>Newell, A., &amp; Simon, H. A. (1972). <em>Human problem solving</em>. Prentice-Hall.</li>
+          <li>Rescorla, R. A., &amp; Wagner, A. R. (1972). A theory of Pavlovian conditioning. En <em>Classical Conditioning II</em> (pp. 64–99). Appleton-Century-Crofts.</li>
+          <li>Rumelhart, D. E., McClelland, J. L., &amp; the PDP Research Group (1986). <em>Parallel distributed processing</em>. MIT Press.</li>
+          <li>Russell, J. A. (1980). A circumplex model of affect. <em>Journal of Personality and Social Psychology, 39</em>(6), 1161.</li>
+          <li>Russell, J. A. (2003). Core affect and the psychological construction of emotion. <em>Psychological Review, 110</em>(1), 145.</li>
+          <li>Scherer, K. R. (2001). Appraisal considered as a process of multilevel sequential checking. En <em>Appraisal Processes in Emotion</em> (pp. 92–120). Oxford University Press.</li>
+          <li>Sutton, R. S., &amp; Barto, A. G. (2018). <em>Reinforcement learning: An introduction</em> (2.ª ed.). MIT Press.</li>
+          <li>Tulving, E. (1972). Episodic and semantic memory. En <em>Organization of Memory</em> (pp. 381–403). Academic Press.</li>
+          <li>Young, J. E., Klosko, J. S., &amp; Weishaar, M. E. (2003). <em>Schema therapy: A practitioner's guide</em>. Guilford Press.</li>
+        </ul>
+      </section>
+
+      <div data-pagenav></div>
+    </div>
+    <nav class="toc" data-toc></nav>
+  </div>
+
+</main>
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="js/main.js"></script>
+</body>
+</html>

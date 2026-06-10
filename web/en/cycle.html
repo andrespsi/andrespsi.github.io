@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Percepteme Cycle — Percepteme Model</title>
+<meta name="description" content="The five stages of the Percepteme Cycle, the dual reactive/deliberative stream, the logical-affective dual-path search, the κ meta-decision and the recursive ping-pong of creativity.">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+<main>
+
+  <header class="page-hero">
+    <div class="wrap">
+      <span class="kicker">03 · Computational dynamics</span>
+      <h1>The <span class="grad">Percepteme Cycle</span></h1>
+      <p class="lead">If the Experience Network is the hardware, the cycle is the operating system: the process that turns perception into meaning, meaning into decision, decision into action and action into learning — at every instant of mental life.</p>
+    </div>
+  </header>
+
+  <div class="wrap layout-toc">
+    <div data-toc-source>
+
+      <div class="viz-panel reveal" style="margin-top:2.5rem">
+        <div class="viz-hint">drag to rotate</div>
+        <div id="viz-cycle" class="viz-canvas tall"></div>
+        <div class="viz-caption"><b>The cycle in motion.</b> The five stages light up in sequence; the particles are information flowing. The central orb is $S$, the agent's felt state: notice how its color takes on the hue of the active stage — the affective state is no spectator of the cycle, it <em>is</em> the cycle.</div>
+      </div>
+
+      <section id="etapa1">
+        <h2 id="c-e1">Stage 1 · Perception and Activation <span class="kbd-path">E → a⃗_final</span></h2>
+        <p>This is the stage of <strong>recognition and initial evocation</strong>. Faced with a stimulus, the brain searches its memory for past experiences that resemble it — not passively, but with attention filtering and prioritizing according to how salient the stimulus is and the agent's own learned motivations.</p>
+        <ol>
+          <li><strong>Modular Similarity (Eq. 4.1).</strong> Each channel of the stimulus $E_{mod}$ is compared with the prototype $\vec{p}_{i,mod}$ of every memory through cosine similarity: a massive, parallel "echo" of the present in the past, modality by modality.</li>
+          <li><strong>Intramodal attention (Eq. 4.1.1b → 4.1.2).</strong> A per-module attentional weight combines: the stimulus's <em>physical salience</em> (bottom-up, $I_{norm}(E_{mod})$), the candidate memory's <em>motivational relevance</em> (top-down, $|UESS(P_i)|$) and the <em>affective charge</em> specific to that module in that memory ($I_s(\vec{s}_{i,mod})$). A softmax with temperature $\tau$ turns those interests into a budget that sums to 100%: attending more to one thing necessarily means attending less to the rest.</li>
+          <li><strong>Attended Global Similarity (Eq. 4.1c).</strong> The recognition "verdict": not <em>"does it look alike?"</em> but <em>"does it look alike in the aspects that matter to me right now?"</em>.</li>
+          <li><strong>Base Activation (Eq. 4.3e).</strong> Relevant resemblance × memory strength ($w_i$), passed through a thresholded sigmoid: only memories that are sufficiently similar <em>and</em> accessible "leap" into consciousness.</li>
+          <li><strong>Associative Propagation (Eq. 4.4).</strong> The initial spark propagates $T_{prop}$ steps through the matrix $\mathbf{A}$, awakening the contextual "background", with the current perception as an anchor that prevents derailment. The result, $\vec{a}_{final}$, is the complete interpretation: the perceived "figure" plus the evoked "background".</li>
+        </ol>
+        <div class="intuition">
+          <span class="label">The smell of smoke in the forest</span>
+          <p>You are walking through a forest and you smell smoke. Your attention floods the olfactory channel (an intense signal + associated with high-$|UESS|$ memories). $P_{campfire}$, $P_{barbecue}$, $P_{wildfire}$ activate… and propagation does the rest: the campfire awakens <em>friends</em> and <em>warmth</em>; the wildfire awakens <em>danger</em> and <em>flee</em>. Your final mental state is not "smoke": it is that whole constellation.</p>
+        </div>
+      </section>
+
+      <section id="etapa2">
+        <h2 id="c-e2">Stage 2 · Emergence of Signification <span class="kbd-path">a⃗ → S</span></h2>
+        <p>The birth of the instant's subjective experience: the system synthesizes the distributed pattern $\vec{a}_{final}$ into a single coherent state answering <em>"what does all this mean to me, right now?"</em>.</p>
+        <p>The Global Signification $S$ (Eq. 4.5c) is a <strong>doubly weighted average</strong> of the modular significances of all active memories: weighted first by each percepteme's activation (central memories weigh more) and then by the attention each module received (attended aspects weigh more).</p>
+        <div class="intuition">
+          <span class="label">Why a vague sad memory hurts little</span>
+          <p>The intensity of the global feeling is modulated by resemblance via activation: if a memory only vaguely resembles the situation, it activates weakly (low $a_{final,i}$) and its emotional charge contributes little to the cocktail. Reliving vividly hurts more than remembering in passing — and the model reproduces this with no extra mechanism.</p>
+        </div>
+        <p>The most important consequence: <strong>mixed, ambivalent states</strong>. Since $S$ blends multiple $\vec{s}_{i,mod}$ (positive, negative, high and low arousal), the result can be as nuanced as real human experience — the joy-and-sadness of a farewell, in a single vector.</p>
+      </section>
+
+      <section id="etapa3">
+        <h2 id="c-e3">Stage 3 · Evaluation and Decision <span class="kbd-path">S → C</span></h2>
+        <p>The stage of the <strong>will</strong>. The decision does not respond to the raw stimulus: it responds to the <strong>complete internal state</strong> ($S$, $\vec{a}_{final}$) — to what was interpreted and felt. And the model posits that thought operates on a <strong>continuous spectrum</strong> between two parallel streams:</p>
+
+        <h3 id="c-reactivo">The reactive stream: fast, skilled, predictive</h3>
+        <ol>
+          <li><strong>Prediction of Consequences (Eq. 4.17).</strong> The "hunch": the <em>intention</em> of an action ($\vec{a}_{C_k}$) is added to the current mental state and allowed to propagate one step through $\mathbf{A}$. From the resulting pattern emerges $S'_{pred,k}$: how the future <em>would feel</em> if I do this. Prediction is not a separate module — <strong>it is an emergent property of the associative network</strong> that learned event sequences.</li>
+          <li><strong>Utility (Eq. 4.6c).</strong> The balance between two voices: the <strong>Immediate Value</strong> (the habits $V(C_k|P_i)$ of the active memories: "what worked here before?") and the <strong>Future Goal Value</strong> ($V_{UESS}(S'_{pred,k})$: wisdom assessing whether that future is a good stepping stone toward the UPE). The parameter $\alpha$ tilts the scale: impulsiveness vs. foresight.</li>
+          <li><strong>Softmax selection (Eq. 4.7).</strong> Probabilistic, not deterministic: with inverse temperature $\beta$, the best option almost always wins (exploitation) but the alternatives keep their chance (exploration) — a necessary condition for continued learning.</li>
+        </ol>
+
+        <h3 id="c-deliberativo">The deliberative stream: the dual-path search</h3>
+        <p>When the reactive stream falls short — through conflict, novelty or a very negative $S$ state — an <strong>"intensity of need"</strong> arises that leads Executive Control to allocate more resources to the deliberative stream (concentration grows in proportion to the need). It is not a switch: it is a dial.</p>
+        <p>The process launches <strong>two parallel heuristic searches</strong> over the space of possible thoughts:</p>
+        <div class="grid-2">
+          <div class="glass">
+            <h4>🧠 Logical path</h4>
+            <p><strong>Generates</strong> only rule applications (<code>ApplyRule</code> over $P_{rule}$).<br><strong>Evaluates</strong> with formal validity: a step is promising if it is logically coherent, regardless of how it feels.<br><strong>Terminates</strong> when the conclusion percepteme activates with high confidence through a chain of valid inferences.</p>
+          </div>
+          <div class="glass">
+            <h4>❤️ Affective path</h4>
+            <p><strong>Generates</strong> the whole creative repertoire: following associations (<code>FollowAssociation</code>), focusing (<code>Focus</code>), abstracting (<code>AscendToCategory</code>), exploring analogues (<code>ExploreCategoryMembers</code>).<br><strong>Evaluates</strong> with the UESS of the simulated state: the hunch that "we're on the right track".<br><strong>Terminates</strong> at the "Eureka!": a state whose UESS exceeds the success threshold (≈ 0.8).</p>
+          </div>
+        </div>
+
+        <details class="tech">
+          <summary>Technical depth · the three adaptive algorithms of the search</summary>
+          <div class="tech-body">
+            <p>The heuristic search (A* family) uses three subroutines that <strong>change behavior according to the strategy</strong> — the formalization of our cognitive flexibility:</p>
+<pre><code>function RunDeliberativeProcess(start, goal, concentration):
+    path_logical   = HeuristicSearch(start, strategy="logical",   goal, concentration)
+    path_affective = HeuristicSearch(start, strategy="affective", goal, concentration)
+    C_log, S'_log = GetResultsFromPath(path_logical)
+    C_aff, S'_aff = GetResultsFromPath(path_affective)
+    U_log = (1−κ)·UESS(S'_log) + κ·FormalValidity(C_log)     // Eq. 4.7b
+    U_aff = (1−κ)·UESS(S'_aff) + κ·FormalValidity(C_aff)
+    return SelectActionSoftmax([C_log, C_aff], [U_log, U_aff])</code></pre>
+            <ul>
+              <li><strong><code>GetPossibleInternalActions(node, strategy)</code></strong> — the idea generator. It identifies the attentional foci (top-k active perceptemes) and proposes "next thoughts". In affective mode it applies a dynamic association threshold that <em>drops as concentration rises</em> (more concentration = exploring weaker associations) and a creativity dial: <code>SampleFromTail</code> (divergent, sampling the tail of weak associations) vs. <code>GetStrongest</code> (convergent). In logical mode it suppresses all that and only searches for applicable rules (<code>FindApplicableRules</code>).</li>
+              <li><strong><code>CalculateHeuristic(state, strategy)</code></strong> — the compass of intuition. Affective: $h = UESS(S')$. Logical: $h = 1$ if the state is logically coherent, $-1$ if it violates logic. We change measuring sticks with the task: a creative campaign is judged by resonance; a sudoku, by correctness.</li>
+              <li><strong><code>IsGoal(state, goal, strategy)</code></strong> — the Eureka criterion. Affective: $UESS(S) > \theta_{success}$. Logical: conclusion-node activation $> 0.9$ via valid inferences. Planning: cosine similarity between the current $S$ and a target state $> 0.95$ ("visualizing myself calm before the presentation").</li>
+            </ul>
+          </div>
+        </details>
+
+        <h3 id="c-meta">The meta-decision: head vs. heart, with κ</h3>
+        <p>The two paths return candidate conclusions — often in conflict. The final arbitration is the <strong>Deliberative Meta-Utility</strong> (Eq. 4.7b):</p>
+        <div class="eq-display">$$U_{final}(C_{cand}) = (1-\kappa)\cdot UESS(S'_{cand}) + \kappa \cdot \text{FormalValidity}(C_{cand})$$</div>
+        <p>The <strong>rationality index $\kappa$</strong> is a trait of the agent: high $\kappa$ favors the logically correct conclusion; low $\kappa$, the affectively necessary one. The outcome can be a <strong>deliberate action</strong>, an <strong>insight</strong> (a new high-UPE association $\Delta A_{ij}$ that reconciles both paths) or <strong>self-understanding</strong> (a re-evaluation of the self, $\Delta \vec{s}_{self}$, born from the clash between what logic dictates and what is felt). In the <a href="simulation.html#deliberativo">Simulation</a> you will see a full arbitration with numbers: κ=0.6 decides between informing the client bluntly (logical, $U=0.50$) and offering him a coffee (creative, $U=0.46$).</p>
+
+        <h3 id="c-pimponeo">Recursive ping-pong: the mechanics of creativity</h3>
+        <div class="intuition">
+          <span class="label">Ascend, look down, jump</span>
+          <p>Creativity in the PM is not random noise: it is a <strong>logic of recursive abstraction</strong>. From a concrete percepteme ($P_{hat}$) the agent <em>ascends</em> to a category ($P_{sphericity}$), from that summit <em>looks down</em> and finds analogues that were not associated with the problem ($P_{ball}$), and can <em>jump</em> to another category of the analogue ($P_{toy}$)… A "ping-pong" between the concrete and the abstract that opens unexpected solution paths. The creative act culminates in <strong>transferring</strong> a property or behavior from the analogue to the problem — and the insight is formalized as a new high-UPE association. Realizing <em>which categories I am exploring</em> is the metacognitive component guiding the search.</p>
+        </div>
+      </section>
+
+      <section id="etapa4">
+        <h2 id="c-e4">Stage 4 · Action and Feedback <span class="kbd-path">C → R_ext, S′</span></h2>
+        <p>The bridge between mind and world. Action $C$ is translated into effector commands; the world transitions ($W_t \to W_{t+1}$); the agent receives a new sensory stream $E'$ and from it generates two signals for learning:</p>
+        <ul>
+          <li><strong>External feedback $R_{ext}$:</strong> salient, discrete consequences (food, praise, a penalty). Important but <em>sparse and uninformative</em> about nuance.</li>
+          <li><strong>Internal feedback $S'$:</strong> the new signification state after processing $E'$ through Stages 1–2. This is the <em>rich, dense, continuous</em> signal: the relief, the disappointment, the surprise — the multidimensional valuation of what just happened.</li>
+        </ul>
+      </section>
+
+      <section id="etapa5">
+        <h2 id="c-e5">Stage 5 · Learning and Adaptation <span class="kbd-path">δ → Δ</span></h2>
+        <p>The stage of <strong>plasticity</strong>. The fundamental teacher is surprise — the prediction error — quantified at three levels:</p>
+        <div class="grid-3">
+          <div class="glass"><h4>$\delta_S = S' - S$</h4><p><strong>Affective Error</strong> (Eq. 4.8): the difference between the resulting and the expected feeling. The signal for emotional re-evaluation: learning to <em>feel</em> more predictively.</p></div>
+          <div class="glass"><h4>$\delta_{P,mod}$</h4><p><strong>Perceptemic Dissonance</strong> (Eq. 4.21): the expected-vs-real perceptual discrepancy, <em>per module</em>. It identifies the "guilty stimulus" of the surprise — the key to precise credit assignment.</p></div>
+          <div class="glass"><h4>$\delta_R$</h4><p><strong>Value Error</strong> (Eq. 4.9): what was obtained (external + intrinsic) minus the expected utility. Was all this better or worse than predicted? The signal for reinforcing habits and strategies.</p></div>
+        </div>
+        <p>Before the value error, the system computes its <strong>Intrinsic Reward</strong> (Eq. 4.19): $R_{intrinsic} = \eta_{Rint}\,(UESS(S') - UESS(S))$ — the agent rewards <em>itself</em> for progressing along its vital compass. This dense signal is what frees the model from depending on sparse external rewards.</p>
+        <p>The errors then drive the <strong>Δ rules</strong> that rewrite the entire network — prototypes, significances (guided by $\delta_P$ toward the guilty module), habits, weights, associations, internal models ($V_{UESS}$ via TD-learning) and the structure itself (birth and pruning of perceptemes). The equation-by-equation detail is in <a href="mathematics.html#etapa5">Mathematics · Stage 5</a>.</p>
+        <div class="intuition">
+          <span class="label">Closing the loop</span>
+          <p>After Stage 5 the agent <em>is no longer the same one</em> who started the cycle: it perceives differently, feels differently, prefers differently. Next time, the same stimulus will meet a different network. That is, exactly, what having learned from experience means.</p>
+        </div>
+      </section>
+
+      <section id="flujo-dual">
+        <h2 id="c-dual">The two streams, always in parallel</h2>
+        <p>It is worth stressing the model's stance toward the "System 1 / System 2" tradition (Kahneman, 2011): here <strong>there is no switch between modes</strong>. The reactive stream (associative, affective, fast) and the deliberative stream (structural, logical, slow) run <em>always</em> in parallel; what varies is the <strong>intensity</strong> Executive Control assigns to the latter, in proportion to need. Thinking hard is not "turning reason on": it is turning up the volume on a process that was never off.</p>
+        <p>And advanced cognition — complex recursive syntax, formal logical reasoning — are not innate modules: they are <strong>learned skills</strong>, sophisticated strategies the agent executes inside the Deliberative Mode. The architecture is powerful enough for them to emerge; experience decides whether they do.</p>
+      </section>
+
+      <div data-pagenav></div>
+    </div>
+    <nav class="toc" data-toc></nav>
+  </div>
+
+</main>
+<script>window.VIZ_LANG='en';</script>
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../js/main.js"></script>
+<script defer src="../vendor/three.min.js"></script>
+<script defer src="../js/viz-core.js"></script>
+<script defer src="../js/viz-cycle.js"></script>
+</body>
+</html>

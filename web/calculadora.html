@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora interactiva — Modelo de Perceptemas</title>
+<meta name="description" content="Laboratorio interactivo del Modelo de Perceptemas: calcula la ESFU de un estado afectivo, la Utilidad de una decisión y la meta-decisión deliberativa, moviendo las perillas de personalidad del agente.">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<main>
+
+  <header class="page-hero">
+    <div class="wrap">
+      <span class="kicker">Laboratorio · las ecuaciones en tus manos</span>
+      <h1>La <span class="grad">calculadora</span> del agente</h1>
+      <p class="lead">Tres módulos interactivos con las ecuaciones reales del modelo. Mueve los sliders del <strong>estado</strong> y de la <strong>personalidad</strong> y observa cómo cambia lo que el agente siente, valora y decide. Cada control es un parámetro formal de la <a href="matematicas.html">especificación</a>.</p>
+    </div>
+  </header>
+
+  <div class="wrap">
+
+    <!-- ===================== MÓDULO 1 · ESFU ===================== -->
+    <section id="m-esfu">
+      <h2>1 · La brújula: ESFU de un estado <span class="kbd-path">Ec. 4.2b</span></h2>
+      <p class="lead">¿Cuán relevante es un sentimiento para la vida del agente? Define el vector de significación $\vec{s} = [s_{val}, s_{aro}, s_{ctl}]$ y la sensibilidad de la brújula, y mira dónde cae en el eje <strong class="grad-fun">FUN</strong> ↔ <strong class="grad-fup">FUP</strong>.</p>
+      <div class="eq-display">$$ESFU = \text{clip}\!\left(\text{sign}(s_{val})\cdot\left[k_{val}|s_{val}|+k_{thr}\tfrac{1-s_{ctl}}{2}\right]\cdot(1+k_{aro}\,s_{aro}),\,-1,+1\right)$$</div>
+
+      <div class="calc-card">
+        <div class="preset-row">
+          <button data-esfu-preset="[-0.47,0.57,-0.17]">Marco: concentración ansiosa</button>
+          <button data-esfu-preset="[0.2,0.3,0.8]">Marco: alivio con control</button>
+          <button data-esfu-preset="[-0.9,0.95,-0.9]">Pánico</button>
+          <button data-esfu-preset="[0.6,-0.5,0.7]">Serenidad</button>
+          <button data-esfu-preset="[0.9,0.8,0.5]">Euforia</button>
+          <button data-esfu-preset="[0.25,-0.4,0.1]">Nostalgia</button>
+        </div>
+        <div class="calc-grid">
+          <div>
+            <div class="calc-group">
+              <span class="calc-group-title">El estado · vector $\vec{s}$</span>
+              <div class="slider-row">
+                <div><label>Valencia $s_{val}$ — displacer ↔ placer</label>
+                <input type="range" id="sv" min="-1" max="1" step="0.01" value="-0.47"></div>
+                <output id="o-sv">−0.47</output>
+              </div>
+              <div class="slider-row">
+                <div><label>Arousal $s_{aro}$ — calma ↔ activación</label>
+                <input type="range" id="sa" min="-1" max="1" step="0.01" value="0.57"></div>
+                <output id="o-sa">+0.57</output>
+              </div>
+              <div class="slider-row">
+                <div><label>Control $s_{ctl}$ — amenaza ↔ dominio</label>
+                <input type="range" id="sc" min="-1" max="1" step="0.01" value="-0.17"></div>
+                <output id="o-sc">−0.17</output>
+              </div>
+            </div>
+            <div class="calc-group">
+              <span class="calc-group-title">La personalidad · sensibilidades de la brújula</span>
+              <div class="slider-row">
+                <div><label>$k_{val}$ — peso de la valencia</label>
+                <input type="range" id="kv" class="mono" min="0" max="1" step="0.01" value="0.5"></div>
+                <output id="o-kv">0.50</output>
+              </div>
+              <div class="slider-row">
+                <div><label>$k_{thr}$ — peso de la vulnerabilidad (1−control)</label>
+                <input type="range" id="kt" class="mono" min="0" max="1" step="0.01" value="0.5"></div>
+                <output id="o-kt">0.50</output>
+              </div>
+              <div class="slider-row">
+                <div><label>$k_{aro}$ — amplificación por arousal</label>
+                <input type="range" id="ka" class="mono" min="0" max="1" step="0.01" value="0.2"></div>
+                <output id="o-ka">0.20</output>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="calc-result"><span class="big" id="esfu-value">−0.000</span><span class="verdict" id="esfu-verdict"></span></div>
+            <div class="gauge">
+              <div class="track"></div>
+              <div class="needle" id="esfu-needle" style="left:50%"></div>
+              <span class="g-min">−1 · FUN</span><span class="g-zero">0</span><span class="g-max">FUP · +1</span>
+            </div>
+            <div class="calc-steps" id="esfu-steps"></div>
+            <p class="muted" style="margin-top:.8rem">Prueba: sube el arousal con valencia negativa (el miedo "pesa" más), o dale control total a un estado negativo (duele, pero amenaza menos). La misma experiencia, con otra brújula, importa distinto: eso <em>es</em> la diferencia individual.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MÓDULO 2 · UTILIDAD ===================== -->
+    <section id="m-utilidad">
+      <h2>2 · La decisión: Utilidad y selección <span class="kbd-path">Ec. 4.6c + 4.7</span></h2>
+      <p class="lead">Dos acciones compiten. Cada una tiene su <strong>Valor Inmediato</strong> (el hábito: qué funcionó antes en este contexto) y su <strong>Valor Futuro Meta</strong> ($V_{ESFU}$ del estado que la acción predice). La personalidad pone la balanza ($\alpha$) y el carácter de la elección ($\beta$).</p>
+      <div class="eq-display">$$U(C_k) = \alpha\cdot\text{ValorInmediato} + (1-\alpha)\cdot V_{ESFU}(S'_{pred,k}) \qquad P(C_k)=\frac{e^{\beta U_k}}{\sum_j e^{\beta U_j}}$$</div>
+
+      <div class="calc-card">
+        <div class="preset-row">
+          <button data-set='{"alpha":0.5,"a-hab":0.54,"a-fut":0.7,"b-hab":0.45,"b-fut":0.55,"beta":2.0}'>Marco: correa vs bomba</button>
+          <button data-set='{"alpha":0.85,"a-hab":0.9,"a-fut":-0.8,"b-hab":-0.1,"b-fut":0.6,"beta":3.0}'>Tentación (α capturado)</button>
+          <button data-set='{"alpha":0.25,"a-hab":0.9,"a-fut":-0.8,"b-hab":-0.1,"b-fut":0.6,"beta":3.0}'>La misma tentación, α previsor</button>
+          <button data-set='{"alpha":0.5,"a-hab":0.4,"a-fut":0.4,"b-hab":0.35,"b-fut":0.35,"beta":0.5}'>Explorador (β bajo)</button>
+        </div>
+        <div class="calc-grid">
+          <div>
+            <div class="calc-group">
+              <span class="calc-group-title">Acción A</span>
+              <div class="slider-row">
+                <div><label>Valor Inmediato (hábito) — $V(C_A|P_i)$</label>
+                <input type="range" id="a-hab" min="-1" max="1" step="0.01" value="0.54"></div>
+                <output id="o-a-hab">0.54</output>
+              </div>
+              <div class="slider-row">
+                <div><label>Valor Futuro — $V_{ESFU}(S'_{pred,A})$</label>
+                <input type="range" id="a-fut" min="-1" max="1" step="0.01" value="0.7"></div>
+                <output id="o-a-fut">0.70</output>
+              </div>
+            </div>
+            <div class="calc-group">
+              <span class="calc-group-title">Acción B</span>
+              <div class="slider-row">
+                <div><label>Valor Inmediato (hábito) — $V(C_B|P_i)$</label>
+                <input type="range" id="b-hab" min="-1" max="1" step="0.01" value="0.45"></div>
+                <output id="o-b-hab">0.45</output>
+              </div>
+              <div class="slider-row">
+                <div><label>Valor Futuro — $V_{ESFU}(S'_{pred,B})$</label>
+                <input type="range" id="b-fut" min="-1" max="1" step="0.01" value="0.55"></div>
+                <output id="o-b-fut">0.55</output>
+              </div>
+            </div>
+            <div class="calc-group">
+              <span class="calc-group-title">La personalidad</span>
+              <div class="slider-row">
+                <div><label>$\alpha$ — impulsivo (1) ↔ previsor (0)</label>
+                <input type="range" id="alpha" class="mono" min="0" max="1" step="0.01" value="0.5"></div>
+                <output id="o-alpha">0.50</output>
+              </div>
+              <div class="slider-row">
+                <div><label>$\beta$ — explorador (0) ↔ decidido (5)</label>
+                <input type="range" id="beta" class="mono" min="0" max="5" step="0.05" value="2"></div>
+                <output id="o-beta">2.00</output>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="calc-group">
+              <span class="calc-group-title">Utilidades (Ec. 4.6c)</span>
+              <div class="bar-row">
+                <div class="bar-label"><span>U(A)</span><b id="ua-val">0.000</b></div>
+                <div class="bar-track"><div class="bar-fill" id="ua-bar"></div></div>
+              </div>
+              <div class="bar-row alt">
+                <div class="bar-label"><span>U(B)</span><b id="ub-val">0.000</b></div>
+                <div class="bar-track"><div class="bar-fill" id="ub-bar"></div></div>
+              </div>
+            </div>
+            <div class="calc-group">
+              <span class="calc-group-title">Probabilidades de elección (Ec. 4.7)</span>
+              <div class="bar-row">
+                <div class="bar-label"><span>P(A)</span><b id="pa-val">50%</b></div>
+                <div class="bar-track"><div class="bar-fill" id="pa-bar"></div></div>
+              </div>
+              <div class="bar-row alt">
+                <div class="bar-label"><span>P(B)</span><b id="pb-val">50%</b></div>
+                <div class="bar-track"><div class="bar-fill" id="pb-bar"></div></div>
+              </div>
+            </div>
+            <p class="muted" id="u-note"></p>
+            <p class="muted">El preset <em>Tentación</em> es la mecánica de la adicción: hábito intenso con futuro nefasto. Con α=0.85 el presente arrasa; baja α a 0.25 — misma situación, otra arquitectura de decisión — y mira qué pasa.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MÓDULO 3 · META-DECISIÓN ===================== -->
+    <section id="m-meta">
+      <h2>3 · Cabeza vs corazón: la meta-decisión <span class="kbd-path">Ec. 4.7b</span></h2>
+      <p class="lead">El Modo Deliberativo devuelve dos conclusiones: la de la <strong>vía lógica</strong> (válida formalmente) y la de la <strong>vía afectiva</strong> (deseable vitalmente). El índice de racionalidad $\kappa$ arbitra.</p>
+      <div class="eq-display">$$U_{final}(C) = (1-\kappa)\cdot ESFU(S'_{C}) + \kappa\cdot\text{ValidezFormal}(C)$$</div>
+
+      <div class="calc-card">
+        <div class="preset-row">
+          <button data-set='{"kappa":0.6,"l-validez":0.9,"l-esfu":-0.1,"f-validez":0.3,"f-esfu":0.7}'>Marco vs cliente (κ=0.6)</button>
+          <button data-set='{"kappa":0.4,"l-validez":0.9,"l-esfu":-0.1,"f-validez":0.3,"f-esfu":0.7}'>El mismo conflicto, κ=0.4</button>
+          <button data-set='{"kappa":0.5,"l-validez":1.0,"l-esfu":-0.6,"f-validez":0.1,"f-esfu":0.9}'>Dilema duro (lógica dolorosa)</button>
+        </div>
+        <div class="calc-grid">
+          <div>
+            <div class="calc-group">
+              <span class="calc-group-title">🧠 Conclusión de la vía lógica</span>
+              <div class="slider-row">
+                <div><label>ValidezFormal — rigor de la inferencia</label>
+                <input type="range" id="l-validez" class="mono" min="0" max="1" step="0.01" value="0.9"></div>
+                <output id="o-l-validez">0.90</output>
+              </div>
+              <div class="slider-row">
+                <div><label>$ESFU(S')$ — cómo se sentiría ese desenlace</label>
+                <input type="range" id="l-esfu" min="-1" max="1" step="0.01" value="-0.1"></div>
+                <output id="o-l-esfu">−0.10</output>
+              </div>
+            </div>
+            <div class="calc-group">
+              <span class="calc-group-title">❤️ Conclusión de la vía afectiva</span>
+              <div class="slider-row">
+                <div><label>ValidezFormal — rigor de la inferencia</label>
+                <input type="range" id="f-validez" class="mono" min="0" max="1" step="0.01" value="0.3"></div>
+                <output id="o-f-validez">0.30</output>
+              </div>
+              <div class="slider-row">
+                <div><label>$ESFU(S')$ — cómo se sentiría ese desenlace</label>
+                <input type="range" id="f-esfu" min="-1" max="1" step="0.01" value="0.7"></div>
+                <output id="o-f-esfu">+0.70</output>
+              </div>
+            </div>
+            <div class="calc-group">
+              <span class="calc-group-title">La personalidad</span>
+              <div class="slider-row">
+                <div><label>$\kappa$ — corazón (0) ↔ cabeza (1)</label>
+                <input type="range" id="kappa" class="mono" min="0" max="1" step="0.01" value="0.6"></div>
+                <output id="o-kappa">0.60</output>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="calc-group">
+              <span class="calc-group-title">Meta-utilidades (Ec. 4.7b)</span>
+              <div class="bar-row">
+                <div class="bar-label"><span>🧠 U<sub>final</sub>(lógica) <span class="winner" id="win-l" style="display:none">ELEGIDA</span></span><b id="ul-val">0.000</b></div>
+                <div class="bar-track"><div class="bar-fill" id="ul-bar"></div></div>
+              </div>
+              <div class="bar-row alt">
+                <div class="bar-label"><span>❤️ U<sub>final</sub>(afectiva) <span class="winner" id="win-f" style="display:none">ELEGIDA</span></span><b id="uf-val">0.000</b></div>
+                <div class="bar-track"><div class="bar-fill" id="uf-bar"></div></div>
+              </div>
+            </div>
+            <p class="muted" id="meta-note"></p>
+            <p class="muted">Este es el arbitraje real de la <a href="simulacion.html#deliberativo">simulación del cliente</a>: informar sin rodeos (0.9 / −0.1) contra ofrecer un café (0.3 / +0.7). Con κ=0.6 gana la lógica por 4 centésimas; con κ=0.4, Marco sirve el café. La "personalidad" no es retórica: es aritmética.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="note"><span class="label">Para profundizar</span> Cada slider corresponde a un parámetro de la <a href="arquitectura.html#parametros">tabla de personalidad</a>; las fórmulas completas, con su desglose término a término y sus ejemplos numéricos, están en <a href="matematicas.html">Matemáticas</a>.</div>
+
+    <div data-pagenav></div>
+  </div>
+
+</main>
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="js/main.js"></script>
+<script defer src="js/calculator.js"></script>
+</body>
+</html>

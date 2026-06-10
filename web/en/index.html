@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Percepteme Model — A computational architecture of the mind</title>
+<meta name="description" content="The Percepteme Model (PM/EMDP): a holistic computational architecture where perception, memory, emotion, motivation and learning are one single system. Formal specification, simulations, applications and the Prometheus implementation.">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+<main>
+
+  <!-- ============================ HERO ============================ -->
+  <header class="hero">
+    <div class="hero-canvas" id="viz-network"></div>
+    <div class="hero-fade"></div>
+    <div class="hero-content">
+      <div class="wrap">
+        <span class="hero-tag">PM · EMDP — Master Technical Document</span>
+        <h1>The <span class="grad">Percepteme</span> Model</h1>
+        <p class="sub">A unified computational architecture of the adaptive mind, where <strong>perceiving, feeling, remembering, deciding and learning</strong> are not separate modules: they are one single process operating on atoms of lived experience called <strong>perceptemes</strong>.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="foundations.html">Start the journey</a>
+          <a class="btn btn-ghost" href="mathematics.html">Go to the equations</a>
+        </div>
+        <p class="muted" style="margin-top:.6rem">Andrés E. Gonzales Palacios · Formal and psychological specification · The network behind you is a living Experience Network: every flash is a memory being activated.</p>
+      </div>
+    </div>
+    <div class="scroll-hint">▾</div>
+  </header>
+
+  <!-- ============================ THE QUESTION ============================ -->
+  <section>
+    <div class="wrap-text">
+      <p class="big-quote reveal">How can a memory evoke an emotion, that emotion motivate a decision, and the outcome of that decision rewrite the original memory? That is the question the sciences of the mind left unanswered while studying memory, emotion, motivation and reasoning in separate silos.</p>
+      <p class="reveal">Cognitive psychology modeled memory. Affective psychology studied emotion. Neuroscience mapped circuits. Artificial intelligence built systems that excel at narrow tasks. But none of them answered how all those processes <em>interact</em> to produce coherent adaptive behavior and a unified experience.</p>
+      <p class="reveal">The <strong>Percepteme Model (PM)</strong> — also referred to as <strong>EMDP</strong>, after its Spanish name <em>Estructura Modular de Perceptemas</em> — is an answer to that fragmentation: a <strong>holistic, mechanistic, computationally specified</strong> architecture, psychological in inspiration and mathematical in language, where affect and motivation are not external modulators of cognition but its <strong>core</strong>.</p>
+    </div>
+  </section>
+
+  <!-- ============================ THREE IDEAS ============================ -->
+  <section>
+    <div class="wrap">
+      <h2 class="reveal">Three ideas hold up the entire model</h2>
+      <div class="grid-3">
+        <div class="glass reveal">
+          <span class="icon">🧬</span>
+          <h3>1 · The percepteme</h3>
+          <p>The unit of the mind is neither the datum nor the symbol: it is <strong>lived, felt, valued experience</strong>. Each percepteme stores what you perceived (per sense), how it made you feel (per sense, allowing ambivalence), what you learned to do, and what it connects with.</p>
+          <a href="architecture.html">Full anatomy →</a>
+        </div>
+        <div class="glass reveal reveal-d1">
+          <span class="icon">🌐</span>
+          <h3>2 · The network and its cycle</h3>
+          <p>Perceptemes form a dynamic <strong>Experience Network ($X$)</strong>. On top of it runs the <strong>Percepteme Cycle</strong>: perceive → activate → feel → decide → act → learn. Thought is activation propagating; feeling is the synthesis of the active memories.</p>
+          <a href="cycle.html">The cycle in detail →</a>
+        </div>
+        <div class="glass reveal reveal-d2">
+          <span class="icon">🧭</span>
+          <h3>3 · The internal compass</h3>
+          <p>The agent does not chase external rewards: it orients toward the <strong class="grad-fup">UPE</strong> (flourishing) and away from the <strong class="grad-fun">UNE</strong> (harm). The <strong>UESS</strong> scale translates any state or memory onto that learned vital compass: its value system, formalized.</p>
+          <a href="foundations.html#motivacion">Intrinsic motivation →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ THE CYCLE IN 5 STEPS ============================ -->
+  <section>
+    <div class="wrap-text">
+      <h2 class="reveal">One pulse of thought, in five stages</h2>
+      <p class="reveal lead">Every instant of mental life is a cycle. This is the computational backbone of the model — each stage has its equations, its algorithms and its psychological reading.</p>
+      <div class="stages reveal">
+        <div class="stage">
+          <span class="stage-io">E → a⃗_final</span>
+          <h3>Perception and Activation</h3>
+          <p>The multisensory stimulus resonates across the whole memory. <strong>Attention</strong> — guided by the stimulus intensity and by the motivational and affective relevance of each memory — decides which similarities matter. The memories that fit "wake up" and their activation <strong>propagates</strong> through the network, evoking the context: the train of thought.</p>
+        </div>
+        <div class="stage">
+          <span class="stage-io">a⃗ → S</span>
+          <h3>Emergence of Signification</h3>
+          <p>From the constellation of active memories a single vector emerges: the <strong>Global Signification $S$</strong> — the conscious "felt sense" of the instant, a weighted cocktail of all the evoked affective valuations. There are no pre-programmed emotions: every state is <strong>constructed</strong>.</p>
+        </div>
+        <div class="stage">
+          <span class="stage-io">S → C</span>
+          <h3>Evaluation and Decision</h3>
+          <p>The agent computes the <strong>Utility</strong> of each action by balancing two voices: the habit and impulse of the present vs. the strategic value of the future it <strong>predicts</strong> by simulating consequences with its own network. When the situation demands it, the <strong>Deliberative Mode</strong> intensifies: a dual-path search between logic and affect.</p>
+        </div>
+        <div class="stage">
+          <span class="stage-io">C → R, S′</span>
+          <h3>Action and Feedback</h3>
+          <p>The decision becomes behavior, the world responds. The agent perceives the consequences and generates two signals: the external reward <strong>$R_{ext}$</strong> (sparse) and the new state <strong>$S'$</strong> (rich, continuous, multidimensional).</p>
+        </div>
+        <div class="stage">
+          <span class="stage-io">δ → Δ</span>
+          <h3>Learning and Adaptation</h3>
+          <p><strong>Surprise</strong> — affective, perceptual and value prediction errors — rewrites the network: prototypes, significances, habits, weights and associations. The network even grows (new perceptemes) and prunes itself (structural forgetting). Each experience leaves the agent, quite literally, someone else.</p>
+        </div>
+      </div>
+      <p class="center reveal"><a class="btn btn-ghost" href="cycle.html">Explore the full cycle with its 3D visualization</a></p>
+    </div>
+  </section>
+
+  <!-- ============================ STATS ============================ -->
+  <section>
+    <div class="wrap">
+      <div class="stats reveal">
+        <div class="stat"><b>24+</b><span>canonical equations, specified and unpacked term by term</span></div>
+        <div class="stat"><b>9</b><span>modular sensory modalities per percepteme</span></div>
+        <div class="stat"><b>2</b><span>parallel streams of thought: reactive and deliberative</span></div>
+        <div class="stat"><b>1</b><span>embodied implementation: Prometheus (G1 humanoid)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ TWO PATHS ============================ -->
+  <section>
+    <div class="wrap">
+      <h2 class="reveal">Two reading paths, one website</h2>
+      <p class="lead reveal">This site is written in two interleaved registers. Each section opens with the <strong>intuition</strong> (💡 callouts, metaphors, everyday examples) and goes all the way down to the <strong>formal specification</strong> (KaTeX equations, term-by-term breakdowns, pseudocode, real numeric values).</p>
+      <div class="grid-2">
+        <div class="glass reveal">
+          <span class="icon">🌱</span>
+          <h3>If you come to understand the idea</h3>
+          <p>Start with <a href="foundations.html">Foundations</a>, continue with <a href="cycle.html">The Cycle</a> and finish with <a href="applications.html">Applications</a>. Read the 💡 blocks and the 3D visualizations; skip the "Technical depth" blocks. You will understand what the model proposes, why it matters and what it could become — without a single equation.</p>
+          <p><strong>Path:</strong> Foundations → Cycle → Social Mind → Applications → Prometheus</p>
+        </div>
+        <div class="glass reveal reveal-d1">
+          <span class="icon">🔬</span>
+          <h3>If you come from the postdoc</h3>
+          <p>Go straight to <a href="architecture.html">Architecture</a> (data structures and spaces), <a href="mathematics.html">Mathematics</a> (the 24+ equations with breakdowns and justification) and <a href="simulation.html">Simulation</a> (a complete numeric trace of one cycle). Close with <a href="prometheus.html">Prometheus</a>: the embodied empirical validation and its honest frontiers.</p>
+          <p><strong>Path:</strong> Architecture → Mathematics → Simulation → Social Mind → Prometheus</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ SITE MAP ============================ -->
+  <section>
+    <div class="wrap">
+      <h2 class="reveal">The full map</h2>
+      <div class="grid-3">
+        <a class="card-link reveal" href="foundations.html"><div class="glass">
+          <span class="card-num">01</span><h3>Foundations</h3>
+          <p>The psychological and philosophical bases: the modular percepteme, constructed emotion, UPE/UNE and the UESS, resemblance, grounded language, the emergent self.</p>
+        </div></a>
+        <a class="card-link reveal reveal-d1" href="architecture.html"><div class="glass">
+          <span class="card-num">02</span><h3>Architecture</h3>
+          <p>3D anatomy of the percepteme: the tuple $(\mathbf{P}_i,\mathbf{A}_i,\mathbf{S}_i,\mathbf{C}_i,w_i,t_i)$, the vector spaces, the network $X$ and the personality knobs.</p>
+        </div></a>
+        <a class="card-link reveal reveal-d2" href="cycle.html"><div class="glass">
+          <span class="card-num">03</span><h3>The Cycle</h3>
+          <p>The five stages in depth, the dual reactive/deliberative stream, the dual-path search, the κ meta-decision and the recursive ping-pong of creativity.</p>
+        </div></a>
+        <a class="card-link reveal" href="mathematics.html"><div class="glass">
+          <span class="card-num">04</span><h3>Mathematics</h3>
+          <p>Every equation of the model, one by one: how it arises, what each term means, its psychological interpretation and its numeric example.</p>
+        </div></a>
+        <a class="card-link reveal reveal-d1" href="simulation.html"><div class="glass">
+          <span class="card-num">05</span><h3>Simulation</h3>
+          <p>"The Anxious Mechanic": a complete cognitive cycle traced with real numbers, from cosine similarity to TD-learning. Plus the deliberative conflict with the client.</p>
+        </div></a>
+        <a class="card-link reveal reveal-d2" href="calculator.html"><div class="glass">
+          <span class="card-num">06</span><h3>Calculator</h3>
+          <p>An interactive lab: compute the UESS of a state, the Utility of a decision and the head-vs-heart meta-decision by moving the agent's personality sliders.</p>
+        </div></a>
+        <a class="card-link reveal" href="social-mind.html"><div class="glass">
+          <span class="card-num">07</span><h3>Social Mind</h3>
+          <p>MAS-PM: communication as Perceptemic Matching, misunderstandings, computational empathy, norms, culture, the self and functional free will.</p>
+        </div></a>
+        <a class="card-link reveal reveal-d1" href="applications.html"><div class="glass">
+          <span class="card-num">08</span><h3>Applications</h3>
+          <p>The EMDP ecosystem: computational psychopathology, therapy as rewiring, post-IQ psychometrics, perceptemic marketing, creativity, aligned AI and more.</p>
+        </div></a>
+        <a class="card-link reveal reveal-d2" href="prometheus.html"><div class="glass">
+          <span class="card-num">09</span><h3>Prometheus</h3>
+          <p>The model made organism: EMDP + PFM on a Unitree G1 humanoid, with in-vivo multimodal TD learning, a cognitive factory and epistemic honesty.</p>
+        </div></a>
+      </div>
+      <p class="center reveal" style="margin-top:1.4rem"><a href="glossary.html">→ And the complete glossary, notation and references</a></p>
+    </div>
+  </section>
+
+  <!-- ============================ POSITIONING ============================ -->
+  <section>
+    <div class="wrap-text">
+      <h2 class="reveal">How is it different from what already exists?</h2>
+      <div class="tbl-scroll reveal">
+        <table class="tbl">
+          <tr><th>Paradigm</th><th>Its limit</th><th>The PM's answer</th></tr>
+          <tr><td><strong>Classical cognitive architectures</strong> (ACT-R, SOAR)</td><td>They treat affect and motivation as secondary modules that "influence" cognition.</td><td>Affect <em>is</em> the core: the Signification $S$ is the central state that emerges from memory and guides every decision.</td></tr>
+          <tr><td><strong>Deep Learning / LLMs</strong></td><td>Statistical correlation without grounding: they "know" that <em>fire</em> and <em>danger</em> co-occur, but not why.</td><td><em>Grounded</em> knowledge: every concept is anchored in multisensory, affectively charged perceptemes — the agent "understands" the danger of fire because its network contains the signification of a burn.</td></tr>
+          <tr><td><strong>Deep Reinforcement Learning</strong></td><td>It depends on external, sparse, hand-designed reward signals.</td><td>Dense, continuous intrinsic reward: $R_{intrinsic}$ is generated by the agent's own progress along its UPE/UNE compass.</td></tr>
+          <tr><td><strong>Predictive brain / FEP</strong> (Friston)</td><td>A first-order mathematical principle, very general, without a concrete functional architecture.</td><td>A higher-level functional architecture that <em>implements</em> those predictive principles: Perceptemic Dissonance $\delta_P$ is surprise, turned into a psychologically plausible mechanism.</td></tr>
+        </table>
+      </div>
+      <p class="reveal">The PM does not seek to replace these approaches but to <strong>integrate</strong> them: it uses concepts from RL, affective computing and classical architectures, organized in a novel way around a core of experiential memory, affect and intrinsic motivation.</p>
+    </div>
+  </section>
+
+  <!-- ============================ FINAL CTA ============================ -->
+  <section>
+    <div class="wrap-text center">
+      <p class="big-quote reveal" style="border:none;padding:0;text-align:center">By placing affective experience and motivation at the center of cognitive processing, the PM does not only ask <em>how</em> a general intelligence could work — it asks why, for that intelligence, experience <span class="grad">matters</span>.</p>
+      <div class="hero-cta reveal" style="justify-content:center">
+        <a class="btn btn-primary" href="foundations.html">Begin with the foundations</a>
+        <a class="btn btn-ghost" href="prometheus.html">See the model embodied</a>
+      </div>
+    </div>
+    <div class="wrap"><div data-pagenav></div></div>
+  </section>
+
+</main>
+<script>window.VIZ_LANG='en';</script>
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../js/main.js"></script>
+<script defer src="../vendor/three.min.js"></script>
+<script defer src="../js/viz-core.js"></script>
+<script defer src="../js/viz-network.js"></script>
+</body>
+</html>

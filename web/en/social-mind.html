@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Mind — Percepteme Model</title>
+<meta name="description" content="MAS-PM: communication as Perceptemic Matching, the origin of misunderstandings, computational empathy, social norms and culture — plus the emergent self, functional consciousness and computational free will.">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+<main>
+
+  <header class="page-hero">
+    <div class="wrap">
+      <span class="kicker">06 · The extended mind</span>
+      <h1>From the agent to <span class="grad">culture</span></h1>
+      <p class="lead">Human intelligence is inseparable from its social nature. The MAS-PM framework extends the model to multiple agents without adding a single new mechanism: communication, norms and culture <em>emerge</em> from experience networks interacting.</p>
+    </div>
+  </header>
+
+  <div class="wrap layout-toc">
+    <div data-toc-source>
+
+      <section id="masmp">
+        <h2 id="ms-masmp">MAS-PM: coupled minds</h2>
+        <p>The fundamental premise: <strong>no new cognitive mechanisms are needed to explain the social</strong>. When two PM agents interact, the action of one ($C_A$) becomes part of the other's stimulus ($\mathbf{E}_B$), and vice versa — a coupled system of cognitive cycles in a continuous loop.</p>
+        <p>And the purpose of communication is not "transmitting information": it is <strong>Perceptemic Matching</strong> — getting the signification state the message generates in B ($S_B$) to be as similar as possible to A's original state ($S_A$). To understand each other is, literally, <em>to feel alike about the same thing</em>.</p>
+
+        <div class="viz-panel reveal">
+          <div class="viz-hint">drag to rotate</div>
+          <div id="viz-agents" class="viz-canvas tall"></div>
+          <div class="viz-caption" id="viz-agents-label">Two agents co-constructing meaning…</div>
+        </div>
+
+        <h3 id="ms-bucle">The communicative loop, step by step</h3>
+        <ol>
+          <li><strong>Intention (A's cycle):</strong> with a state $S_A$ and a goal (to inform, persuade, connect), A computes the utility of its communicative actions — saying X, smiling, staying silent — and selects $C_A$.</li>
+          <li><strong>Execution and perception:</strong> $C_A$ becomes physical signals → $\mathbf{E}_B$, which is <em>multimodal</em>: the words (auditory), but also the face and gestures (visual) and the affective tone of the voice.</li>
+          <li><strong>Subjective interpretation (B's cycle):</strong> B processes $\mathbf{E}_B$ with <em>its own</em> network $X_B$, <em>its own</em> attention and <em>its own</em> associations. $S_B$ emerges: the interpretation. Since $X_A \neq X_B$, there is no guarantee that $S_B \approx S_A$ — <strong>this is the formal origin of misunderstandings</strong>.</li>
+          <li><strong>Response:</strong> B acts according to its own state and goals: $C_B \to \mathbf{E}_A$.</li>
+          <li><strong>Feedback and learning:</strong> A compares the result with what it expected; its errors ($\delta_S, \delta_R, \delta_P$) update its percepteme of the other ($P_{agent\_B}$) and the value of its communicative strategies. Over iterations, both models converge: communication becomes more fluent.</li>
+        </ol>
+
+        <div class="intuition">
+          <span class="label">Meaning is co-constructed</span>
+          <p>The meaning of a message is not what the sender "ships": it is the internal state the receiver <em>builds</em> in response. Matching is not guaranteed — it is negotiated, repaired, learned. That is why understanding a stranger takes effort, and half a word suffices with a decades-old friend: years of mutual learning have converged their relevant networks.</p>
+        </div>
+
+        <h3 id="ms-malentendidos">A computational diagnosis of misunderstanding</h3>
+        <div class="grid-3">
+          <div class="glass"><h4>$X_A \neq X_B$</h4><p>Different histories: the same word evokes different contextual "backgrounds". "Christmas" may evoke family and warmth — or grief and loneliness.</p></div>
+          <div class="glass"><h4>Biased $S_{B,initial}$</h4><p>The receiver's prior state filters everything: if B is already irritated or distracted, a neutral message is read through that lens.</p></div>
+          <div class="glass"><h4>$UESS_A \neq UESS_B$</h4><p>Different value systems: what is motivationally crucial for one is trivial for the other — attention and interpretation diverge from the root.</p></div>
+        </div>
+
+        <h3 id="ms-empatia">Empathy, persuasion, relationships</h3>
+        <ul>
+          <li><strong>Cognitive empathy:</strong> using the percepteme of the other ($P_{agent\_B}$) to simulate, in Deliberative Mode, the activation chain a situation would generate <em>in them</em>. <strong>Affective empathy:</strong> the degree to which the resulting state of that simulation ($S'_{sim,B}$) colors one's own state $S_A$.</li>
+          <li><strong>Persuasion:</strong> strategically choosing $C_A$ to activate in B specific perceptemes that generate the $S_B$ desired by A — or even induce a permanent learning $\Delta_B$. (By making this explicit, the model also illuminates the <a href="applications.html#marketing">ethics of affective manipulation</a>.)</li>
+          <li><strong>Long-term relationships:</strong> every successful interaction (a UPE of connection) or failed one (UNE) updates the signification of the other's percepteme: trust, intimacy and resentment as learning histories about $P_{agent}$.</li>
+        </ul>
+      </section>
+
+      <section id="normas">
+        <h2 id="ms-normas">The birth of norms and culture</h2>
+        <p>Where do the unwritten rules come from — how to queue, what tone to use at a funeral? From <strong>vicarious learning at scale</strong>:</p>
+        <ol>
+          <li>An agent performs a new behavior; others observe and infer its outcome (UPE or UNE) through computational empathy.</li>
+          <li>If it was positive, they adopt it — more intensely those for whom the first agent is a significant model (high $|UESS(P_{agent})|$).</li>
+          <li>A feedback loop: following the behavior starts signaling belonging (social UPE); deviating, disapproval (UNE). The pattern crystallizes as a <strong>$P_{social\_rule}$</strong> in the shared network.</li>
+        </ol>
+        <p><strong>Culture</strong>, through this lens, is an <strong>external, collective Experience Network</strong>: the set of perceptemes (stories, symbols, values, technologies, rules) shared and transmitted by a group. And it co-evolves with individual networks: culture shapes the child (transmitting language and calibrating their UESS — their values), and the creative individual shapes culture (a new percepteme — an idea, a work — that spreads through communication and social learning until it joins the collective network).</p>
+        <details class="tech">
+          <summary>Technical depth · the extended mind</summary>
+          <div class="tech-body">
+            <p>The framework gives computational grounding to Andy Clark's "extended mind": the smartphone as an external store of perceptemes (photos = $\mathbf{P}_i$, affect-laden conversations = $\mathbf{S}_i$), social media as a massive vicarious-learning system. An AGI based on the PM would be the next step in this evolution: not a tool but a <em>new node</em> in the socio-cultural network — able to learn from our culture vicariously and to return insights generated in its Deliberative Mode: a cognitive-cultural symbiosis. The implications (and the risks) are developed in <a href="applications.html#ia">Applications · AI</a>.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="self">
+        <h2 id="ms-self">The reflective mind: consciousness, self, free will</h2>
+
+        <h3 id="ms-conciencia">Functional consciousness</h3>
+        <p>The model formalizes the <strong>functional correlates</strong> of consciousness — the mind's "knowing": the integration of information into a unified state ($S$ emerging from $\vec{a}_{final}$), the content in focus (the "working consciousness" $\vec{a}$), and self-observation (the $P_{meta}$ that categorize one's own states). What it does <strong>not</strong> claim to solve is the "hard problem" — why there is <em>phenomenal experience</em> (qualia) rather than processing in the dark. The PM describes the functional machinery of the mind; the question of the origin of the phenomenal is explicitly, honestly out of scope.</p>
+
+        <h3 id="ms-self2">The emergent self</h3>
+        <p>As detailed in <a href="foundations.html#self">Foundations</a>: the self-concept is a sub-network ($X_{self}$) woven with the same mechanisms as everything else; self-esteem is its emergent valuation ($\vec{s}_{self,global}$), updated by achievements and social feedback; meta-emotion is the awareness of one's own feeling patterns. The "I" does not conduct the orchestra: it <em>is</em> a coherent pattern the orchestra produces — and which, once produced, influences it. The personal narrative is that pattern telling itself.</p>
+
+        <h3 id="ms-albedrio">Computational free will</h3>
+        <div class="intuition">
+          <span class="label">"Being able to choose", without magic</span>
+          <p>The model offers a <strong>compatibilist</strong>, mechanical reading of choosing: the decision is not random (it is determined by the network, the values and the state), but neither is it a reflex — it passes through the <em>simulation of possible futures</em>, the <em>evaluation against one's own learned values</em> ($V_{UESS}$, UESS), the <em>internal competition</em> between paths (logical vs. affective, present vs. future) and a <em>meta-decision</em> that arbitrates. That deliberative process — that space between stimulus and response where the agent consults who it is and who it wants to be — is what we functionally call will. And it is trainable: every learning cycle refines the next choices.</p>
+        </div>
+      </section>
+
+      <div data-pagenav></div>
+    </div>
+    <nav class="toc" data-toc></nav>
+  </div>
+
+</main>
+<script>window.VIZ_LANG='en';</script>
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../js/main.js"></script>
+<script defer src="../vendor/three.min.js"></script>
+<script defer src="../js/viz-core.js"></script>
+<script defer src="../js/viz-agents.js"></script>
+</body>
+</html>

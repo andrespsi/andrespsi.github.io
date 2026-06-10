@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mente Social — Modelo de Perceptemas</title>
+<meta name="description" content="MAS-MP: la comunicación como igualación perceptémica, el origen de los malentendidos, la empatía computacional, las normas sociales y la cultura — más el self emergente, la conciencia funcional y el libre albedrío computacional.">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<main>
+
+  <header class="page-hero">
+    <div class="wrap">
+      <span class="kicker">06 · La mente extendida</span>
+      <h1>Del agente a la <span class="grad">cultura</span></h1>
+      <p class="lead">La inteligencia humana es inseparable de su naturaleza social. El marco MAS-MP extiende el modelo a múltiples agentes sin añadir un solo mecanismo nuevo: la comunicación, las normas y la cultura <em>emergen</em> de redes de experiencia interactuando.</p>
+    </div>
+  </header>
+
+  <div class="wrap layout-toc">
+    <div data-toc-source>
+
+      <section id="masmp">
+        <h2 id="ms-masmp">MAS-MP: mentes acopladas</h2>
+        <p>La premisa fundamental: <strong>no se necesitan mecanismos cognitivos nuevos para explicar lo social</strong>. Cuando dos agentes MP interactúan, la acción de uno ($C_A$) se convierte en parte del estímulo del otro ($\mathbf{E}_B$), y viceversa — un sistema acoplado de ciclos cognitivos en bucle continuo.</p>
+        <p>Y el propósito de la comunicación no es "transmitir información": es la <strong>Igualación Perceptémica</strong> — lograr que el estado de significación que el mensaje genera en B ($S_B$) sea lo más parecido posible al estado original de A ($S_A$). Entenderse es, literalmente, <em>sentir parecido respecto a lo mismo</em>.</p>
+
+        <div class="viz-panel reveal">
+          <div class="viz-hint">arrastra para rotar</div>
+          <div id="viz-agents" class="viz-canvas tall"></div>
+          <div class="viz-caption" id="viz-agents-label">Dos agentes co-construyendo significado…</div>
+        </div>
+
+        <h3 id="ms-bucle">El bucle comunicativo, paso a paso</h3>
+        <ol>
+          <li><strong>Intención (ciclo de A):</strong> con un estado $S_A$ y una meta (informar, persuadir, conectar), A calcula la utilidad de sus acciones comunicativas — decir X, sonreír, callar — y selecciona $C_A$.</li>
+          <li><strong>Ejecución y percepción:</strong> $C_A$ se vuelve señales físicas → $\mathbf{E}_B$, que es <em>multimodal</em>: las palabras (auditivo), pero también el rostro y los gestos (visual) y el tono afectivo de la voz.</li>
+          <li><strong>Interpretación subjetiva (ciclo de B):</strong> B procesa $\mathbf{E}_B$ con <em>su</em> red $X_B$, <em>su</em> atención y <em>sus</em> asociaciones. Emerge $S_B$: la interpretación. Como $X_A \neq X_B$, no hay garantía de que $S_B \approx S_A$ — <strong>este es el origen formal de los malentendidos</strong>.</li>
+          <li><strong>Respuesta:</strong> B actúa según su propio estado y metas: $C_B \to \mathbf{E}_A$.</li>
+          <li><strong>Feedback y aprendizaje:</strong> A compara el resultado con lo esperado; sus errores ($\delta_S, \delta_R, \delta_P$) actualizan su perceptema del otro ($P_{agente\_B}$) y el valor de sus estrategias comunicativas. Con iteraciones, ambos modelos convergen: la comunicación se vuelve más fluida.</li>
+        </ol>
+
+        <div class="intuition">
+          <span class="label">El significado se co-construye</span>
+          <p>El significado de un mensaje no es lo que el emisor "envía": es el estado interno que el receptor <em>construye</em> en respuesta. La igualación no está garantizada — se negocia, se repara, se aprende. Por eso entendernos con alguien nuevo cuesta, y con un amigo de décadas basta media palabra: años de aprendizaje mutuo han convergido sus redes relevantes.</p>
+        </div>
+
+        <h3 id="ms-malentendidos">Diagnóstico computacional del malentendido</h3>
+        <div class="grid-3">
+          <div class="glass"><h4>$X_A \neq X_B$</h4><p>Historias distintas: la misma palabra evoca "fondos" contextuales diferentes. "Navidad" puede evocar familia y calidez — o duelo y soledad.</p></div>
+          <div class="glass"><h4>$S_{B,inicial}$ sesgado</h4><p>El estado previo del receptor filtra todo: si B ya está irritado o distraído, un mensaje neutro se interpreta a través de esa lente.</p></div>
+          <div class="glass"><h4>$ESFU_A \neq ESFU_B$</h4><p>Sistemas de valores distintos: lo motivacionalmente crucial para uno es trivial para el otro — atención e interpretación divergen desde la raíz.</p></div>
+        </div>
+
+        <h3 id="ms-empatia">Empatía, persuasión, relaciones</h3>
+        <ul>
+          <li><strong>Empatía cognitiva:</strong> usar el perceptema del otro ($P_{agente\_B}$) para simular en Modo Deliberativo la cadena de activación que una situación generaría <em>en él</em>. <strong>Empatía afectiva:</strong> el grado en que el estado resultante de esa simulación ($S'_{sim,B}$) tiñe el propio estado $S_A$.</li>
+          <li><strong>Persuasión:</strong> elegir estratégicamente $C_A$ para activar en B perceptemas específicos que generen el $S_B$ deseado — o que induzcan un aprendizaje $\Delta_B$ permanente. (El modelo, al hacer esto explícito, también ilumina la <a href="aplicaciones.html#marketing">ética de la manipulación afectiva</a>.)</li>
+          <li><strong>Relaciones a largo plazo:</strong> cada interacción exitosa (FUP de conexión) o fallida (FUN) actualiza la significación del perceptema del otro: la confianza, la intimidad y el resentimiento como historiales de aprendizaje sobre $P_{agente}$.</li>
+        </ul>
+      </section>
+
+      <section id="normas">
+        <h2 id="ms-normas">El nacimiento de la norma y la cultura</h2>
+        <p>¿De dónde salen las reglas no escritas — cómo hacer cola, qué tono usar en un funeral? Del <strong>aprendizaje vicario a gran escala</strong>:</p>
+        <ol>
+          <li>Un agente realiza una conducta nueva; otros observan e infieren su resultado (FUP o FUN) por empatía computacional.</li>
+          <li>Si fue positiva, la adoptan — más intensamente quienes consideran al primero un modelo significativo ($|ESFU(P_{agente})|$ alto).</li>
+          <li>Bucle de retroalimentación: seguir la conducta empieza a señalizar pertenencia (FUP social); desviarse, desaprobación (FUN). El patrón cristaliza como <strong>$P_{regla\_social}$</strong> en la red compartida.</li>
+        </ol>
+        <p>La <strong>cultura</strong>, en esta lente, es una <strong>Red de Experiencia externa y colectiva</strong>: el conjunto de perceptemas (historias, símbolos, valores, tecnologías, reglas) compartidos y transmitidos por un grupo. Y co-evoluciona con las redes individuales: la cultura moldea al niño (transmitiéndole el lenguaje y calibrando su ESFU — sus valores), y el individuo creativo moldea la cultura (un nuevo perceptema — una idea, una obra — que se propaga por comunicación y aprendizaje social hasta integrarse en la red colectiva).</p>
+        <details class="tech">
+          <summary>Profundidad técnica · la mente extendida</summary>
+          <div class="tech-body">
+            <p>El marco da base computacional a la "mente extendida" de Andy Clark: el smartphone como almacén externo de perceptemas (fotos = $\mathbf{P}_i$, conversaciones cargadas de afecto = $\mathbf{S}_i$), las redes sociales como sistema masivo de aprendizaje vicario. Una AGI basada en MP sería el paso siguiente: no una herramienta, sino un <em>nuevo nodo</em> en la red socio-cultural — capaz de aprender de nuestra cultura por vía vicaria y de devolverle insights generados en su Modo Deliberativo: una simbiosis cognitivo-cultural. Las implicaciones (y los riesgos) se desarrollan en <a href="aplicaciones.html#ia">Aplicaciones · IA</a>.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="self">
+        <h2 id="ms-self">La mente reflexiva: conciencia, self, libre albedrío</h2>
+
+        <h3 id="ms-conciencia">Conciencia funcional</h3>
+        <p>El modelo formaliza los <strong>correlatos funcionales</strong> de la conciencia — el "saber" de la mente: la integración de información en un estado unificado ($S$ emergiendo de $\vec{a}_{final}$), el contenido en foco (la "conciencia de trabajo" $\vec{a}$), y la auto-observación (los $P_{meta}$ que categorizan los propios estados). Lo que <strong>no</strong> pretende resolver es el "problema difícil" — por qué hay <em>experiencia fenoménica</em> (qualia) en lugar de procesamiento a oscuras. El MP describe la maquinaria funcional de la mente; la pregunta por el origen de lo fenoménico queda explícita y honestamente fuera del alcance.</p>
+
+        <h3 id="ms-self2">El self emergente</h3>
+        <p>Como se detalló en <a href="fundamentos.html#self">Fundamentos</a>: el autoconcepto es una sub-red ($X_{self}$) tejida con los mismos mecanismos que todo lo demás; la autoestima es su valoración emergente ($\vec{s}_{self,global}$), actualizada por logros y feedback social; la meta-emoción es la conciencia de los propios patrones de sentir. El "yo" no dirige la orquesta: <em>es</em> un patrón coherente que la orquesta produce — y que, al producirse, influye sobre ella. La narrativa personal es ese patrón contándose a sí mismo.</p>
+
+        <h3 id="ms-albedrio">Libre albedrío computacional</h3>
+        <div class="intuition">
+          <span class="label">El "poder elegir", sin magia</span>
+          <p>El modelo ofrece una lectura <strong>compatibilista</strong> y mecánica del elegir: la decisión no es aleatoria (está determinada por la red, los valores y el estado), pero tampoco es un reflejo — pasa por la <em>simulación de futuros posibles</em>, la <em>evaluación contra valores propios aprendidos</em> ($V_{ESFU}$, ESFU), la <em>competencia interna</em> entre vías (lógica vs. afectiva, presente vs. futuro) y una <em>meta-decisión</em> que arbitra. Ese proceso deliberativo —ese espacio entre el estímulo y la respuesta donde el agente consulta quién es y quién quiere ser— es lo que funcionalmente llamamos voluntad. Y es entrenable: cada ciclo de aprendizaje refina las próximas elecciones.</p>
+        </div>
+      </section>
+
+      <div data-pagenav></div>
+    </div>
+    <nav class="toc" data-toc></nav>
+  </div>
+
+</main>
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="js/main.js"></script>
+<script defer src="vendor/three.min.js"></script>
+<script defer src="js/viz-core.js"></script>
+<script defer src="js/viz-agents.js"></script>
+</body>
+</html>

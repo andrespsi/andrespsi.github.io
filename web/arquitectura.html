@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arquitectura — Modelo de Perceptemas</title>
+<meta name="description" content="Anatomía formal del perceptema: la tupla (P, A, S, C, w, t), los espacios vectoriales del modelo, la Red de Experiencia X y los hiperparámetros de personalidad.">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<main>
+
+  <header class="page-hero">
+    <div class="wrap">
+      <span class="kicker">02 · Especificación estructural</span>
+      <h1>Anatomía de un <span class="grad">perceptema</span></h1>
+      <p class="lead">Las estructuras de datos del modelo, sus espacios matemáticos y la red que lo une todo. Aquí está el "hardware" sobre el que corre el Ciclo del Perceptema.</p>
+    </div>
+  </header>
+
+  <div class="wrap layout-toc">
+    <div data-toc-source>
+
+      <section id="tupla">
+        <h2 id="a-tupla">La tupla fundamental</h2>
+        <p>Formalmente, un perceptema es una estructura de seis componentes:</p>
+        <div class="eq-card">
+          <header><span class="eq-num">Def.</span><span class="eq-title">El Perceptema</span><span class="eq-stage">Sección 4.1</span></header>
+          <div class="eq-display">$$P_i = (\mathbf{P}_i,\; \mathbf{A}_i,\; \mathbf{S}_i,\; \mathbf{C}_i,\; w_i,\; t_i)$$</div>
+          <div class="eq-body">
+            <div class="eq-terms">
+              <div>$\mathbf{P}_i = \{\vec{p}_{i,mod}\}$</div><div><strong>Prototipos modulares.</strong> La huella sensorial: cómo se percibió la experiencia a través de cada sentido. No es una grabación, es una representación generalizada de las características clave — lo que permite reconocer situaciones <em>similares</em>, no solo idénticas.</div>
+              <div>$\mathbf{S}_i = \{\vec{s}_{i,mod}\}$</div><div><strong>Significaciones intrínsecas modulares.</strong> El corazón afectivo: la valoración emocional aprendida para cada componente sensorial. Su estructura distribuida permite la ambivalencia. Su intensidad $I_s(\vec{s}_{i,mod}) = \|\vec{s}_{i,mod}\|_2$ funciona como señal de saliencia emocional que guía la atención.</div>
+              <div>$\mathbf{A}_i$</div><div><strong>Asociaciones.</strong> Las conexiones ponderadas $A_{ij}$ con otros perceptemas: el tejido del conocimiento (relaciones semánticas, episódicas, causales…). En conjunto forman la matriz $\mathbf{A}$ de la red.</div>
+              <div>$\mathbf{C}_i$</div><div><strong>Tendencias conductuales.</strong> Los valores aprendidos $V(C_k|P_i)$: qué acciones funcionaron en este contexto. Es la "sabiduría práctica" de la memoria — el manual de instrucciones que cada experiencia nos lega.</div>
+              <div>$w_i$</div><div><strong>Peso.</strong> Fuerza, cronicidad o accesibilidad de la memoria. Un $w_i$ alto = recuerdo prominente que se activa con facilidad. Crece con el uso y con la relevancia motivacional; decae con el desuso.</div>
+              <div>$t_i$</div><div><strong>Timestamp.</strong> Marca de la última actualización significativa — habilita efectos de recencia.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="viz-panel reveal">
+          <div class="viz-hint">arrastra para rotar · rueda para zoom</div>
+          <div id="viz-perceptema" class="viz-canvas tall"></div>
+          <div class="viz-caption"><b>Un perceptema por dentro (ejemplo: la montaña rusa).</b> El núcleo es la experiencia integrada $P_i$; cada orbe que lo orbita es un prototipo modular $\vec{p}_{i,mod}$, y su halo es la significación $\vec{s}_{i,mod}$ de ese módulo — dorado/verde si la valencia es positiva, rojo si es negativa. Nota la ambivalencia: visual y auditivo positivos (+), interoceptivo intensamente negativo (−). Las significaciones contradictorias <em>coexisten</em> sin anularse.</div>
+        </div>
+      </section>
+
+      <section id="espacios">
+        <h2 id="a-espacios">Los espacios del modelo</h2>
+        <p>Toda la dinámica ocurre en tres familias de espacios matemáticos:</p>
+        <div class="grid-3">
+          <div class="glass">
+            <h4>Espacios perceptuales $\mathcal{E}_{mod} = \mathbb{R}^{n_{mod}}$</h4>
+            <p>Uno por modalidad del conjunto $\mathcal{M}$, reflejando la especialización cortical. Cada modalidad tiene la dimensionalidad que su riqueza exige: en la configuración de referencia, <code>visual: 256</code>, <code>auditory: 128</code>, <code>tactile: 64</code>, <code>olfactory: 32</code>, <code>gustatory: 32</code>, <code>interoceptive: 64</code>, <code>proprioceptive: 64</code>, <code>conceptual: 128</code>, <code>linguistic: 128</code>.</p>
+          </div>
+          <div class="glass">
+            <h4>Espacio de significación $\mathcal{S} = \mathbb{R}^{m}$</h4>
+            <p>El "espacio de los sentimientos" ($m = 3$ en la referencia: Valencia, Arousal, Control/Amenaza). Aquí viven las $\vec{s}_{i,mod}$, la Significación Global $S$ y los estados predichos $S'$. Un estado emocional = un punto; un matiz = una dirección.</p>
+          </div>
+          <div class="glass">
+            <h4>Espacio de activación $[0,1]^N$</h4>
+            <p>El vector $\vec{a}$: nivel de activación de cada uno de los $N$ perceptemas. Es el "contenido de la conciencia de trabajo" en un instante — qué está en foco y con cuánta fuerza.</p>
+          </div>
+        </div>
+        <p>A esto se suman el <strong>conjunto de acciones</strong> $\mathcal{A}_{ctions} = \{C_1, \dots, C_L\}$ (motoras, comunicativas e <em>internas</em> — las del pensamiento deliberativo) y el <strong>estímulo modular</strong> $\mathbf{E} = \{E_{mod}\}$, la realidad percibida que entra en cada ciclo.</p>
+      </section>
+
+      <section id="red">
+        <h2 id="a-red">La Red de Experiencia $X$</h2>
+        <p>$X = \{P_1, \dots, P_N\}$ junto con la matriz $\mathbf{A}$ constituye <strong>la totalidad del conocimiento, la identidad y la memoria a largo plazo</strong> del agente. Es un grafo dinámico y ponderado donde:</p>
+        <ul>
+          <li>Los <strong>nodos</strong> son perceptemas: experiencias, conceptos, palabras, reglas, aspectos del self, meta-emociones — todo con la misma estructura de tupla.</li>
+          <li>Las <strong>aristas</strong> $A_{ij}$ codifican cuán probable es que activar $P_i$ co-active $P_j$: las "carreteras" del pensamiento. Su eficiencia determina el flujo de la conciencia.</li>
+        </ul>
+        <div class="intuition">
+          <span class="label">Dos principios de cableado</span>
+          <p><strong>Co-ocurrencia</strong> (Hebb, 1949): lo que se activa junto, se conecta — "café por la mañana" y "alerta" terminan soldados. <strong>Similitud interna</strong>: dos memorias también se conectan si <em>se parecen</em> en sus componentes perceptuales (dos coches de forma similar) o en su <em>resonancia afectiva</em> (una canción y un paisaje que evocan la misma melancolía). Esta segunda vía —la innovación de la Ec. 4.14d— es la que permite que el pensamiento fluya por caminos analógicos y no solo episódicos.</p>
+        </div>
+        <details class="tech">
+          <summary>Profundidad técnica · perceptemas especiales</summary>
+          <div class="tech-body">
+            <ul>
+              <li><strong>$P_{self}$ / $X_{self}$:</strong> los nodos auto-referenciales y la sub-red del autoconcepto.</li>
+              <li><strong>$P_{meta\text{-}emotion}$:</strong> categorías aprendidas sobre los propios patrones de $S$ (clustering afectivo sobre el historial de estados; el centroide del cluster se almacena como prototipo en el módulo interoceptivo/meta).</li>
+              <li><strong>$P_{regla}$:</strong> abstracciones de patrones funcionales (gramática, normas, lógica) con prototipo perceptual nulo: puramente conceptuales, definidos por sus conexiones ordenadas con categorías.</li>
+              <li><strong>$P_{palabra}$:</strong> perceptemas lingüísticos cuyo significado es su red de asociaciones con componentes modulares de experiencias concretas (grounding).</li>
+              <li><strong>$P_{accion}$:</strong> nodos que representan acciones del repertorio — son los que la predicción asociativa "inyecta" para simular intenciones (Ec. 4.17).</li>
+            </ul>
+            <p>Que todos compartan la misma estructura no es un detalle estético: es lo que permite que percepción, lenguaje, reglas, self y emoción interactúen en <em>un mismo sustrato</em> con <em>una misma dinámica</em>.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="parametros">
+        <h2 id="a-parametros">Las perillas de la personalidad</h2>
+        <p>El comportamiento del agente queda definido por un conjunto de hiperparámetros — el <code>config.py</code> del módulo de referencia. No son detalles de implementación: son <strong>rasgos cognitivos formalizados</strong>. Dos agentes con la misma red y distinta configuración piensan distinto.</p>
+        <div class="tbl-scroll">
+          <table class="tbl">
+            <tr><th>Parámetro</th><th>Valor ref.</th><th>Rasgo que encarna</th></tr>
+            <tr><td>$\alpha$ (balance temporal)</td><td>0.5</td><td>Impulsividad ($\alpha \to 1$: manda el presente y el hábito) vs. previsión ($\alpha \to 0$: mandan las metas a largo plazo). Es la perilla central de la adicción y el autocontrol.</td></tr>
+            <tr><td>$\beta$ (temperatura inversa)</td><td>2.0</td><td>Determinismo de la elección: alto = explotar siempre la mejor opción; bajo = explorar alternativas.</td></tr>
+            <tr><td>$\kappa$ (índice de racionalidad)</td><td>0.5</td><td>En la meta-decisión deliberativa: cuánto pesa la validez formal frente al bienestar afectivo. "La cabeza vs. el corazón", hecho parámetro.</td></tr>
+            <tr><td>$\gamma_{disc}$ (descuento)</td><td>0.9</td><td>"Paciencia": cuánto valen las recompensas futuras frente a las presentes en el aprendizaje de valor.</td></tr>
+            <tr><td>$\tau$ (temperatura atencional)</td><td>1.5</td><td>Nitidez del foco: alto = visión de túnel (situaciones dominadas); bajo = atención difusa y exploratoria (situaciones nuevas).</td></tr>
+            <tr><td>$\eta$ (tasas de aprendizaje)</td><td>0.001–0.1</td><td>Velocidades de cambio de cada subsistema: $\eta_s$ afectivo (0.01), $\eta_p$ perceptual (0.05), $\eta_C$ hábitos (0.1), $\eta_A$ hebbiano (0.1), $\eta_{simP}/\eta_{simS}$ por similitud (0.05), decaimientos (0.001).</td></tr>
+            <tr><td>$\lambda$ (factores de realidad)</td><td>1.0 / 0.5 / 0.1</td><td>Jerarquía de la experiencia: directa / vicaria / simulada.</td></tr>
+            <tr><td>$\theta_{novedad}$, $\theta_{olvido}$</td><td>0.4 / 0.01</td><td>Umbrales de plasticidad estructural: cuándo nace y cuándo se poda un perceptema.</td></tr>
+            <tr><td>$k_{val}, k_{thr}, k_{aro}$</td><td>0.5 / 0.5 / 0.2</td><td>Sensibilidades de la ESFU: cuánto pesan valencia, vulnerabilidad y arousal en el sistema de valores.</td></tr>
+            <tr><td>$T_{prop}$</td><td>3</td><td>Pasos de propagación asociativa por ciclo: cuánto "viaja" el tren de pensamiento antes de estabilizarse.</td></tr>
+          </table>
+        </div>
+        <div class="intuition">
+          <span class="label">Por qué importa</span>
+          <p>Estas perillas son el puente entre el modelo y la <strong>psicología diferencial</strong>: un $\alpha$ alto + un $P_{consumo}$ hipersaliente describe mecanísticamente una adicción; un $\tau$ crónicamente alto sobre memorias FUN describe la visión de túnel ansiosa; un $\kappa$ extremo describe al que decide "solo con la cabeza" o "solo con el corazón". La personalidad deja de ser una etiqueta y se vuelve una configuración.</p>
+        </div>
+      </section>
+
+      <section id="modulo">
+        <h2 id="a-modulo">El plano en código</h2>
+        <p>El Anexo 2 del documento maestro especifica un módulo Python conceptual — <em>"un plano, no un edificio"</em> — que traduce la arquitectura a clases concretas:</p>
+        <pre><code>config.py       # El panel de control: TODOS los hiperparámetros (la "personalidad")
+perceptema.py   # class Perceptema: la tupla (prototypes, significances,
+                #   action_values, weight, timestamp) como dicts de vectores NumPy
+network.py      # class ExperienceNetwork: la red X + matriz A (sparse) y el ciclo:
+                #   run_cycle(E) → _stage1_perceive_and_activate → _stage2_emerge_significance
+                #   → _stage3_select_action → _stage5_learn
+components.py   # Los especialistas: DeliberativeEngine (búsqueda de doble vía),
+                #   ValueStateApproximator (V_ESFU como MLP + TD), aprendizaje vicario,
+                #   clustering de meta-emociones y minería de P_regla
+simulation.py   # El teatro: instancia un agente y traza su ciclo ante eventos</code></pre>
+        <p>El estado de implementación es honesto: el <strong>ciclo reactivo completo</strong> (Etapas 1–5 con aprendizaje paramétrico) es directamente implementable desde las ecuaciones; los componentes avanzados ($V_{ESFU}$ con TD-learning, el Modo Deliberativo, la inferencia social del aprendizaje vicario, el meta-aprendizaje de orden superior) tienen propuestas algorítmicas detalladas pero constituyen proyectos de desarrollo sustanciales. La página de <a href="prometheus.html">Prometheus</a> documenta hasta dónde ha llegado la implementación real.</p>
+      </section>
+
+      <div data-pagenav></div>
+    </div>
+    <nav class="toc" data-toc></nav>
+  </div>
+
+</main>
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="js/main.js"></script>
+<script defer src="vendor/three.min.js"></script>
+<script defer src="js/viz-core.js"></script>
+<script defer src="js/viz-perceptema.js"></script>
+</body>
+</html>

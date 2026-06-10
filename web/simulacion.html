@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulación: El Mecánico Ansioso — Modelo de Perceptemas</title>
+<meta name="description" content="Un ciclo cognitivo completo trazado con números reales: la mente del mecánico Marco diagnosticando un golpeteo de motor, ecuación por ecuación — y el arbitraje deliberativo del conflicto con el cliente.">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<main>
+
+  <header class="page-hero">
+    <div class="wrap">
+      <span class="kicker">05 · El modelo en acción</span>
+      <h1>El <span class="grad">Mecánico Ansioso</span></h1>
+      <p class="lead">Marco, 38 años, mecánico competente con tendencia a la ansiedad bajo presión. Un cliente impaciente llega con un coche de lujo que emite un golpeteo metálico que Marco no reconoce de inmediato. Vamos a ver <strong>su mente por dentro</strong>, número por número, durante un ciclo cognitivo completo — del Anexo 3 del documento maestro.</p>
+    </div>
+  </header>
+
+  <div class="wrap layout-toc">
+    <div data-toc-source>
+
+      <section id="memoria">
+        <h2 id="sim-memoria">La mente inicial de Marco: la red X</h2>
+        <p>Antes de escuchar el coche, la mente de Marco ya es una red de experiencias. Estos son los perceptemas relevantes para la situación:</p>
+        <div class="tbl-scroll">
+          <table class="tbl">
+            <tr><th>Perceptema</th><th>Qué es</th><th>$\vec{s}_{global}$ [Val, Aro, Ctl]</th><th>ESFU</th><th>Peso $w$</th></tr>
+            <tr><td><strong>P₁ Golpeteo</strong></td><td>Categoría: ese tipo de sonido de motor. Prototipo auditivo [0.8, 0.7, 0.9] (agudo, fuerte, metálico).</td><td>[−0.6, +0.7, −0.8]</td><td>−0.75</td><td>1.1</td></tr>
+            <tr><td><strong>P₂ Fallo de Correa</strong></td><td>Recuerdo vívido de una reparación: sonido similar = correa rota. Prototipo auditivo [0.7, 0.6, 0.8].</td><td>[−0.5, +0.6, +0.2]</td><td>−0.40</td><td>1.3</td></tr>
+            <tr><td><strong>P₃ Bomba de Agua</strong></td><td>Otra reparación con sonido parecido. Prototipo auditivo [0.8, 0.5, 0.85].</td><td>[−0.4, +0.5, +0.3]</td><td>−0.35</td><td>0.9</td></tr>
+            <tr><td><strong>P₄ Cliente Impaciente</strong></td><td>El recuerdo de <em>este</em> cliente: interacciones estresantes.</td><td>[−0.3, +0.4, −0.5]</td><td>−0.45</td><td>1.5</td></tr>
+          </table>
+        </div>
+        <p>Y su mapa de conexiones — la matriz $\mathbf{A}$, su experiencia aprendida:</p>
+        <div class="tbl-scroll">
+          <table class="tbl">
+            <tr><th>A(i,j)</th><th>P₁ Golpeteo</th><th>P₂ Correa</th><th>P₃ Bomba</th><th>P₄ Cliente</th></tr>
+            <tr><td><strong>P₁ Golpeteo</strong></td><td>—</td><td><strong>0.7</strong> hipótesis principal</td><td><strong>0.5</strong> segunda hipótesis</td><td><strong>0.2</strong> presión difusa</td></tr>
+            <tr><td><strong>P₂ Correa</strong></td><td>0.7</td><td>—</td><td>0.1</td><td>0</td></tr>
+            <tr><td><strong>P₃ Bomba</strong></td><td>0.5</td><td>0.1</td><td>—</td><td>0</td></tr>
+            <tr><td><strong>P₄ Cliente</strong></td><td>0.2</td><td>0</td><td>0</td><td>—</td></tr>
+          </table>
+        </div>
+
+        <div class="viz-panel reveal">
+          <div class="viz-hint">arrastra para rotar · la animación recorre el ciclo en bucle</div>
+          <div id="viz-propagation" class="viz-canvas tall"></div>
+          <div class="viz-caption" id="viz-propagation-phase">Cargando la mente de Marco…</div>
+        </div>
+      </section>
+
+      <section id="etapa1">
+        <h2 id="sim-e1">Etapa 1 · "¿Qué es esto y a qué me recuerda?"</h2>
+        <p>Marco se concentra en el sonido. Su sistema auditivo lo codifica: $E_{aud} = [0.75, 0.65, 0.88]$ (frecuencia, amplitud, timbre).</p>
+        <div class="stages">
+          <div class="stage">
+            <span class="stage-io">Ec. 4.1 · similitud coseno</span>
+            <h3>El eco del presente en el pasado</h3>
+            <p>$sim_{\text{correa},aud} = \frac{1.619}{1.326\times1.221} = \mathbf{1.0}$ — coincidencia estructural perfecta con el recuerdo de la correa. La bomba puntúa casi igual: <strong>0.993</strong>. El parecido crudo no decide nada todavía.</p>
+          </div>
+          <div class="stage">
+            <span class="stage-io">Ec. 4.1.1b · interés</span>
+            <h3>¿Qué tan importante es cada coincidencia?</h3>
+            <p>Con intensidad del estímulo $\|E\|_2 = 1.326$ y las sensibilidades de Marco ($b=0.1$, $k_{int}=0.3$, $k_{rel}=0.4$, $k_{s}=0.3$): correa $RawW = 0.1+0.398+0.16+0.242 = \mathbf{0.890}$; bomba $= \mathbf{0.850}$. La correa gana interés <em>porque su recuerdo importa más</em> ($|ESFU|$ mayor) y carga más emoción específica ($I_s = 0.806$ vs. $0.707$).</p>
+          </div>
+          <div class="stage">
+            <span class="stage-io">Ec. 4.1.2 · softmax τ=1.5</span>
+            <h3>El presupuesto de atención</h3>
+            <p>$W_{\text{correa}} = \frac{e^{1.335}}{e^{1.335}+e^{1.275}} = \mathbf{51.5\%}$ vs. bomba $\mathbf{48.5\%}$. El foco casi perfectamente dividido: ambas hipótesis bajo consideración intensa.</p>
+          </div>
+          <div class="stage">
+            <span class="stage-io">Ec. 4.1c · veredicto</span>
+            <h3>Parecido en lo que importa</h3>
+            <p>Sumando el canal visual (una leve vibración del motor: $sim_{vis}$ 0.7 vs. 0.6): correa $= 1.0\cdot0.515 + 0.7\cdot0.55 = \mathbf{0.900}$; bomba $= \mathbf{0.752}$. La atención <strong>amplificó</strong> la diferencia.</p>
+          </div>
+          <div class="stage">
+            <span class="stage-io">Ec. 4.3e · sigmoide</span>
+            <h3>Las hipótesis despiertan</h3>
+            <p>correa: $\sigma(0.900\cdot1.3-0.5) = \sigma(0.67) = \mathbf{0.66}$ · bomba: $\sigma(0.752\cdot0.9-0.5) = \sigma(0.177) = \mathbf{0.54}$. El recuerdo de la correa se activa más fuerte: la evidencia era mayor <em>y</em> el recuerdo era más potente ($w=1.3$).</p>
+          </div>
+          <div class="stage">
+            <span class="stage-io">Ec. 4.4 · propagación</span>
+            <h3>El tren de pensamiento</h3>
+            <p>$\vec{a}(1) = \sigma(\mathbf{A}^T\vec{a}^{(0)} + \vec{a}^{(0)})$: el golpeteo conceptual se enciende <strong>0.675</strong> (evocado por ambas hipótesis), correa <strong>0.671</strong> y bomba <strong>0.647</strong> se refuerzan y nivelan… y el cliente — que nadie percibió — despierta a <strong>0.378</strong> por pura asociación. <em>La presión empieza a hacerse sentir.</em> Estado final: concentración diagnóstica bajo presión.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="etapa2">
+        <h2 id="sim-e2">Etapa 2 · "¿Y cómo me siento al respecto?"</h2>
+        <p>El cóctel emocional (Ec. 4.5c): cada vector de sentimiento, ponderado por la activación de su memoria, sumado y normalizado por $\sum a_i = 2.371$:</p>
+        <div class="eq-display">$$S = \left[\;\frac{-1.113}{2.371},\;\frac{+1.351}{2.371},\;\frac{-0.401}{2.371}\;\right] = [\,-0.47,\; +0.57,\; -0.17\,]$$</div>
+        <div class="intuition">
+          <span class="label">Concentración ansiosa</span>
+          <p><strong class="axis-val">Valencia −0.47:</strong> la situación es desagradable y problemática. <strong class="axis-aro">Arousal +0.57:</strong> cuerpo y mente en alerta — la energía del diagnóstico. <strong class="axis-ctl">Control −0.17:</strong> algo superado por la incertidumbre y la presión… pero solo <em>algo</em>: sus recuerdos de competencia (correa y bomba tienen Control positivo) evitaron el desborde. Este matiz —ansiedad <em>con</em> competencia— es exactamente lo que un modelo de emociones discretas no puede representar.</p>
+        </div>
+      </section>
+
+      <section id="etapa3">
+        <h2 id="sim-e3">Etapa 3 · "¿Qué hago ahora?"</h2>
+        <div class="stages">
+          <div class="stage">
+            <span class="stage-io">Ec. 4.17 · corazonada</span>
+            <h3>Simular el futuro</h3>
+            <p>Marco imagina revisar la correa: al estado actual se suma la intención ($P_5$: AcciónRevisarCorrea, asociada por experiencia a $P_6$: ProgresoDiagnóstico, $\vec{s}_6 = [+0.5,+0.3,+0.7]$). La propagación evoca el progreso, y el cóctel predicho resulta $S'_{pred} = [\,\mathbf{-0.10}, \mathbf{+0.60}, \mathbf{+0.40}\,]$ — <em>progreso tenso</em>: el malestar baja (−0.47→−0.10), el control se recupera (−0.17→+0.40), la alerta sigue.</p>
+          </div>
+          <div class="stage">
+            <span class="stage-io">Ec. 4.6c · α=0.5</span>
+            <h3>La balanza de la utilidad</h3>
+            <p><strong>Valor inmediato</strong> (hábitos ponderados por activación): $\frac{0.671\cdot0.9 + 0.647\cdot0.1 + 0.675\cdot0.6}{1.993} = 0.539$. <strong>Valor futuro meta:</strong> $V_{ESFU}([-0.1,+0.6,+0.4]) = 0.7$ — la sabiduría de Marco aprueba ese rumbo. $U(\text{RevisarCorrea}) = 0.5\cdot0.539 + 0.5\cdot0.7 = \mathbf{0.620}$.</p>
+          </div>
+          <div class="stage">
+            <span class="stage-io">Ec. 4.7 · β=2.0</span>
+            <h3>La elección</h3>
+            <p>Contra $U(\text{RevisarBomba}) = 0.500$: $P(\text{correa}) = \frac{e^{1.24}}{e^{1.24}+e^{1.00}} = \mathbf{55.9\%}$, $P(\text{bomba}) = 44.1\%$. Incertidumbre diagnóstica honesta — pero Marco abre el capó y va a la correa.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="etapa4">
+        <h2 id="sim-e4">Etapa 4 · La realidad del motor</h2>
+        <p>La correa está <strong>en perfecto estado</strong>. Pero justo debajo, una pequeña fuga de refrigerante verdoso gotea de la <strong>bomba de agua</strong>. Sorpresa perceptual: lo esperado no coincide con lo visto. No hay recompensa externa ($R_{ext} = 0$). Y el nuevo sentir, al procesar el hallazgo:</p>
+        <div class="eq-display">$$S' = [\,+0.2,\; +0.3,\; +0.8\,]$$</div>
+        <p>Frustración por el error… disuelta en alivio, control recuperado y claridad: <em>el misterio está resuelto</em>.</p>
+      </section>
+
+      <section id="etapa5">
+        <h2 id="sim-e5">Etapa 5 · Aprender de la experiencia</h2>
+        <div class="stages">
+          <div class="stage">
+            <span class="stage-io">Ec. 4.19</span>
+            <h3>La recompensa que Marco se da a sí mismo</h3>
+            <p>$ESFU(S_{antes}) \approx -0.45$ → $ESFU(S'_{después}) \approx +0.60$: $R_{int} = 1.0\cdot(0.60+0.45) = \mathbf{+1.05}$. La satisfacción interna de resolver la incertidumbre — sin que nadie le diera un premio.</p>
+          </div>
+          <div class="stage">
+            <span class="stage-io">Ec. 4.9</span>
+            <h3>La sorpresa de valor</h3>
+            <p>$\delta_R = (0 + 1.05) - 0.620 = \mathbf{+0.43}$. Su hipótesis era <em>incorrecta</em> y aun así el resultado fue <strong>mejor de lo esperado</strong>: revisar la correa fue el paso que condujo al hallazgo.</p>
+          </div>
+          <div class="stage">
+            <span class="stage-io">Ec. 4.12</span>
+            <h3>El hábito se ajusta con matiz</h3>
+            <p>$\Delta V(\text{RevisarCorrea}|\text{Golpeteo}) = 0.1\cdot0.671\cdot0.43 \approx \mathbf{+0.029}$. El sistema <em>no castiga</em> la hipótesis fallida: la reconoce como paso diagnóstico útil y la refuerza ligeramente.</p>
+          </div>
+          <div class="stage">
+            <span class="stage-io">Ec. 4.14d</span>
+            <h3>La lección más importante: re-cablear</h3>
+            <p>Durante el hallazgo, $P_1$ (Golpeteo) estuvo muy activo <em>a la vez</em> que $P_3$ (Bomba): el término hebbiano dispara y la conexión <strong>golpeteo→bomba se fortalece masivamente</strong>, mientras golpeteo→correa se debilita por decaimiento sin refuerzo. La próxima vez que oiga ese sonido, su <em>intuición</em> — la activación inicial — apuntará más rápido y más fuerte a la causa verdadera. <strong>Marco es ahora un mecánico un poco más sabio.</strong></p>
+          </div>
+          <div class="stage">
+            <span class="stage-io">TD-learning</span>
+            <h3>Y la sabiduría profunda también aprende</h3>
+            <p>En el escenario extendido (un diagnóstico imposible que lo obliga a consultar el manual — algo que odia): $\delta_{V} = (-0.2 + 0.9\cdot0.9) - (-0.3) = \mathbf{+0.91}$, y $V_{ESFU}(S_{frustración})$ mejora de $-0.3$ a $\mathbf{-0.209}$. Repetido en la vida, Marco aprenderá a no temer la frustración: es la antesala del "¡ajá!". Así se aprende, formalmente, a valorar el esfuerzo.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="deliberativo">
+        <h2 id="sim-delib">El Modo Deliberativo en acción: el conflicto con el cliente</h2>
+        <p>Mientras trabaja, Marco ve de reojo al cliente mirando el reloj y tamborileando los dedos. El nuevo cóctel es <strong>ansiedad aguda</strong>: $S = [-0.7, +0.8, -0.9]$. Las acciones reactivas simples ("ignorar", "saludar") predicen utilidades míseras. La <em>intensidad de la necesidad</em> dispara al Control Ejecutivo: <code>RunDeliberativeProcess</code>.</p>
+        <div class="grid-2">
+          <div class="glass">
+            <h4>🧠 La búsqueda lógica</h4>
+            <p>Encuentra una regla de alto peso: <em>"un cliente presente y esperando requiere actualización verbal inmediata"</em>. La aplica; la conclusión se activa con alta confianza.</p>
+            <p><strong>$C_{lógico}$:</strong> acercarse e informar el estado del diagnóstico, sin rodeos.<br>Validez formal: <strong>0.9</strong> · $ESFU(S')$: <strong>−0.1</strong> (interacción tensa pero profesional).</p>
+          </div>
+          <div class="glass">
+            <h4>❤️ La búsqueda afectiva (creativa)</h4>
+            <p>Sigue la asociación cliente→conflicto previo: el ESFU empeora — <em>camino descartado</em>. Retrocede y <strong>abstrae</strong>: cliente impaciente → categoría <em>humano estresado</em> → explora miembros → ¡él mismo estresado! → ¿qué le funciona a él? → <em>tomarse un café</em>. Transferencia analógica: <strong>ofrecerle un café al cliente</strong>. La simulación predice sorpresa, calma, conversación productiva.</p>
+            <p><strong>$C_{afectivo}$:</strong> café + actualización honesta y calmada.<br>Validez formal: <strong>0.3</strong> · $ESFU(S')$: <strong>+0.7</strong>.</p>
+          </div>
+        </div>
+        <p>El arbitraje (Ec. 4.7b) con la personalidad de Marco, $\kappa = 0.6$ (predominantemente racional):</p>
+        <div class="eq-display">$$U_{lógica} = 0.4\cdot(-0.1) + 0.6\cdot0.9 = \mathbf{+0.50} \qquad U_{afectiva} = 0.4\cdot0.7 + 0.6\cdot0.3 = \mathbf{+0.46}$$</div>
+        <div class="intuition">
+          <span class="label">El veredicto</span>
+          <p>Gana la vía lógica — <em>por cuatro centésimas</em>. La solución creativa se sentía mucho mejor, pero la mente predominantemente racional de Marco y la altísima validez de la opción directa inclinaron la balanza. Con $\kappa = 0.4$, Marco habría servido el café. La decisión humana, en una resta: este es el tipo de conflicto interno que el modelo convierte en mecánica transparente. Pruébalo tú mismo en la <a href="calculadora.html#m-meta">Calculadora</a>.</p>
+        </div>
+      </section>
+
+      <section id="muneca">
+        <h2 id="sim-muneca">Segundo escenario: "El Conflicto de la Muñeca"</h2>
+        <p>El documento maestro traza un segundo caso (Sección 5): <strong>Ana, 7 años</strong>, juega con su muñeca favorita ($P_{muñeca}$: ESFU +0.8) cuando entra su primo Leo ($P_{leo}$: ESFU −0.6, fuertemente asociado a $P_{conflicto}$: ESFU −0.9, w=0.95) y grita <em>"¡quiero esa muñeca!"</em>.</p>
+        <ul>
+          <li><strong>Escena 1 — juego tranquilo:</strong> $S$ de alta valencia y bajo arousal; el flujo deliberativo apenas susurra; "seguir jugando" decide el sistema reactivo sin esfuerzo.</li>
+          <li><strong>Escena 2 — el estímulo perturbador:</strong> Leo dispara $P_{leo} \to P_{conflicto}$; $S$ se vuelve negativo y agudo; la <em>necesidad</em> sube el volumen deliberativo: "¿viene por mi muñeca? ¿qué pasa si lo ignoro?"</li>
+          <li><strong>Escena 3 — doble vía bajo amenaza explícita:</strong> la vía afectiva simula el dolor enorme de perder la muñeca → $C_{afectivo}$ = "proteger y gritar ¡NO!"; la vía lógica activa $P_{regla}$ <em>"compartir es bueno"</em> → $C_{lógico}$ = "cederla para evitar pelea". En la meta-utilidad, la carga FUP de la muñeca aplasta la validez social: <strong>gana la vía afectiva</strong>.</li>
+          <li><strong>Escena 4 — consecuencia y meta-aprendizaje:</strong> la madre interviene a su favor: $\delta_R$ masivamente positivo. Se refuerza el hábito de proteger… y algo más sutil: Ana aprende <em>sobre su propio proceso de decisión</em> — que en conflictos así, confiar en la vía afectiva funcionó. El modelo lo formaliza como una recalibración sutil de su $\kappa$: aprender a confiar en el propio instinto también es aprendizaje.</li>
+        </ul>
+      </section>
+
+      <section id="resumen">
+        <h2 id="sim-resumen">Lo que acabas de ver</h2>
+        <p>Un único formalismo —sin módulos ad hoc— produjo: reconocimiento perceptual con atención motivada, un estado emocional matizado y ambivalente, una corazonada predictiva, una decisión balanceando hábito y estrategia, frustración productiva, re-cableado asociativo que mejora la intuición futura, sabiduría que aprende a valorar el esfuerzo, un conflicto cabeza-corazón resuelto por personalidad, y una niña que aprende a confiar en su instinto. <strong>Esa es la tesis del MP: la diversidad de la vida mental como dinámica de una sola arquitectura.</strong></p>
+      </section>
+
+      <div data-pagenav></div>
+    </div>
+    <nav class="toc" data-toc></nav>
+  </div>
+
+</main>
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="js/main.js"></script>
+<script defer src="vendor/three.min.js"></script>
+<script defer src="js/viz-core.js"></script>
+<script defer src="js/viz-propagation.js"></script>
+</body>
+</html>

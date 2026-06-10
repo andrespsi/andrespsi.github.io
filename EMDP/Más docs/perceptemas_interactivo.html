@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Modelo de Perceptemas — Simulación Interactiva</title>
+<style>
+  :root { --bg:#0b0f14; --fg:#e6edf3; --muted:#98a2b3; --accent:#4f46e5; --good:#10b981; --warn:#f59e0b; --bad:#ef4444; }
+  html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font:14px/1.4 system-ui,Segoe UI,Roboto,Inter,sans-serif;}
+  .wrap{display:grid;grid-template-columns: 1fr 320px; gap:16px; height:100vh; padding:16px; box-sizing:border-box;}
+  .panel{background:#111827;border:1px solid #1f2937;border-radius:14px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);}
+  h1{font-size:16px;margin:0 0 10px 0;color:#c7d2fe}
+  .controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+  label{font-size:12px;color:#cbd5e1}
+  input[type=range]{width:100%}
+  .row{display:flex;align-items:center;justify-content:space-between;margin:6px 0}
+  .btn{background:#1f2937;color:var(--fg);border:1px solid #374151;padding:8px 10px;border-radius:10px;cursor:pointer}
+  .btn:hover{background:#111827}
+  .stat{font-variant-numeric:tabular-nums}
+  .small{color:var(--muted);font-size:12px}
+  canvas{width:100%;height:100%;background:radial-gradient(1200px 800px at 60% -10%, #0f172a 0%, #0b0f14 55%, #0b0f14 100%);
+         border:1px solid #111827;border-radius:14px;}
+  .bar{height:8px;background:#0b1220;border-radius:6px;overflow:hidden;border:1px solid #1f2937}
+  .bar > i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#a3e635);}
+  .bar.warn>i{background:linear-gradient(90deg,#fbbf24,#fb7185)}
+  .pill{display:inline-block;border:1px solid #374151;background:#111827;padding:2px 6px;border-radius:999px;margin-left:6px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="panel" style="position:relative">
+    <h1>Simulación de Aprendizaje — Modelo de Perceptemas</h1>
+    <canvas id="cv"></canvas>
+  </div>
+  <div class="panel">
+    <h1>Controles y Estado</h1>
+    <div class="row"><label>κ (kappa, arbitraje lógico–afectivo)</label><span class="stat" id="kappaVal">0.50</span></div>
+    <input id="kappa" type="range" min="0" max="1" step="0.01" value="0.50"/>
+    <div class="row"><label>Velocidad</label><span class="stat" id="spdVal">1.0x</span></div>
+    <input id="speed" type="range" min="0.25" max="2" step="0.25" value="1"/>
+    <div class="row"><label>Número de Perceptemas</label><span class="stat" id="nVal">20</span></div>
+    <input id="nnodes" type="range" min="10" max="40" step="2" value="20"/>
+    <div class="controls">
+      <button class="btn" id="toggle">⏸ Pausa</button>
+      <button class="btn" id="reset">🔄 Reset</button>
+      <button class="btn" id="pulse">⚡ Pulso de estímulo</button>
+      <button class="btn" id="reseed">🎲 Re-sembrar</button>
+    </div>
+
+    <div style="margin-top:14px">
+      <div class="row"><label>Significación Global S (val, aro, ctrl)</label><span class="stat" id="Sval">[+0.00, 0.00, 0.50]</span></div>
+      <div class="row"><label>ESFU</label><span class="stat" id="ESFU">+0.00</span></div>
+      <div class="bar"><i id="esfubar" style="width:50%"></i></div>
+      <div class="row"><label>Validez Formal (≈ coherencia del estímulo)</label><span class="stat" id="VF">0.50</span></div>
+      <div class="bar warn"><i id="vfbar" style="width:50%"></i></div>
+      <div class="row"><label>Recompensa intrínseca R<sub>int</sub></label><span class="stat" id="Rint">+0.000</span></div>
+      <div class="small">Nodo: tamaño = fuerza de memoria w; halo dorado = activación; color ≈ valencia/arousal; bordes = asociaciones (grosor = peso)</div>
+      <div style="margin-top:10px" class="small">Arrastra nodos para reorganizar. La dinámica: Percepción → Atención → Activación → Propagación → S → Meta-decisión (κ) → Aprendizaje.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  // ---------- Utilities
+  const randn = () => {
+    // Box-Muller
+    let u = 0, v = 0;
+    while(u === 0) u = Math.random();
+    while(v === 0) v = Math.random();
+    return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+  };
+  const sigmoid = x => 1/(1+Math.exp(-x));
+  const lerp = (a,b,t)=>a+(b-a)*t;
+  const clamp = (x,a,b)=>Math.max(a,Math.min(b,x));
+  const softmax = arr => {
+    const m = Math.max(...arr);
+    const ex = arr.map(v => Math.exp(v - m));
+    const s = ex.reduce((p,c)=>p+c,0)+1e-8;
+    return ex.map(v => v/s);
+  };
+  const dot = (a,b)=>a.reduce((p,c,i)=>p+c*b[i],0);
+  const norm = a => Math.sqrt(Math.max(1e-9, dot(a,a)));
+  const cosSim = (a,b)=>{
+    const n = norm(a)*norm(b);
+    return n<1e-9?0: dot(a,b)/n;
+  };
+
+  // ---------- Model state
+  let N = 20;
+  const M = 2; // channels
+  let kappa = 0.5;
+  let speed = 1.0;
+  let running = true;
+
+  let nodes = [];
+  let edges = []; // {u,v,w}
+  let P = [];     // perceptual prototypes per node per channel: [[vec4, vec4], ...]
+  let Smods = []; // affective modules per node [val(-1..1), aro(0..1), ctrl(0..1)]
+  let Wmem = [];  // memory strength per node
+  let A = [];     // associations matrix N x N (v<-u)
+  let a = [];     // activation per node
+
+  let stim = [Array(4).fill(0).map(randn), Array(4).fill(0).map(randn)];
+  let ESFU_prev = 0.0;
+  let Rint = 0.0;
+
+  const params = {
+    k: 3.0, theta: 0.05, eta: 0.6,
+    beta0: 0.0, betaBU: 0.9, betaTDg: 0.2, betaTDe: 0.4,
+    lrW: 0.02, lrA: 0.015,
+    propIters: 2
+  };
+
+  function reseedGraph() {
+    nodes = [];
+    edges = [];
+    P = [];
+    Smods = [];
+    Wmem = [];
+    A = Array.from({length:N},()=>Array(N).fill(0));
+    a = Array(N).fill(0);
+
+    // Positions on circle
+    const TWO_PI = Math.PI*2;
+    const cx = 0.5, cy = 0.5;
+    for(let i=0;i<N;i++){
+      const ang = TWO_PI * i/N;
+      nodes.push({i, x: cx+0.38*Math.cos(ang), y: cy+0.38*Math.sin(ang), r: 12, drag:false});
+      // Perceptual prototypes
+      P.push([Array(4).fill(0).map(randn), Array(4).fill(0).map(randn)]);
+      // Affective modules
+      const val = Math.tanh(randn());
+      const aro = 1/(1+Math.exp(-randn()));
+      const ctrl = 1/(1+Math.exp(-randn()));
+      Smods.push([val, aro, ctrl]);
+      Wmem.push(0.3 + Math.random());
+    }
+    // Random directed edges ~ 1.6*N
+    const E = Math.floor(1.6*N);
+    let tries = 0;
+    while(edges.length < E && tries < E*10){
+      const u = Math.floor(Math.random()*N);
+      const v = Math.floor(Math.random()*N);
+      if(u!==v && !edges.some(e=>e.u===u && e.v===v)){
+        const w = 0.05 + Math.random()*0.6;
+        edges.push({u,v,w});
+        A[v][u] = w;
+      }
+      tries++;
+    }
+    ESFU_prev = 0.0;
+    Rint = 0.0;
+  }
+
+  function attentionWeights(stim) {
+    const bu = [norm(stim[0]), norm(stim[1])];
+    const tdg = [1.0, 0.8];
+    const tde = [0.6, 0.9];
+    const raw = [
+      params.beta0 + params.betaBU*bu[0] + params.betaTDg*tdg[0] + params.betaTDe*tde[0],
+      params.beta0 + params.betaBU*bu[1] + params.betaTDg*tdg[1] + params.betaTDe*tde[1],
+    ];
+    return softmax(raw);
+  }
+
+  function buildS(a, activeMask) {
+    let num = [0,0,0];
+    let den = 1e-9;
+    for(let i=0;i<N;i++){
+      if(!activeMask[i]) continue;
+      num[0]+= a[i]*Smods[i][0];
+      num[1]+= a[i]*Smods[i][1];
+      num[2]+= a[i]*Smods[i][2];
+      den += a[i];
+    }
+    if(den<=1e-9) return [0,0,0.5];
+    return [num[0]/den, num[1]/den, num[2]/den];
+  }
+
+  function ESFU_from_S(S) {
+    const [val, aro, ctrl] = S;
+    const aro_pref = 1.0 - 2.0*Math.abs(aro - 0.5);
+    const score = 0.6*val + 0.2*aro_pref + 0.2*(2*ctrl-1);
+    return clamp(score, -1, 1);
+  }
+
+  function VF_from_stim(stim){
+    const sim = cosSim(stim[0], stim[1]);
+    return clamp((sim+1)/2, 0, 1);
+  }
+
+  function chooseAction(ESFU, VF, kappa){
+    const UA = (1-kappa)*ESFU + kappa*0.4*VF;
+    const UB = (1-kappa)*0.4*ESFU + kappa*VF;
+    return (UA>=UB) ? {act:'A', U:UA} : {act:'B', U:UB};
+  }
+
+  function step(dt) {
+    // Stimulus drift + occasional pulse
+    for(let m=0;m<2;m++){
+      for(let j=0;j<4;j++) stim[m][j] = 0.99*stim[m][j] + 0.01*randn();
+    }
+    if(Math.random()<0.02) { // rare pulse
+      stim = [Array(4).fill(0).map(randn), Array(4).fill(0).map(randn)];
+    }
+
+    const W = attentionWeights(stim);
+
+    // Similarity per node
+    const sim = Array(N).fill(0);
+    for(let i=0;i<N;i++){
+      const sims = [cosSim(stim[0], P[i][0]), cosSim(stim[1], P[i][1])];
+      sim[i] = W[0]*sims[0] + W[1]*sims[1];
+    }
+
+    // Activation base and propagation
+    const a0 = Array(N).fill(0);
+    for(let i=0;i<N;i++){
+      a0[i] = sigmoid(3.0*sim[i]*Wmem[i]); // k fixed 3.0 for stability
+    }
+    a = a0.slice();
+    for(let it=0; it<params.propIters; it++){
+      const anew = Array(N).fill(0);
+      for(let i=0;i<N;i++){
+        let sum = a0[i];
+        for(let j=0;j<N;j++){
+          sum += A[i][j]*a[j];
+        }
+        anew[i] = sigmoid(sum);
+      }
+      const s = anew.reduce((p,c)=>p+c,0)+1e-8;
+      a = anew.map(v=>v/s);
+    }
+
+    const active = a.map(v => v>params.theta);
+    const S = buildS(a, active);
+    const ESFU = ESFU_from_S(S);
+    const VF = VF_from_stim(stim);
+    const {act, U} = chooseAction(ESFU, VF, kappa);
+
+    // Intrinsic reward & learning
+    Rint = params.eta*(ESFU - ESFU_prev);
+    ESFU_prev = ESFU;
+    const delta = clamp(Rint, -0.05, 0.05);
+    for(let i=0;i<N;i++){
+      if(active[i]) Wmem[i] = clamp(Wmem[i] + params.lrW*delta, 0.2, 2.0);
+    }
+    // Edge plasticity from co-activation
+    for(let e of edges){
+      const upd = params.lrA*delta*(a[e.v]*a[e.u]);
+      e.w = clamp(e.w + upd, 0.0, 1.2);
+      A[e.v][e.u] = e.w;
+    }
+
+    // UI updates
+    document.getElementById('Sval').textContent =
+      `[${S[0]>=0?'+':''}${S[0].toFixed(2)}, ${S[1].toFixed(2)}, ${S[2].toFixed(2)}]`;
+    document.getElementById('ESFU').textContent = `${ESFU>=0?'+':''}${ESFU.toFixed(2)}`;
+    document.getElementById('VF').textContent = VF.toFixed(2);
+    document.getElementById('Rint').textContent = `${Rint>=0?'+':''}${Rint.toFixed(3)}`;
+    document.getElementById('esfubar').style.width = `${(ESFU+1)/2*100}%`;
+    document.getElementById('vfbar').style.width = `${VF*100}%`;
+  }
+
+  // ---------- Rendering
+  const canvas = document.getElementById('cv');
+  const ctx = canvas.getContext('2d');
+  function resize(){
+    const r = canvas.getBoundingClientRect();
+    canvas.width = Math.max(600, Math.floor(r.width*devicePixelRatio));
+    canvas.height = Math.max(400, Math.floor((window.innerHeight-64)*devicePixelRatio));
+  }
+  window.addEventListener('resize', resize, {passive:true});
+  resize();
+
+  function hsvToRgb(h, s, v) {
+    let r, g, b, i, f, p, q, t;
+    i = Math.floor(h * 6);
+    f = h * 6 - i;
+    p = v * (1 - s);
+    q = v * (1 - f * s);
+    t = v * (1 - (1 - f) * s);
+    switch (i % 6) {
+      case 0: r = v, g = t, b = p; break;
+      case 1: r = q, g = v, b = p; break;
+      case 2: r = p, g = v, b = t; break;
+      case 3: r = p, g = q, b = v; break;
+      case 4: r = t, g = p, b = v; break;
+      case 5: r = v, g = p, b = q; break;
+    }
+    return [Math.round(r*255), Math.round(g*255), Math.round(b*255)];
+  }
+
+  let dragging = null;
+  function pt(i){
+    // map logical [0..1] to canvas
+    const r = canvas.getBoundingClientRect();
+    const W = canvas.width, H = canvas.height;
+    return [nodes[i].x*W, nodes[i].y*H];
+  }
+
+  canvas.addEventListener('mousedown', (e)=>{
+    const W = canvas.width, H = canvas.height;
+    const rect = canvas.getBoundingClientRect();
+    const mx = (e.clientX-rect.left)*devicePixelRatio;
+    const my = (e.clientY-rect.top)*devicePixelRatio;
+    for(let i=N-1;i>=0;i--){
+      const [x,y]=pt(i);
+      if((x-mx)*(x-mx)+(y-my)*(y-my) <= (nodes[i].r*nodes[i].r*devicePixelRatio*devicePixelRatio)){
+        dragging = i; break;
+      }
+    }
+  });
+  window.addEventListener('mousemove',(e)=>{
+    if(dragging===null) return;
+    const rect = canvas.getBoundingClientRect();
+    const mx = (e.clientX-rect.left)*devicePixelRatio;
+    const my = (e.clientY-rect.top)*devicePixelRatio;
+    nodes[dragging].x = clamp(mx/canvas.width, 0.05, 0.95);
+    nodes[dragging].y = clamp(my/canvas.height, 0.05, 0.95);
+  });
+  window.addEventListener('mouseup',()=> dragging=null);
+
+  function draw(){
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0,0,W,H);
+
+    // Edges
+    ctx.save();
+    ctx.strokeStyle = "rgba(200,200,200,0.25)";
+    ctx.lineCap = "round";
+    for(const e of edges){
+      const [x1,y1] = pt(e.u); const [x2,y2] = pt(e.v);
+      ctx.lineWidth = 1 + 3*e.w;
+      ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+    }
+    ctx.restore();
+
+    // Nodes
+    for(let i=0;i<N;i++){
+      const [x,y] = pt(i);
+      const val = Smods[i][0]; // [-1,1]
+      const aro = Smods[i][1]; // [0,1]
+      const hue = (val+1)/3; // map [-1,1] -> [0..0.666]
+      const sat = 0.1 + 0.9*aro;
+      const [r,g,b] = hsvToRgb(hue, sat, 0.9);
+
+      const baseR = (8 + 10*Wmem[i])*devicePixelRatio;
+      const haloR = baseR*(1 + 1.5*clamp(a[i],0,1));
+      ctx.lineWidth = 2*clamp(a[i],0,1);
+      ctx.strokeStyle = "rgba(255,215,0,0.85)";
+      ctx.beginPath(); ctx.arc(x,y, haloR, 0, Math.PI*2); ctx.stroke();
+
+      ctx.fillStyle = `rgb(${r},${g},${b})`;
+      ctx.strokeStyle = "rgba(0,0,0,0.75)";
+      ctx.lineWidth = 1.5*devicePixelRatio;
+      ctx.beginPath(); ctx.arc(x,y, baseR, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    }
+  }
+
+  // ---------- Controls
+  const kappaInput = document.getElementById('kappa');
+  const kappaVal = document.getElementById('kappaVal');
+  kappaInput.addEventListener('input', e => {kappa = parseFloat(e.target.value); kappaVal.textContent = kappa.toFixed(2)});
+
+  const speedInput = document.getElementById('speed');
+  const spdVal = document.getElementById('spdVal');
+  speedInput.addEventListener('input', e => {speed = parseFloat(e.target.value); spdVal.textContent = `${speed.toFixed(2)}x`});
+
+  const nnInput = document.getElementById('nnodes');
+  const nVal = document.getElementById('nVal');
+  nnInput.addEventListener('input', e => {N = parseInt(e.target.value,10); nVal.textContent = N; reseedGraph()});
+
+  document.getElementById('toggle').addEventListener('click', (e)=>{
+    running = !running;
+    e.target.textContent = running ? '⏸ Pausa' : '▶️ Reanudar';
+  });
+  document.getElementById('reset').addEventListener('click', ()=> reseedGraph());
+  document.getElementById('pulse').addEventListener('click', ()=> {
+    stim = [Array(4).fill(0).map(randn), Array(4).fill(0).map(randn)];
+  });
+  document.getElementById('reseed').addEventListener('click', ()=> reseedGraph());
+
+  // ---------- Main loop
+  reseedGraph();
+  let last = performance.now();
+  function loop(now){
+    const dt = (now - last)/1000;
+    last = now;
+    if(running){
+      // Do several small steps depending on speed
+      let steps = Math.max(1, Math.floor(2*speed));
+      for(let s=0;s<steps;s++) step(dt/steps);
+    }
+    draw();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();</script>
+</body>
+</html>

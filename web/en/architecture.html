@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Architecture — Percepteme Model</title>
+<meta name="description" content="Formal anatomy of the percepteme: the tuple (P, A, S, C, w, t), the model's vector spaces, the Experience Network X and the personality hyperparameters.">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+<main>
+
+  <header class="page-hero">
+    <div class="wrap">
+      <span class="kicker">02 · Structural specification</span>
+      <h1>Anatomy of a <span class="grad">percepteme</span></h1>
+      <p class="lead">The model's data structures, its mathematical spaces and the network that binds it all. This is the "hardware" the Percepteme Cycle runs on.</p>
+    </div>
+  </header>
+
+  <div class="wrap layout-toc">
+    <div data-toc-source>
+
+      <section id="tupla">
+        <h2 id="a-tupla">The fundamental tuple</h2>
+        <p>Formally, a percepteme is a six-component structure:</p>
+        <div class="eq-card">
+          <header><span class="eq-num">Def.</span><span class="eq-title">The Percepteme</span><span class="eq-stage">Section 4.1</span></header>
+          <div class="eq-display">$$P_i = (\mathbf{P}_i,\; \mathbf{A}_i,\; \mathbf{S}_i,\; \mathbf{C}_i,\; w_i,\; t_i)$$</div>
+          <div class="eq-body">
+            <div class="eq-terms">
+              <div>$\mathbf{P}_i = \{\vec{p}_{i,mod}\}$</div><div><strong>Modular prototypes.</strong> The sensory imprint: how the experience was perceived through each sense. Not a recording — a generalized representation of the key features, which is what allows recognition of <em>similar</em> situations, not only identical ones.</div>
+              <div>$\mathbf{S}_i = \{\vec{s}_{i,mod}\}$</div><div><strong>Modular intrinsic significances.</strong> The affective heart: the learned emotional valuation of each sensory component. Its distributed structure allows ambivalence. Its intensity $I_s(\vec{s}_{i,mod}) = \|\vec{s}_{i,mod}\|_2$ works as an emotional salience signal that guides attention.</div>
+              <div>$\mathbf{A}_i$</div><div><strong>Associations.</strong> The weighted connections $A_{ij}$ to other perceptemes: the fabric of knowledge (semantic, episodic, causal relations…). Together they form the network's matrix $\mathbf{A}$.</div>
+              <div>$\mathbf{C}_i$</div><div><strong>Behavioral tendencies.</strong> The learned values $V(C_k|P_i)$: which actions worked in this context. The memory's "practical wisdom" — the instruction manual each experience bequeaths us.</div>
+              <div>$w_i$</div><div><strong>Weight.</strong> Strength, chronicity or accessibility of the memory. High $w_i$ = a prominent memory that activates easily. It grows with use and motivational relevance; it decays with disuse.</div>
+              <div>$t_i$</div><div><strong>Timestamp.</strong> Marks the last significant update — enables recency effects.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="viz-panel reveal">
+          <div class="viz-hint">drag to rotate · scroll to zoom</div>
+          <div id="viz-perceptema" class="viz-canvas tall"></div>
+          <div class="viz-caption"><b>A percepteme from the inside (example: the roller coaster).</b> The nucleus is the integrated experience $P_i$; each orbiting orb is a modular prototype $\vec{p}_{i,mod}$, and its halo is that module's signification $\vec{s}_{i,mod}$ — golden/green for positive valence, red for negative. Note the ambivalence: visual and auditory positive (+), interoceptive intensely negative (−). Contradictory significances <em>coexist</em> without canceling out.</div>
+        </div>
+      </section>
+
+      <section id="espacios">
+        <h2 id="a-espacios">The model's spaces</h2>
+        <p>All the dynamics take place in three families of mathematical spaces:</p>
+        <div class="grid-3">
+          <div class="glass">
+            <h4>Perceptual spaces $\mathcal{E}_{mod} = \mathbb{R}^{n_{mod}}$</h4>
+            <p>One per modality of the set $\mathcal{M}$, reflecting cortical specialization. Each modality has the dimensionality its richness demands: in the reference configuration, <code>visual: 256</code>, <code>auditory: 128</code>, <code>tactile: 64</code>, <code>olfactory: 32</code>, <code>gustatory: 32</code>, <code>interoceptive: 64</code>, <code>proprioceptive: 64</code>, <code>conceptual: 128</code>, <code>linguistic: 128</code>.</p>
+          </div>
+          <div class="glass">
+            <h4>Signification space $\mathcal{S} = \mathbb{R}^{m}$</h4>
+            <p>The "space of feelings" ($m = 3$ in the reference: Valence, Arousal, Control/Threat). This is where the $\vec{s}_{i,mod}$, the Global Signification $S$ and the predicted states $S'$ live. An emotional state = a point; a nuance = a direction.</p>
+          </div>
+          <div class="glass">
+            <h4>Activation space $[0,1]^N$</h4>
+            <p>The vector $\vec{a}$: the activation level of each of the $N$ perceptemes. It is the "content of working consciousness" at an instant — what is in focus, and how strongly.</p>
+          </div>
+        </div>
+        <p>Added to this are the <strong>action set</strong> $\mathcal{A}_{ctions} = \{C_1, \dots, C_L\}$ (motor, communicative and <em>internal</em> — those of deliberative thought) and the <strong>Modular Stimulus</strong> $\mathbf{E} = \{E_{mod}\}$, the perceived reality entering each cycle.</p>
+      </section>
+
+      <section id="red">
+        <h2 id="a-red">The Experience Network $X$</h2>
+        <p>$X = \{P_1, \dots, P_N\}$ together with the matrix $\mathbf{A}$ constitutes <strong>the totality of the agent's knowledge, identity and long-term memory</strong>. It is a dynamic, weighted graph where:</p>
+        <ul>
+          <li>The <strong>nodes</strong> are perceptemes: experiences, concepts, words, rules, aspects of the self, meta-emotions — all with the same tuple structure.</li>
+          <li>The <strong>edges</strong> $A_{ij}$ encode how likely activating $P_i$ is to co-activate $P_j$: the "highways" of thought. Their efficiency shapes the flow of consciousness.</li>
+        </ul>
+        <div class="intuition">
+          <span class="label">Two wiring principles</span>
+          <p><strong>Co-occurrence</strong> (Hebb, 1949): what fires together wires together — "morning coffee" and "alertness" end up welded. <strong>Internal similarity</strong>: two memories also connect if they <em>resemble each other</em> in their perceptual components (two similarly shaped cars) or in their <em>affective resonance</em> (a song and a landscape that evoke the same melancholy). This second route — the innovation of Eq. 4.14d — is what lets thought flow along analogical paths, not only episodic ones.</p>
+        </div>
+        <details class="tech">
+          <summary>Technical depth · special perceptemes</summary>
+          <div class="tech-body">
+            <ul>
+              <li><strong>$P_{self}$ / $X_{self}$:</strong> the self-referential nodes and the self-concept sub-network.</li>
+              <li><strong>$P_{meta\text{-}emotion}$:</strong> learned categories about one's own $S$ patterns (affective clustering over the state history; the cluster centroid is stored as a prototype in the interoceptive/meta module).</li>
+              <li><strong>$P_{rule}$:</strong> abstractions of functional patterns (grammar, norms, logic) with a null perceptual prototype: purely conceptual, defined by their ordered connections with categories.</li>
+              <li><strong>$P_{word}$:</strong> linguistic perceptemes whose meaning is their network of associations with modular components of concrete experiences (grounding).</li>
+              <li><strong>$P_{action}$:</strong> nodes representing actions of the repertoire — the ones associative prediction "injects" to simulate intentions (Eq. 4.17).</li>
+            </ul>
+            <p>That they all share the same structure is no aesthetic detail: it is what allows perception, language, rules, self and emotion to interact in <em>one substrate</em> with <em>one dynamics</em>.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="parametros">
+        <h2 id="a-parametros">The personality knobs</h2>
+        <p>The agent's behavior is defined by a set of hyperparameters — the <code>config.py</code> of the reference module. They are not implementation details: they are <strong>formalized cognitive traits</strong>. Two agents with the same network and different configurations think differently.</p>
+        <div class="tbl-scroll">
+          <table class="tbl">
+            <tr><th>Parameter</th><th>Ref. value</th><th>The trait it embodies</th></tr>
+            <tr><td>$\alpha$ (temporal balance)</td><td>0.5</td><td>Impulsiveness ($\alpha \to 1$: the present and habit rule) vs. foresight ($\alpha \to 0$: long-term goals rule). The central knob of addiction and self-control.</td></tr>
+            <tr><td>$\beta$ (inverse temperature)</td><td>2.0</td><td>Choice determinism: high = always exploit the best option; low = explore alternatives.</td></tr>
+            <tr><td>$\kappa$ (rationality index)</td><td>0.5</td><td>In the deliberative meta-decision: how much formal validity weighs against affective well-being. "Head vs. heart", as a parameter.</td></tr>
+            <tr><td>$\gamma_{disc}$ (discount)</td><td>0.9</td><td>"Patience": how much future rewards are worth against present ones in value learning.</td></tr>
+            <tr><td>$\tau$ (attentional temperature)</td><td>1.5</td><td>Focus sharpness: high = tunnel vision (mastered situations); low = diffuse, exploratory attention (novel situations).</td></tr>
+            <tr><td>$\eta$ (learning rates)</td><td>0.001–0.1</td><td>Each subsystem's speed of change: affective $\eta_s$ (0.01), perceptual $\eta_p$ (0.05), habits $\eta_C$ (0.1), Hebbian $\eta_A$ (0.1), similarity-based $\eta_{simP}/\eta_{simS}$ (0.05), decay rates (0.001).</td></tr>
+            <tr><td>$\lambda$ (reality factors)</td><td>1.0 / 0.5 / 0.1</td><td>Hierarchy of experience: direct / vicarious / simulated.</td></tr>
+            <tr><td>$\theta_{novelty}$, $\theta_{forget}$</td><td>0.4 / 0.01</td><td>Structural plasticity thresholds: when a percepteme is born and when it is pruned.</td></tr>
+            <tr><td>$k_{val}, k_{thr}, k_{aro}$</td><td>0.5 / 0.5 / 0.2</td><td>UESS sensitivities: how much valence, vulnerability and arousal weigh in the value system.</td></tr>
+            <tr><td>$T_{prop}$</td><td>3</td><td>Associative propagation steps per cycle: how far the train of thought travels before stabilizing.</td></tr>
+          </table>
+        </div>
+        <div class="intuition">
+          <span class="label">Why it matters</span>
+          <p>These knobs are the bridge between the model and <strong>differential psychology</strong>: a high $\alpha$ plus a hypersalient $P_{consumption}$ describes an addiction mechanistically; a chronically high $\tau$ over UNE memories describes anxious tunnel vision; an extreme $\kappa$ describes the person who decides "only with the head" or "only with the heart". Personality stops being a label and becomes a configuration.</p>
+        </div>
+      </section>
+
+      <section id="modulo">
+        <h2 id="a-modulo">The blueprint in code</h2>
+        <p>Annex 2 of the master document specifies a conceptual Python module — <em>"a blueprint, not a building"</em> — that translates the architecture into concrete classes:</p>
+        <pre><code>config.py       # The control panel: ALL hyperparameters (the "personality")
+perceptema.py   # class Perceptema: the tuple (prototypes, significances,
+                #   action_values, weight, timestamp) as dicts of NumPy vectors
+network.py      # class ExperienceNetwork: the network X + matrix A (sparse) and the cycle:
+                #   run_cycle(E) → _stage1_perceive_and_activate → _stage2_emerge_significance
+                #   → _stage3_select_action → _stage5_learn
+components.py   # The specialists: DeliberativeEngine (dual-path search),
+                #   ValueStateApproximator (V_UESS as MLP + TD), vicarious learning,
+                #   meta-emotion clustering and P_rule mining
+simulation.py   # The theater: instantiates an agent and traces its cycle over events</code></pre>
+        <p>The implementation status is honest: the <strong>full reactive cycle</strong> (Stages 1–5 with parametric learning) is directly implementable from the equations; the advanced components ($V_{UESS}$ with TD-learning, the Deliberative Mode, the social inference of vicarious learning, higher-order meta-learning) have detailed algorithmic proposals but constitute substantial development projects. The <a href="prometheus.html">Prometheus page</a> documents how far the real implementation has gone.</p>
+      </section>
+
+      <div data-pagenav></div>
+    </div>
+    <nav class="toc" data-toc></nav>
+  </div>
+
+</main>
+<script>window.VIZ_LANG='en';</script>
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../js/main.js"></script>
+<script defer src="../vendor/three.min.js"></script>
+<script defer src="../js/viz-core.js"></script>
+<script defer src="../js/viz-perceptema.js"></script>
+</body>
+</html>

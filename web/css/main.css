@@ -480,7 +480,13 @@ details.tech .tech-body{padding:.2rem 1.4rem 1.3rem;border-top:1px solid var(--l
 .toc a:hover{color:#fff}
 .toc a.sub{padding-left:14px;font-size:.8rem;color:var(--ink-faint)}
 .toc a.active{color:var(--cyan)}
-@media (max-width:1080px){.layout-toc{grid-template-columns:1fr}.toc{display:none}}
+@media (max-width:1080px){
+  .layout-toc{grid-template-columns:1fr}
+  .toc{display:none}
+  /* Los grid items traen min-width:auto y se niegan a encogerse por debajo de su
+     contenido, lo que estiraba la columna y anulaba el scroll de .tbl-scroll. */
+  .layout-toc>*{min-width:0}
+}
 
 /* ============================ GLOSARIO ============================ */
 .glossary dt{
@@ -561,7 +567,7 @@ footer.site a{color:var(--ink-dim)}
 }
 .calc-card h3{margin-top:0}
 .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
-@media (max-width:880px){.calc-grid{grid-template-columns:1fr}}
+@media (max-width:880px){.calc-grid{grid-template-columns:1fr}.calc-grid>*{min-width:0}}
 
 .calc-group{margin:1rem 0}
 .calc-group .calc-group-title{

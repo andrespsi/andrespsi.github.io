@@ -1,6 +1,6 @@
 # Web del Modelo de Perceptemas · Percepteme Model Website
 
-Sitio estático bilingüe (ES/EN) que explica a profundidad el Modelo de Perceptemas (MP/EMDP): fundamentos, arquitectura, ciclo cognitivo, todas las ecuaciones, simulaciones numéricas, calculadora interactiva, marco social MAS-MP, ecosistema de aplicaciones EMDP y la implementación encarnada Prometheus.
+Sitio estático bilingüe (ES/EN) que explica a profundidad el Modelo de Perceptemas (MP): fundamentos, arquitectura, ciclo cognitivo, todas las ecuaciones, simulaciones numéricas, calculadora interactiva, marco social MAS-MP, ecosistema de aplicaciones MP y la implementación encarnada Prometheus.
 
 ## Cómo verla / How to view
 
@@ -29,7 +29,7 @@ web/
 ├── simulacion.html       "El Mecánico Ansioso" con números reales (+ red de Marco 3D)
 ├── calculadora.html      Calculadora interactiva: ESFU · Utilidad+softmax · meta-decisión κ
 ├── mente-social.html     MAS-MP, igualación perceptémica (+ 2 agentes 3D)
-├── aplicaciones.html     Ecosistema EMDP: clínica, psicometría, IA, marketing, papers
+├── aplicaciones.html     Ecosistema MP: clínica, psicometría, IA, marketing, papers
 ├── prometheus.html       La implementación encarnada (G1 + PFM + evidencia)
 ├── glosario.html         Glosario, símbolos y referencias
 ├── en/                   Versión en inglés completa (11 páginas):

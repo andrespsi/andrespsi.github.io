@@ -25,7 +25,7 @@
       <div class="viz-panel reveal" style="margin-top:2.5rem">
         <div class="viz-hint">drag to rotate</div>
         <div id="viz-cycle" class="viz-canvas tall"></div>
-        <div class="viz-caption"><b>The cycle in motion.</b> The five stages light up in sequence; the particles are information flowing. The central orb is $S$, the agent's felt state: notice how its color takes on the hue of the active stage — the affective state is no spectator of the cycle, it <em>is</em> the cycle.</div>
+        <div class="viz-caption"><b>The cycle in motion.</b> The five stages light up in sequence; the particles are information flowing. The central orb is $S$, the agent's felt state: notice how its color takes on the hue of the active stage — the affective state is no spectator of the cycle, it is the cycle.</div>
       </div>
 
       <section id="etapa1">
@@ -84,16 +84,8 @@
           <summary>Technical depth · the three adaptive algorithms of the search</summary>
           <div class="tech-body">
             <p>The heuristic search (A* family) uses three subroutines that <strong>change behavior according to the strategy</strong> — the formalization of our cognitive flexibility:</p>
-<pre><code>function RunDeliberativeProcess(start, goal, concentration):
-    path_logical   = HeuristicSearch(start, strategy="logical",   goal, concentration)
-    path_affective = HeuristicSearch(start, strategy="affective", goal, concentration)
-    C_log, S'_log = GetResultsFromPath(path_logical)
-    C_aff, S'_aff = GetResultsFromPath(path_affective)
-    U_log = (1−κ)·UESS(S'_log) + κ·FormalValidity(C_log)     // Eq. 4.7b
-    U_aff = (1−κ)·UESS(S'_aff) + κ·FormalValidity(C_aff)
-    return SelectActionSoftmax([C_log, C_aff], [U_log, U_aff])</code></pre>
-            <ul>
-              <li><strong><code>GetPossibleInternalActions(node, strategy)</code></strong> — the idea generator. It identifies the attentional foci (top-k active perceptemes) and proposes "next thoughts". In affective mode it applies a dynamic association threshold that <em>drops as concentration rises</em> (more concentration = exploring weaker associations) and a creativity dial: <code>SampleFromTail</code> (divergent, sampling the tail of weak associations) vs. <code>GetStrongest</code> (convergent). In logical mode it suppresses all that and only searches for applicable rules (<code>FindApplicableRules</code>).</li>
+
+            <li><strong><code>GetPossibleInternalActions(node, strategy)</code></strong> — the idea generator. It identifies the attentional foci (top-k active perceptemes) and proposes "next thoughts". In affective mode it applies a dynamic association threshold that <em>drops as concentration rises</em> (more concentration = exploring weaker associations) and a creativity dial: <code>SampleFromTail</code> (divergent, sampling the tail of weak associations) vs. <code>GetStrongest</code> (convergent). In logical mode it suppresses all that and only searches for applicable rules (<code>FindApplicableRules</code>).</li>
               <li><strong><code>CalculateHeuristic(state, strategy)</code></strong> — the compass of intuition. Affective: $h = UESS(S')$. Logical: $h = 1$ if the state is logically coherent, $-1$ if it violates logic. We change measuring sticks with the task: a creative campaign is judged by resonance; a sudoku, by correctness.</li>
               <li><strong><code>IsGoal(state, goal, strategy)</code></strong> — the Eureka criterion. Affective: $UESS(S) > \theta_{success}$. Logical: conclusion-node activation $> 0.9$ via valid inferences. Planning: cosine similarity between the current $S$ and a target state $> 0.95$ ("visualizing myself calm before the presentation").</li>
             </ul>

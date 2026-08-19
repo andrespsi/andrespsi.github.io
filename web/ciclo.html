@@ -25,7 +25,7 @@
       <div class="viz-panel reveal" style="margin-top:2.5rem">
         <div class="viz-hint">arrastra para rotar</div>
         <div id="viz-cycle" class="viz-canvas tall"></div>
-        <div class="viz-caption"><b>El ciclo en movimiento.</b> Las cinco etapas se encienden en secuencia; las partículas son información fluyendo. El orbe central es $S$, el "sentir" del agente: nota cómo su color se tiñe del de la etapa activa — el estado afectivo no es un espectador del ciclo, <em>es</em> el ciclo.</div>
+        <div class="viz-caption"><b>El ciclo en movimiento.</b> Las cinco etapas se encienden en secuencia; las partículas son información fluyendo. El orbe central es $S$, el "sentir" del agente: nota cómo su color se tiñe del de la etapa activa — el estado afectivo no es un espectador del ciclo, es</em> el ciclo.</div>
       </div>
 
       <section id="etapa1">
@@ -84,16 +84,8 @@
           <summary>Profundidad técnica · los tres algoritmos adaptativos de la búsqueda</summary>
           <div class="tech-body">
             <p>La búsqueda heurística (familia A*) usa tres sub-rutinas que <strong>cambian de comportamiento según la estrategia</strong> — la formalización de nuestra flexibilidad cognitiva:</p>
-<pre><code>function RunDeliberativeProcess(start, goal, concentración):
-    path_logico   = HeuristicSearch(start, strategy="logical",  goal, concentración)
-    path_afectivo = HeuristicSearch(start, strategy="affective", goal, concentración)
-    C_log, S'_log = GetResultsFromPath(path_logico)
-    C_af,  S'_af  = GetResultsFromPath(path_afectivo)
-    U_log = (1−κ)·ESFU(S'_log) + κ·ValidezFormal(C_log)     // Ec. 4.7b
-    U_af  = (1−κ)·ESFU(S'_af)  + κ·ValidezFormal(C_af)
-    return SelectActionSoftmax([C_log, C_af], [U_log, U_af])</code></pre>
-            <ul>
-              <li><strong><code>GetPossibleInternalActions(nodo, strategy)</code></strong> — el generador de ideas. Identifica los focos atencionales (top-k perceptemas activos) y propone "próximos pensamientos". En modo afectivo aplica un umbral dinámico de asociación que <em>baja con la concentración</em> (más concentración = explorar asociaciones más débiles) y un dial de creatividad: <code>SampleFromTail</code> (divergente, muestrear la cola de asociaciones débiles) vs. <code>GetStrongest</code> (convergente). En modo lógico suprime todo eso y solo busca reglas aplicables (<code>FindApplicableRules</code>).</li>
+
+            <li><strong><code>GetPossibleInternalActions(nodo, strategy)</code></strong> — el generador de ideas. Identifica los focos atencionales (top-k perceptemas activos) y propone "próximos pensamientos". En modo afectivo aplica un umbral dinámico de asociación que <em>baja con la concentración</em> (más concentración = explorar asociaciones más débiles) y un dial de creatividad: <code>SampleFromTail</code> (divergente, muestrear la cola de asociaciones débiles) vs. <code>GetStrongest</code> (convergente). En modo lógico suprime todo eso y solo busca reglas aplicables (<code>FindApplicableRules</code>).</li>
               <li><strong><code>CalculateHeuristic(estado, strategy)</code></strong> — la brújula de la intuición. Afectiva: $h = ESFU(S')$. Lógica: $h = 1$ si el estado es lógicamente coherente, $-1$ si viola la lógica. Cambiamos de vara de medir según la tarea: una campaña creativa se evalúa por resonancia; un sudoku, por corrección.</li>
               <li><strong><code>IsGoal(estado, meta, strategy)</code></strong> — el criterio de ¡Eureka!. Afectiva: $ESFU(S) > \theta_{éxito}$. Lógica: activación del nodo conclusión $> 0.9$ por inferencias válidas. Planificación: similitud coseno entre $S$ actual y un estado objetivo $> 0.95$ ("visualizarme en calma antes de la presentación").</li>
             </ul>

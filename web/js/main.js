@@ -26,9 +26,9 @@
       toc: 'En esta página',
       prev: '← Anterior', next: 'Siguiente →',
       langBtn: 'EN', langTitle: 'Read in English', otherDir: 'en/',
-      foot1: '<b>El Modelo de Perceptemas (MP / EMDP)</b><br>Especificación formal y psicológica de un marco computacional<br>modular y holístico para la mente adaptativa.',
+      foot1: '<b>El Modelo de Perceptemas (MP)</b><br>Especificación formal y psicológica de un marco computacional<br>modular y holístico para la mente adaptativa.',
       foot2: '<b>Autor del modelo</b><br>Andrés E. Gonzales Palacios<br><a href="mailto:andresgp.psi@gmail.com">andresgp.psi@gmail.com</a>',
-      foot3: '<b>Esta web</b><br>Explicación interactiva del Documento Técnico Maestro,<br>el ecosistema EMDP y la implementación Prometheus.'
+      foot3: '<b>Esta web</b><br>Explicación interactiva del Documento Técnico Maestro,<br>el ecosistema MP y la implementación Prometheus.'
     },
     en: {
       pages: [
@@ -48,9 +48,9 @@
       toc: 'On this page',
       prev: '← Previous', next: 'Next →',
       langBtn: 'ES', langTitle: 'Leer en español', otherDir: '../',
-      foot1: '<b>The Percepteme Model (PM / EMDP)</b><br>Formal and psychological specification of a modular and holistic<br>computational framework for the adaptive mind.',
+      foot1: '<b>The Percepteme Model (PM)</b><br>Formal and psychological specification of a modular and holistic<br>computational framework for the adaptive mind.',
       foot2: '<b>Author of the model</b><br>Andrés E. Gonzales Palacios<br><a href="mailto:andresgp.psi@gmail.com">andresgp.psi@gmail.com</a>',
-      foot3: '<b>This website</b><br>An interactive explanation of the Master Technical Document,<br>the EMDP ecosystem and the Prometheus implementation.'
+      foot3: '<b>This website</b><br>An interactive explanation of the Master Technical Document,<br>the PM ecosystem and the Prometheus implementation.'
     }
   };
 

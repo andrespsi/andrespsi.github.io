@@ -357,20 +357,12 @@ $$V_{ESFU}(S)\leftarrow V_{ESFU}(S)+\eta_{VESFU}\cdot\delta_{V_{ESFU}}$$</div>
         <div class="grid-2">
           <div class="glass">
             <h4>Creación por novedad</h4>
-            <pre><code>if max_i(sim_global,i) &lt; θ_novedad:
-    Create_New_Perceptema(E, S)
-    # P_nuevo: prototipos ← E
-    #          significaciones ← S actual
-    #          peso bajo, sin conexiones
-    #          ("en limbo" hasta asociarse)</code></pre>
+
             <p>Cuando ninguna memoria ofrece buen encaje, forzar el ajuste de una lejana sería destructivo: la experiencia merece representación propia.</p>
           </div>
           <div class="glass">
             <h4>Poda por desuso</h4>
-            <pre><code>if w_i &lt; θ_olvido:
-    Prune_Perceptema(P_i)
-    # elimina el nodo y TODAS sus
-    # conexiones A_{i*} y A_{*i}</code></pre>
+
             <p>El olvido como optimización: libera recursos y mantiene eficiente la recuperación. "Usa lo que importa, o piérdelo."</p>
           </div>
         </div>

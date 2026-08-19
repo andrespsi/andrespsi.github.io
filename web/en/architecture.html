@@ -43,7 +43,7 @@
         <div class="viz-panel reveal">
           <div class="viz-hint">drag to rotate · scroll to zoom</div>
           <div id="viz-perceptema" class="viz-canvas tall"></div>
-          <div class="viz-caption"><b>A percepteme from the inside (example: the roller coaster).</b> The nucleus is the integrated experience $P_i$; each orbiting orb is a modular prototype $\vec{p}_{i,mod}$, and its halo is that module's signification $\vec{s}_{i,mod}$ — golden/green for positive valence, red for negative. Note the ambivalence: visual and auditory positive (+), interoceptive intensely negative (−). Contradictory significances <em>coexist</em> without canceling out.</div>
+          <div class="viz-caption"><b>A percepteme from the inside (example: the roller coaster).</b> The nucleus is the integrated experience $P_i$; each orbiting orb is a modular prototype $\vec{p}_{i,mod}$, and its halo is that module's signification $\vec{s}_{i,mod}$ — golden/green for positive valence, red for negative. Note the ambivalence: visual and auditory positive (+), interoceptive intensely negative (−). Contradictory significances coexist without canceling out.</div>
         </div>
       </section>
 
@@ -119,17 +119,8 @@
 
       <section id="modulo">
         <h2 id="a-modulo">The blueprint in code</h2>
-        <p>Annex 2 of the master document specifies a conceptual Python module — <em>"a blueprint, not a building"</em> — that translates the architecture into concrete classes:</p>
-        <pre><code>config.py       # The control panel: ALL hyperparameters (the "personality")
-perceptema.py   # class Perceptema: the tuple (prototypes, significances,
-                #   action_values, weight, timestamp) as dicts of NumPy vectors
-network.py      # class ExperienceNetwork: the network X + matrix A (sparse) and the cycle:
-                #   run_cycle(E) → _stage1_perceive_and_activate → _stage2_emerge_significance
-                #   → _stage3_select_action → _stage5_learn
-components.py   # The specialists: DeliberativeEngine (dual-path search),
-                #   ValueStateApproximator (V_UESS as MLP + TD), vicarious learning,
-                #   meta-emotion clustering and P_rule mining
-simulation.py   # The theater: instantiates an agent and traces its cycle over events</code></pre>
+        <p>Annex 2 of the master document specifies a conceptual Python module — <em>"a blueprint, not a building"</em> — that translates the architecture into concrete classes.</p>
+
         <p>The implementation status is honest: the <strong>full reactive cycle</strong> (Stages 1–5 with parametric learning) is directly implementable from the equations; the advanced components ($V_{UESS}$ with TD-learning, the Deliberative Mode, the social inference of vicarious learning, higher-order meta-learning) have detailed algorithmic proposals but constitute substantial development projects. The <a href="prometheus.html">Prometheus page</a> documents how far the real implementation has gone.</p>
       </section>
 

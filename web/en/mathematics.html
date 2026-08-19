@@ -357,20 +357,12 @@ $$V_{UESS}(S)\leftarrow V_{UESS}(S)+\eta_{VUESS}\cdot\delta_{V_{UESS}}$$</div>
         <div class="grid-2">
           <div class="glass">
             <h4>Creation through novelty</h4>
-            <pre><code>if max_i(sim_global,i) &lt; θ_novelty:
-    Create_New_Percepteme(E, S)
-    # P_new: prototypes ← E
-    #        significances ← current S
-    #        low weight, no connections
-    #        ("in limbo" until it associates)</code></pre>
+
             <p>When no memory offers a good fit, forcing the adjustment of a distant one would be destructive: the experience deserves its own representation.</p>
           </div>
           <div class="glass">
             <h4>Pruning through disuse</h4>
-            <pre><code>if w_i &lt; θ_forget:
-    Prune_Percepteme(P_i)
-    # removes the node and ALL its
-    # connections A_{i*} and A_{*i}</code></pre>
+
             <p>Forgetting as optimization: it frees resources and keeps retrieval efficient. "Use what matters, or lose it."</p>
           </div>
         </div>

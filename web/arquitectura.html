@@ -43,7 +43,7 @@
         <div class="viz-panel reveal">
           <div class="viz-hint">arrastra para rotar · rueda para zoom</div>
           <div id="viz-perceptema" class="viz-canvas tall"></div>
-          <div class="viz-caption"><b>Un perceptema por dentro (ejemplo: la montaña rusa).</b> El núcleo es la experiencia integrada $P_i$; cada orbe que lo orbita es un prototipo modular $\vec{p}_{i,mod}$, y su halo es la significación $\vec{s}_{i,mod}$ de ese módulo — dorado/verde si la valencia es positiva, rojo si es negativa. Nota la ambivalencia: visual y auditivo positivos (+), interoceptivo intensamente negativo (−). Las significaciones contradictorias <em>coexisten</em> sin anularse.</div>
+          <div class="viz-caption"><b>Un perceptema por dentro (ejemplo: la montaña rusa).</b> El núcleo es la experiencia integrada $P_i$; cada orbe que lo orbita es un prototipo modular $\vec{p}_{i,mod}$, y su halo es la significación $\vec{s}_{i,mod}$ de ese módulo — dorado/verde si la valencia es positiva, rojo si es negativa. Nota la ambivalencia: visual y auditivo positivos (+), interoceptivo intensamente negativo (−). Las significaciones contradictorias coexisten sin anularse.</div>
         </div>
       </section>
 
@@ -68,7 +68,7 @@
       </section>
 
       <section id="red">
-        <h2 id="a-red">La Red de Experiencia $X$</h2>
+        <h2 id="a-red">La Red de Experiencia X</h2>
         <p>$X = \{P_1, \dots, P_N\}$ junto con la matriz $\mathbf{A}$ constituye <strong>la totalidad del conocimiento, la identidad y la memoria a largo plazo</strong> del agente. Es un grafo dinámico y ponderado donde:</p>
         <ul>
           <li>Los <strong>nodos</strong> son perceptemas: experiencias, conceptos, palabras, reglas, aspectos del self, meta-emociones — todo con la misma estructura de tupla.</li>
@@ -119,17 +119,8 @@
 
       <section id="modulo">
         <h2 id="a-modulo">El plano en código</h2>
-        <p>El Anexo 2 del documento maestro especifica un módulo Python conceptual — <em>"un plano, no un edificio"</em> — que traduce la arquitectura a clases concretas:</p>
-        <pre><code>config.py       # El panel de control: TODOS los hiperparámetros (la "personalidad")
-perceptema.py   # class Perceptema: la tupla (prototypes, significances,
-                #   action_values, weight, timestamp) como dicts de vectores NumPy
-network.py      # class ExperienceNetwork: la red X + matriz A (sparse) y el ciclo:
-                #   run_cycle(E) → _stage1_perceive_and_activate → _stage2_emerge_significance
-                #   → _stage3_select_action → _stage5_learn
-components.py   # Los especialistas: DeliberativeEngine (búsqueda de doble vía),
-                #   ValueStateApproximator (V_ESFU como MLP + TD), aprendizaje vicario,
-                #   clustering de meta-emociones y minería de P_regla
-simulation.py   # El teatro: instancia un agente y traza su ciclo ante eventos</code></pre>
+        <p>El Anexo 2 del documento maestro especifica un módulo Python conceptual — <em>"un plano, no un edificio"</em> — que traduce la arquitectura a clases concretas.</p>
+
         <p>El estado de implementación es honesto: el <strong>ciclo reactivo completo</strong> (Etapas 1–5 con aprendizaje paramétrico) es directamente implementable desde las ecuaciones; los componentes avanzados ($V_{ESFU}$ con TD-learning, el Modo Deliberativo, la inferencia social del aprendizaje vicario, el meta-aprendizaje de orden superior) tienen propuestas algorítmicas detalladas pero constituyen proyectos de desarrollo sustanciales. La página de <a href="prometheus.html">Prometheus</a> documenta hasta dónde ha llegado la implementación real.</p>
       </section>
 

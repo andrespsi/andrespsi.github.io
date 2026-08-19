@@ -462,6 +462,15 @@ details.tech .tech-body{padding:.2rem 1.4rem 1.3rem;border-top:1px solid var(--l
 .tbl .no{color:var(--red)}
 .tbl-scroll{overflow-x:auto}
 
+/* Slider visible para lo que se lee desplazando (ecuaciones largas y tablas). */
+.katex-display,.tbl-scroll{scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent}
+.katex-display::-webkit-scrollbar,.tbl-scroll::-webkit-scrollbar{height:7px}
+.katex-display::-webkit-scrollbar-track,.tbl-scroll::-webkit-scrollbar-track{background:transparent}
+.katex-display::-webkit-scrollbar-thumb,.tbl-scroll::-webkit-scrollbar-thumb{
+  background:var(--line-strong);border-radius:99px
+}
+.katex-display:hover::-webkit-scrollbar-thumb,.tbl-scroll:hover::-webkit-scrollbar-thumb{background:var(--violet)}
+
 /* ============================ TOC lateral ============================ */
 .layout-toc{display:grid;grid-template-columns:1fr 240px;gap:48px;align-items:start}
 .toc{
@@ -536,7 +545,7 @@ footer.site a{color:var(--ink-dim)}
 /* ============================ KATEX ajustes ============================ */
 .katex{font-size:1.06em}
 .katex-display{margin:.4em 0;overflow-x:auto;overflow-y:hidden;padding:.2em 0}
-.katex-display>.katex{white-space:normal}
+.katex-display>.katex{white-space:nowrap}  /* no partir en 2 lineas: se lee con el slider */
 
 /* ============================ MISC ============================ */
 .tag-row{margin:.8rem 0 1.4rem}
@@ -664,6 +673,8 @@ input[type=range]::-moz-range-thumb{
   .eq-terms>div:nth-child(odd){border-right:none;border-bottom:none;padding-bottom:.1rem}
   .page-nav{flex-direction:column}
   .page-nav a{max-width:100%}
+  /* En columna, margin-left:auto encogia .next a su contenido (128px vs 327px). */
+  .page-nav a.next{margin-left:0}
   .viz-panel .viz-canvas{height:380px}
   .viz-panel .viz-canvas.tall{height:430px}
 }
